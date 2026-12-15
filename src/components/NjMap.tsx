@@ -19,13 +19,14 @@ export default function NjMap({ viewBox, width, height, title, titleId, counties
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
   const pointer = useRef('mouse');
+  const touchAt = useRef(0);   // a tap focuses the link first: that focus must not count as the first tap
   const c = counties.find((x) => x.slug === active) || null;
   const phone = c && (c.region === 'north' ? phones.north : phones.south);
 
   const enter = (slug: string) => { if (!pinned) setActive(slug); };
   const leave = () => { if (!pinned) setActive(null); };
   const click = (e: React.MouseEvent, slug: string) => {
-    if (pointer.current === 'touch' && active !== slug) { e.preventDefault(); setActive(slug); setPinned(true); }
+    if (pointer.current !== 'mouse' && performance.now() - touchAt.current < 800 && active !== slug) { e.preventDefault(); setActive(slug); setPinned(true); }
   };
 
   return (
@@ -34,9 +35,9 @@ export default function NjMap({ viewBox, width, height, title, titleId, counties
         <title id={titleId}>{title}</title>{'\n'}
         {counties.map((x) => (
           <a key={x.slug} className={`nj-county r-${x.region}${x.slug === active ? ' is-active' : ''}`} href={x.href} aria-label={x.label} data-county={x.slug}
-            onPointerDown={(e) => { pointer.current = e.pointerType; }}
+            onPointerDown={(e) => { pointer.current = e.pointerType; if (e.pointerType !== 'mouse') touchAt.current = performance.now(); }}
             onPointerEnter={(e) => { if (e.pointerType === 'mouse') enter(x.slug); }}
-            onFocus={() => { setPinned(false); setActive(x.slug); }}
+            onFocus={() => { if (performance.now() - touchAt.current < 800) return; setPinned(false); setActive(x.slug); }}
             onBlur={() => { if (!pinned) setActive(null); }}
             onClick={(e) => click(e, x.slug)}>
             <title>{x.label}</title><path d={x.d} />
