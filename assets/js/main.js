@@ -41,6 +41,52 @@
     });
   }
 
+  /* ---------- Desktop dropdowns (disclosure buttons) ----------
+     Hover opens a menu with CSS. The caret button next to each link opens it for keyboard
+     and touch users; aria-expanded tracks both. Escape or leaving the menu closes it. */
+  const navItems = document.querySelectorAll('.nav-item.has-dropdown');
+  function setMenu(item, open) {
+    const btn = item.querySelector('.nav-caret');
+    item.classList.toggle('open', open);
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+  }
+  navItems.forEach(function (item) {
+    const btn = item.querySelector('.nav-caret');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const open = !item.classList.contains('open');
+      navItems.forEach(function (other) { if (other !== item) setMenu(other, false); });
+      setMenu(item, open);
+    });
+    item.addEventListener('mouseenter', function () { btn.setAttribute('aria-expanded', 'true'); });
+    item.addEventListener('mouseleave', function () {
+      if (!item.classList.contains('open')) btn.setAttribute('aria-expanded', 'false');
+    });
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) setMenu(item, false);
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && item.classList.contains('open')) {
+        setMenu(item, false);
+        btn.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    navItems.forEach(function (item) { if (!item.contains(e.target)) setMenu(item, false); });
+  });
+
+  /* ---------- Mobile menu: service-area accordion ---------- */
+  document.querySelectorAll('.mobile-drawer .acc-btn').forEach(function (btn) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.addEventListener('click', function () {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+  });
+
   /* ---------- Active page highlight ---------- */
   const path = window.location.pathname.replace(/\/index\.html?$/, '/');
   navLinks.forEach(function (a) {

@@ -81,30 +81,20 @@ FOOTER_SERVICES = [
     ('services/snow-removal.html', 'Snow Removal'),
     ('services.html', 'All 12 Services'),
 ]
-FOOTER_AREAS = [
-    ('service-areas/bergen-county-nj.html', 'Bergen County'),
-    ('service-areas/passaic-county-nj.html', 'Passaic County'),
-    ('service-areas/essex-county-nj.html', 'Essex County'),
-    ('service-areas/hudson-county-nj.html', 'Hudson County'),
-    ('service-areas/union-county-nj.html', 'Union County'),
-    ('service-areas/sussex-county-nj.html', 'Sussex County'),
-    ('service-areas/ocean-county-nj.html', 'Ocean County'),
-    ('service-areas.html', 'All Service Areas'),
-]
-
-
-def footer_html(rel, phones_732_first=False):
-    """The one canonical footer. Links are relative to the page at `rel`."""
+def footer_html(rel, phones_732_first=None):
+    """The one canonical footer. Links are relative to the page at `rel`.
+    Session 2: the "Service Areas" column became a full-width "Areas We Serve" block by region."""
     pre = prefix(rel)
+    if phones_732_first is None:
+        phones_732_first = phone_732_first(rel)
     phones = [('tel:2019178510', '(201) 917-8510'), ('tel:7327666975', '(732) 766-6975')]
     if phones_732_first:
         phones.reverse()
     phone_links = '<br>'.join(f'<a href="{t}">{n}</a>' for t, n in phones)
     svc = '\n'.join(f'          <li><a href="{pre}{h}">{t}</a></li>' for h, t in FOOTER_SERVICES)
-    areas = '\n'.join(f'          <li><a href="{pre}{h}">{t}</a></li>' for h, t in FOOTER_AREAS)
     return f'''<footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid-3">
       <div class="footer-brand">
         <img src="{pre}images/logowhite.png" alt="D&amp;J Power Washing LLC &amp; More" width="500" height="284" loading="lazy">
         <p>Family-owned exterior cleaning since 2009. Based in Saddle Brook. Serving all of New Jersey.</p>
@@ -114,13 +104,6 @@ def footer_html(rel, phones_732_first=False):
         <h2 class="footer-h">Services</h2>
         <ul>
 {svc}
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="footer-h">Service Areas</h2>
-        <ul>
-{areas}
         </ul>
       </div>
 
@@ -134,6 +117,8 @@ def footer_html(rel, phones_732_first=False):
       </div>
     </div>
 
+{footer_areas_html(rel)}
+
     <div class="footer-bottom">
       <div>&copy; <span data-year>2026</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
       <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src="{pre}images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a></div>
@@ -142,11 +127,6 @@ def footer_html(rel, phones_732_first=False):
 </footer>'''
 
 
-# Pages whose region phone is the 732 (Shore and Central) crew. Grows in Sessions 2-3.
-PHONE_732_FIRST = {
-    'service-areas/ocean-county-nj.html',
-    'service-areas/union-county-nj.html',
-}
 
 
 def _attr(text):
@@ -184,3 +164,244 @@ def replace_all(h, rel, pairs):
             raise SystemExit(f'{rel}: text not found:\n  {old[:160]}')
         h = h.replace(old, new)
     return h
+
+
+# ---------------------------------------------------------------------------
+# Session 2: regions, canonical header / mobile drawer / footer areas block.
+# ---------------------------------------------------------------------------
+# Locked decision 4. (id, name, region phone key, counties). North lists 201 first,
+# every other region 732 first.
+REGIONS = [
+    ('north-jersey', 'North Jersey', '201', ['Bergen', 'Passaic', 'Hudson', 'Essex', 'Morris', 'Sussex', 'Warren']),
+    ('central-jersey', 'Central Jersey', '732', ['Union', 'Middlesex', 'Somerset', 'Hunterdon', 'Mercer']),
+    ('jersey-shore', 'Jersey Shore', '732', ['Monmouth', 'Ocean']),
+    ('south-jersey', 'South Jersey', '732', ['Burlington', 'Camden', 'Gloucester', 'Atlantic', 'Cape May',
+                                             'Cumberland', 'Salem']),
+]
+PHONES = {'201': ('tel:2019178510', '(201) 917-8510', 'North Jersey'),
+          '732': ('tel:7327666975', '(732) 766-6975', 'Central, Shore &amp; South')}
+BERGEN_TOWNS = [
+    ('saddle-brook-nj', 'Saddle Brook'), ('rochelle-park-nj', 'Rochelle Park'), ('lodi-nj', 'Lodi'),
+    ('garfield-nj', 'Garfield'), ('elmwood-park-nj', 'Elmwood Park'), ('paramus-nj', 'Paramus'),
+    ('fair-lawn-nj', 'Fair Lawn'), ('hackensack-nj', 'Hackensack'), ('maywood-nj', 'Maywood'),
+    ('hasbrouck-heights-nj', 'Hasbrouck Heights'), ('wood-ridge-nj', 'Wood-Ridge'), ('wallington-nj', 'Wallington'),
+    ('lyndhurst-nj', 'Lyndhurst'),
+]
+# Town pages outside North Jersey (their region's phone goes first).
+TOWNS_732 = {'service-areas/union-beach-nj.html'}
+
+
+def county_page(county):
+    return f"service-areas/{county.lower().replace(' ', '-')}-county-nj.html"
+
+
+def county_exists(county):
+    return os.path.exists(os.path.join(ROOT, county_page(county)))
+
+
+def region_of(county):
+    for rid, name, phone, counties in REGIONS:
+        if county in counties:
+            return rid, name, phone
+    raise KeyError(county)
+
+
+def link(rel, target):
+    """Relative href from page `rel` to site path `target` (may carry a #fragment)."""
+    path, _, frag = target.partition('#')
+    href = os.path.relpath(path, os.path.dirname(rel) or '.').replace(os.sep, '/')
+    return href + ('#' + frag if frag else '')
+
+
+def county_href(rel, county):
+    """The county page if it exists yet, else the hub's region anchor (Sessions 2-3 swap these in)."""
+    if county_exists(county):
+        return link(rel, county_page(county))
+    return link(rel, 'service-areas.html#' + region_of(county)[0])
+
+
+def phone_732_first(rel):
+    if rel in TOWNS_732:
+        return True
+    for rid, name, phone, counties in REGIONS:
+        if phone == '732' and rel in {county_page(c) for c in counties}:
+            return True
+    return False
+
+
+SERVICES_RES = [
+    ('soft-house-wash', 'Soft House Wash'), ('driveway-patio-cleaning', 'Driveway, Patio &amp; Sidewalk'),
+    ('deck-paver-cleaning', 'Deck &amp; Paver Cleaning'), ('gutter-cleaning', 'Gutter Cleaning'),
+    ('window-cleaning', 'Window Cleaning'), ('solar-panel-cleaning', 'Solar Panel Cleaning'),
+]
+SERVICES_SPEC = [
+    ('commercial-building-wash', 'Commercial Building Wash'), ('dryer-vent-cleaning', 'Dryer Vent Cleaning'),
+    ('awning-cleaning', 'Awning Cleaning'), ('downspout-jetting', 'Perimeter Downspout Jetting'),
+    ('christmas-light-installation', 'Christmas Light Installation'), ('snow-removal', 'Snow Removal'),
+]
+CARET = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def _caret_btn(menu_id, label):
+    return (f'<button class="nav-caret" type="button" aria-expanded="false" aria-controls="{menu_id}">'
+            f'<span class="sr-only">{label} menu</span>{CARET}</button>')
+
+
+def header_html(rel):
+    L = lambda t: link(rel, t)  # noqa: E731
+    p = PHONES['732' if phone_732_first(rel) else '201']
+    res = '\n'.join(f'            <a href="{L("services/" + s + ".html")}">{n}</a>' for s, n in SERVICES_RES)
+    spec = '\n'.join(f'            <a href="{L("services/" + s + ".html")}">{n}</a>' for s, n in SERVICES_SPEC)
+    cols = []
+    for rid, name, phone, counties in REGIONS:
+        items = '\n'.join(
+            f'            <a href="{county_href(rel, c)}">{c} County{" &#9733;" if c == "Bergen" else ""}</a>'
+            for c in counties)
+        cols.append(f'''          <div class="mega-col">
+            <a class="mega-label" href="{L("service-areas.html#" + rid)}">{name}</a>
+{items}
+          </div>''')
+    towns = '\n'.join(f'            <a href="{L("service-areas/" + s + ".html")}">{n}{" &#9733;" if s == "saddle-brook-nj" else ""}</a>'
+                      for s, n in BERGEN_TOWNS)
+    return f'''<header class="site-header">
+  <div class="container">
+    <a href="{L("index.html")}" class="site-logo"><img width="480" height="273" src="{L("images/logoblack.png")}" alt="D&amp;J Power Washing LLC &amp; More"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href="{L("services.html")}">Services</a>{_caret_btn("menu-services", "Services")}
+        <div class="nav-dropdown mega" id="menu-services">
+          <div class="mega-col">
+            <div class="mega-label">Residential</div>
+{res}
+          </div>
+          <div class="mega-col">
+            <div class="mega-label">Specialty &amp; Seasonal</div>
+{spec}
+          </div>
+          <div class="mega-foot">
+            <span>12 services &middot; All of New Jersey</span>
+            <a href="{L("services.html")}">View All Services &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown nav-item-areas">
+        <a class="nav-link" href="{L("service-areas.html")}">Service Areas</a>{_caret_btn("menu-areas", "Service Areas")}
+        <div class="nav-dropdown mega mega-areas" id="menu-areas">
+{chr(10).join(cols)}
+          <div class="mega-towns">
+            <span class="mega-towns-label">Bergen County towns</span>
+{towns}
+          </div>
+          <div class="mega-foot">
+            <span>All 21 counties &middot; Two crews &middot; Based in Saddle Brook</span>
+            <a href="{L("service-areas.html")}">All Service Areas &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href="{L("gallery.html")}">Gallery</a>{_caret_btn("menu-gallery", "Gallery")}
+        <div class="nav-dropdown" id="menu-gallery">
+          <a href="{L("gallery.html")}">Photo Gallery</a>
+          <a href="{L("BeforeAfter.html")}">Before &amp; After</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href="{L("about.html")}">About</a>{_caret_btn("menu-about", "About")}
+        <div class="nav-dropdown" id="menu-about">
+          <a href="{L("about.html")}">Our Story</a>
+          <a href="{L("faq.html")}">FAQ</a>
+        </div>
+      </div>
+      <div class="nav-item"><a class="nav-link" href="{L("blog/index.html")}">Blog</a></div>
+    </nav>
+
+    <div class="header-cta">
+      <a href="{p[0]}" class="header-phone" aria-label="Call {p[1]}">
+        {ICON_PHONE.replace('stroke-width="2"', 'stroke-width="2.2"', 1)}
+        <span>{p[1]}</span>
+      </a>
+      <a href="{L("contact.html")}" class="btn btn-primary">Free Estimate <span class="arrow">&rarr;</span></a>
+      <button class="mobile-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>'''
+
+
+def drawer_html(rel):
+    L = lambda t: link(rel, t)  # noqa: E731
+    order = ['732', '201'] if phone_732_first(rel) else ['201', '732']
+    phones = '\n'.join(f'    <div class="lbl">{"North Jersey" if k == "201" else "Central, Shore &amp; South Jersey"}</div>\n'
+                       f'    <a href="{PHONES[k][0]}">{PHONES[k][1]}</a>' for k in order)
+    acc = []
+    for rid, name, phone, counties in REGIONS:
+        items = '\n'.join(f'      <a href="{county_href(rel, c)}">{c} County</a>' for c in counties)
+        acc.append(f'''  <div class="drawer-acc">
+    <button class="acc-btn" type="button" aria-expanded="false" aria-controls="drawer-{rid}">{name}{CARET}</button>
+    <div class="acc-panel" id="drawer-{rid}" hidden>
+{items}
+      <a href="{L("service-areas.html#" + rid)}">All {name}</a>
+    </div>
+  </div>''')
+    return f'''<aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+  <div class="group-label">Main</div>
+  <a href="{L("index.html")}">Home</a>
+  <a href="{L("services.html")}">All Services</a>
+  <a href="{L("service-areas.html")}">Service Areas</a>
+  <a href="{L("gallery.html")}">Gallery</a>
+  <a href="{L("BeforeAfter.html")}">Before &amp; After</a>
+  <a href="{L("about.html")}">About</a>
+  <a href="{L("faq.html")}">FAQ</a>
+  <a href="{L("blog/index.html")}">Blog</a>
+  <a href="{L("contact.html")}">Contact</a>
+  <div class="group-label">Service Areas by Region</div>
+{chr(10).join(acc)}
+  <div class="group-label">Residential</div>
+  <a href="{L("services/soft-house-wash.html")}">Soft House Wash</a>
+  <a href="{L("services/driveway-patio-cleaning.html")}">Driveway &amp; Patio</a>
+  <a href="{L("services/deck-paver-cleaning.html")}">Deck &amp; Paver</a>
+  <a href="{L("services/gutter-cleaning.html")}">Gutter Cleaning</a>
+  <a href="{L("services/window-cleaning.html")}">Window Cleaning</a>
+  <a href="{L("services/solar-panel-cleaning.html")}">Solar Panel Cleaning</a>
+  <a href="{L("services/dryer-vent-cleaning.html")}">Dryer Vent Cleaning</a>
+  <div class="group-label">Commercial &amp; Seasonal</div>
+  <a href="{L("services/commercial-building-wash.html")}">Commercial Building Wash</a>
+  <a href="{L("services/christmas-light-installation.html")}">Christmas Lights</a>
+  <a href="{L("services/snow-removal.html")}">Snow Removal</a>
+
+  <div class="phone-block">
+{phones}
+  </div>
+
+  <a href="{L("contact.html")}" class="cta">Get Your Free Estimate &rarr;</a>
+</aside>'''
+
+
+def footer_areas_html(rel):
+    cols = []
+    for rid, name, phone, counties in REGIONS:
+        tel, num, _ = PHONES[phone]
+        items = '\n'.join(f'          <li><a href="{county_href(rel, c)}">{c}</a></li>' for c in counties)
+        cols.append(f'''      <div class="footer-region">
+        <h3 class="footer-region-h"><a href="{link(rel, "service-areas.html#" + rid)}">{name}</a></h3>
+        <a class="footer-region-phone" href="{tel}">{num}</a>
+        <ul>
+{items}
+        </ul>
+      </div>''')
+    return f'''    <div class="footer-areas">
+      <h2 class="footer-h">Areas We Serve</h2>
+      <div class="footer-areas-grid">
+{chr(10).join(cols)}
+      </div>
+    </div>'''
+
+
+class _Phone732First:
+    """Kept for the Session 1 scripts: `rel in PHONE_732_FIRST` now follows REGIONS."""
+    def __contains__(self, rel):
+        return phone_732_first(rel)
+
+
+PHONE_732_FIRST = _Phone732First()

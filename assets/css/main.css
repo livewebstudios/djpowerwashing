@@ -239,8 +239,18 @@ p  { color: var(--text); }
   position: relative;
 }
 .nav-link:hover, .nav-item:hover > .nav-link { color: var(--teal-dark); }
-.nav-link .caret { font-size: 10px; opacity: 0.7; transition: transform .2s var(--ease); }
-.nav-item:hover .nav-link .caret { transform: rotate(180deg); color: var(--teal); }
+/* Dropdown toggle (disclosure button next to each top-level link). */
+.nav-item.has-dropdown { display: flex; align-items: center; }
+.nav-item.has-dropdown > .nav-link { padding-right: 4px; }
+.nav-caret {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 32px; margin-right: 6px;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--navy); border-radius: var(--r-sm);
+}
+.nav-caret svg { width: 12px; height: 12px; transition: transform .2s var(--ease); }
+.nav-item:hover > .nav-caret, .nav-caret[aria-expanded="true"] { color: var(--teal-dark); }
+.nav-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
 .nav-link.active { color: var(--teal-dark); }
 .nav-link.active::after {
   content: '';
@@ -266,8 +276,9 @@ p  { color: var(--text); }
   transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s;
   border: 1px solid var(--line);
 }
+/* Opens on hover, or when its toggle button is pressed (keyboard / touch): .open is set by main.js. */
 .nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-item.open .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
 
 .nav-dropdown a {
   display: block;
@@ -350,6 +361,37 @@ p  { color: var(--text); }
   border-left: 0;
 }
 .nav-dropdown.mega .mega-foot a:hover { background: transparent; color: var(--orange-ink-hover); padding-left: 0; }
+
+/* Service Areas mega: four region columns, anchored to the header container so it fits at 1024px. */
+.site-header .container { position: relative; }
+.nav-item.nav-item-areas { position: static; }
+.nav-dropdown.mega.mega-areas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  left: 50%;
+  width: min(960px, calc(100vw - 48px));
+  margin-left: calc(min(960px, calc(100vw - 48px)) / -2);
+  min-width: 0;
+  top: calc(100% - 4px);
+}
+.nav-dropdown.mega.mega-areas::before {   /* hover bridge from the link down to the panel */
+  content: ''; position: absolute; left: 0; right: 0; top: -28px; height: 28px;
+}
+.nav-dropdown.mega a.mega-label { border-left: 0; border-radius: 0; padding: 0 0 10px; }
+.nav-dropdown.mega a.mega-label:hover { background: transparent; color: var(--navy); padding-left: 0; }
+.nav-dropdown.mega .mega-towns {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.nav-dropdown.mega .mega-towns-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); margin-right: 8px;
+}
+.nav-dropdown.mega .mega-towns a { padding: 6px 8px; font-size: 12px; letter-spacing: 0.04em; }
+.nav-dropdown.mega .mega-towns a:hover { padding-left: 8px; }
+.nav-dropdown.mega.mega-areas .mega-foot { margin-top: 12px; }
 
 /* Stacked CTA on right: phone on top, Free Estimate button under it.
    Grid keeps total height ≤ 60 px so the header stays slim. */
@@ -449,6 +491,18 @@ p  { color: var(--text); }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Service-area accordion in the mobile menu */
+.mobile-drawer .acc-btn {
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
+  min-height: 44px; padding: 12px 4px;
+  background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85); font: inherit; font-weight: 600; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; text-align: left; cursor: pointer;
+}
+.mobile-drawer .acc-btn svg { width: 14px; height: 14px; color: var(--teal); transition: transform .2s var(--ease); }
+.mobile-drawer .acc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mobile-drawer .acc-panel { padding: 2px 0 8px 14px; border-left: 2px solid var(--teal); margin: 4px 0 8px; }
+.mobile-drawer .acc-panel a { font-size: 14px; padding: 10px 4px; }
 .mobile-drawer a.cta {
   margin-top: 28px;
   background: var(--orange-ink);
@@ -1237,6 +1291,20 @@ main { padding-top: var(--header-h); }
 }
 @media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 56px; } }
+@media (min-width: 1024px) { .footer-grid.footer-grid-3 { grid-template-columns: 1.4fr 1fr 1.2fr; } }
+@media (min-width: 600px) and (max-width: 1023px) { .footer-grid-3 .footer-brand { grid-column: 1 / -1; } }
+
+/* "Areas We Serve" by region (Session 2) */
+.footer-areas { margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); }
+.footer-areas-grid { display: grid; gap: 28px 40px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .footer-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .footer-areas-grid { grid-template-columns: repeat(4, 1fr); } }
+.footer-region-h { font-size: 15px; margin: 0 0 4px; letter-spacing: 0.02em; }
+.footer-region-h a { color: var(--white); }
+.footer-region-h a:hover { color: var(--teal); }
+.site-footer a.footer-region-phone { display: inline-block; margin-bottom: 10px; color: var(--teal); font-weight: 600; font-size: 14px; }
+.site-footer a.footer-region-phone:hover { color: var(--white); }
+@media (max-width: 599px) { .footer-region ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } }
 
 .site-footer h4,
 .site-footer .footer-h {
@@ -1712,7 +1780,10 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
 }
 .comparison img.ba-img-after { clip-path: inset(0 50% 0 0); }
 
-.lbl {
+/* Before/After slider labels. Scoped to .comparison: as a global .lbl (Session 1 moved the
+   page <style> into main.css) it pulled the home stats, contact info and mobile menu labels
+   out of place. */
+.comparison .lbl {
   position: absolute;
   bottom: 14px;
   font-family: var(--font-body);
@@ -1727,12 +1798,12 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255,255,255,0.14);
 }
-.lbl-b {
+.comparison .lbl-b {
   left: 14px;
   background: rgba(15,25,45,0.78);
   color: rgba(255,255,255,0.88);
 }
-.lbl-a {
+.comparison .lbl-a {
   right: 14px;
   background: var(--teal-dark);
   color: var(--white);
