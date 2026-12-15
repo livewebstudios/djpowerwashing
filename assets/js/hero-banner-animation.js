@@ -41,12 +41,6 @@
 
     var ctx = canvas.getContext('2d');
 
-    console.log(
-      '[djpw-banner] canvas:', W + '×' + H,
-      '· hero offset:', hero.offsetWidth + '×' + hero.offsetHeight,
-      '· z-index:', canvas.style.zIndex
-    );
-
     // ── Dirty grime texture — same generator as homepage ──
     var imageData = ctx.createImageData(W, H);
     var data = imageData.data;
@@ -177,8 +171,10 @@
         gloss.style.left = '150%';
       }
 
+      // One sweep only. A loop every 5s would be moving content with no pause
+      // control (WCAG 2.2.2); the wash plus one sweep finishes in about 4s.
       runGloss();
-      setInterval(runGloss, 5000);
+      setTimeout(function () { if (gloss.parentNode) gloss.parentNode.removeChild(gloss); }, 1400);
     }
 
     setTimeout(startPass, 150);

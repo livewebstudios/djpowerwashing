@@ -51,20 +51,25 @@
   });
 
   /* ---------- Reveal-on-scroll ---------- */
-  const reveals = document.querySelectorAll('.reveal-up');
-  if ('IntersectionObserver' in window && reveals.length) {
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -80px 0px', threshold: 0.05 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
+  // window.LWS.observe(el) is the one entry point for reveals, including content
+  // inserted later by JS (blog cards, blog post). Reduced motion: show at once.
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = (!reduceMotion && 'IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -80px 0px', threshold: 0.05 })
+    : null;
+  window.LWS = window.LWS || {};
+  window.LWS.observe = function (el) {
+    if (!el) return;
+    if (io) io.observe(el); else el.classList.add('in');
+  };
+  document.querySelectorAll('.reveal-up').forEach(window.LWS.observe);
 
   /* ---------- Smooth scroll for #anchors ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -76,7 +81,7 @@
       e.preventDefault();
       const offset = (header ? header.offsetHeight : 90) + 16; // clear the fixed header
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   });
 

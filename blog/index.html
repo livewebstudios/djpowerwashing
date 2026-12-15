@@ -351,9 +351,9 @@
       list.innerHTML = posts.map(renderCard).join('');
       var cards = list.querySelectorAll('.blog-card');
       for (var i = 0; i < cards.length; i++) {
-        (function (el, idx) {
-          setTimeout(function () { el.classList.add('in'); }, 60 * idx);
-        })(cards[i], i);
+        cards[i].style.transitionDelay = (60 * (i % 3)) + 'ms';
+        if (window.LWS && window.LWS.observe) window.LWS.observe(cards[i]);
+        else cards[i].classList.add('in');
       }
     })
     .catch(function (err) {
