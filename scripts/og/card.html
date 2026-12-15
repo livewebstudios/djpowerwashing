@@ -32,10 +32,17 @@
   .phone .r { font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-soft); }
   .phone .n { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; margin-top: 2px; }
   .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--teal), #0996AB); }
+  /* ?lights=1: a string of holiday lights along the top edge (seasonal cards only) */
+  .lights { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='34' viewBox='0 0 96 34'%3E%3Cpath d='M0 4c12 6 36 6 48 0s36-6 48 0' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Cg%3E%3Crect x='10' y='6' width='4' height='5' rx='1' fill='%2394A3B8'/%3E%3Cellipse cx='12' cy='17' rx='4.2' ry='6' fill='%23FFD27A'/%3E%3Crect x='34' y='6' width='4' height='5' rx='1' fill='%2394A3B8'/%3E%3Cellipse cx='36' cy='17' rx='4.2' ry='6' fill='%236FE3F4'/%3E%3Crect x='58' y='6' width='4' height='5' rx='1' fill='%2394A3B8'/%3E%3Cellipse cx='60' cy='17' rx='4.2' ry='6' fill='%23FFFFFF'/%3E%3Crect x='82' y='6' width='4' height='5' rx='1' fill='%2394A3B8'/%3E%3Cellipse cx='84' cy='17' rx='4.2' ry='6' fill='%23FF9A6B'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 96px 34px;
+    filter: drop-shadow(0 0 6px rgba(255,210,122,0.55)); }
+  body.lit .lights { display: block; }
+  body.lit .wrap { padding-top: 64px; }
 </style>
 </head>
 <body>
   <div class="texture"></div>
+  <div class="lights"></div>
   <div class="wrap">
     <div class="logo"><img src="../../images/logo.png" alt="D&amp;J Power Washing LLC &amp; More" width="400" height="124"></div>
     <div class="eyebrow" id="eyebrow">Based in Saddle Brook. Serving all of NJ.</div>
@@ -55,6 +62,7 @@
       if (q.get('accent')) { const s = document.createElement('span'); s.className = 'accent'; s.textContent = q.get('accent'); t.appendChild(s); }
     }
     if (q.get('eyebrow')) document.getElementById('eyebrow').textContent = q.get('eyebrow');
+    if (q.get('lights')) document.body.classList.add('lit');
   </script>
 </body>
 </html>

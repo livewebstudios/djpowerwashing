@@ -424,3 +424,45 @@ class _Phone732First:
 
 
 PHONE_732_FIRST = _Phone732First()
+
+
+# Session 0 (Christmas lights push): seasonal campaign.
+# ---------------------------------------------------------------------------
+# One place for the dates. Everything with data-until hides itself in the browser after
+# this day (see the inline guard in season_bar_html and the season block in main.js).
+# Next December: change these two dates and re-run scripts/s0_t1_season_bar.py,
+# s0_t2_home.py and s0_t3_christmas_page.py.
+SEASON = {'campaign': 'christmas-lights', 'from': '2026-12-15', 'until': '2026-12-23'}
+SEASON_BAR_START = '<!-- SEASON:BAR:START -->'
+SEASON_BAR_END = '<!-- SEASON:BAR:END -->'
+
+# Runs before the rest of <body> is parsed, so nothing seasonal ever paints after the end
+# date (no flash, no layout shift): it tags <html> with season-over (CSS hides every
+# [data-until] element) and hides the bar if it was closed earlier in this browser session.
+_SEASON_GUARD = ("(function(b){if(!b)return;var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)"
+                 "+'-'+('0'+d.getDate()).slice(-2);if(t>b.getAttribute('data-until')){document.documentElement"
+                 ".classList.add('season-over');b.hidden=true;return}try{if(sessionStorage.getItem('dj-season-bar')"
+                 "===b.getAttribute('data-until'))b.hidden=true}catch(e){}})(document.getElementById('season-bar'));")
+
+
+def season_bar_html(rel):
+    """Slim navy bar above the header on every page (Session 0, T1).
+    A <header> element (page chrome, like the site header) with an explicit region role, so it
+    is not a second banner landmark. The overlap audit treats it as chrome, as it does the header."""
+    L = lambda t: link(rel, t)  # noqa: E731
+    u = SEASON['until']
+    return f'''{SEASON_BAR_START}
+<header class="season-bar" id="season-bar" role="region" aria-label="Christmas light installation" data-season="{SEASON['campaign']}" data-until="{u}" data-link-location="season_bar">
+  <div class="season-bar-inner">
+    <p class="sb-msg"><strong>Christmas Light Installation.</strong> <span class="sb-sub">Call for open December dates:</span></p>
+    <p class="sb-phones">
+      <a class="sb-phone" href="tel:2019178510"><span class="sb-num">(201) 917-8510</span> <span class="sb-region">North Jersey</span></a>
+      <span class="sb-dot" aria-hidden="true">&middot;</span>
+      <a class="sb-phone" href="tel:7327666975"><span class="sb-num">(732) 766-6975</span> <span class="sb-region">Central, Shore and South</span></a>
+    </p>
+    <a class="sb-btn" href="{L("services/christmas-light-installation.html")}">Get a <span class="sb-long">Christmas Light </span>Quote</a>
+    <button class="sb-close" type="button" aria-label="Close the Christmas lights bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<script>{_SEASON_GUARD}</script>
+{SEASON_BAR_END}'''

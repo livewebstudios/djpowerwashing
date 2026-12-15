@@ -2060,3 +2060,257 @@ main .answer a:hover { color: var(--navy); }
 @media (max-width: 767px) {
   .county-band-col h4 a, .county-band-phone, .county-band .chip { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* =====================================================================
+   SEASON (Session 0): Christmas lights bar, Home band, Booking Now pill,
+   Christmas page callout. Every piece carries data-until and disappears
+   after that date: the inline guard after the bar tags <html> with
+   .season-over before anything paints, and main.js sets [hidden].
+   ===================================================================== */
+html.season-over [data-until],
+[data-until][hidden],
+.season-bar[hidden] { display: none !important; }
+
+/* Offsets: the bar sits above the fixed header. --bar-h is the bar's fixed height,
+   --bar-top is where the header starts (0 once the page scrolls, see main.js). */
+body { --bar-h: 0px; --bar-top: 0px; }
+body:has(> .season-bar:not([hidden])) { --bar-h: 44px; --bar-top: var(--bar-h); }
+@media (max-width: 1199px) { body:has(> .season-bar:not([hidden])) { --bar-h: 64px; } }
+@media (max-width: 767px)  { body:has(> .season-bar:not([hidden])) { --bar-h: 78px; } }
+body.bar-passed:has(> .season-bar:not([hidden])) { --bar-top: 0px; }
+.site-header { top: var(--bar-top); transition: top .22s var(--ease), height .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease); }
+main { padding-top: calc(var(--header-h) + var(--bar-h)); }
+.mobile-drawer { top: calc(var(--header-h) + var(--bar-top)); }
+/* The header shrinks to 83px once scrolled; the drawer follows it (768-1023 used to leave a 16px gap) */
+.site-header.scrolled ~ .mobile-drawer { top: calc(83px + var(--bar-top)); }
+
+/* String of lights: brand colours on a thin wire, drawn along the bar's bottom edge */
+:root {
+  /* Season palette. The light-string SVGs below repeat these hexes because a url()
+     cannot read custom properties: #FFD27A amber, #6FE3F4 teal-soft, #FF9A6B warm orange. */
+  --holiday-amber: #FFD27A;          /* text on navy: 13.4:1 */
+  --holiday-amber-rgb: 255, 210, 122;
+  --teal-soft-rgb: 111, 227, 244;
+  --on-dark: rgba(255, 255, 255, 0.84);      /* body text on navy */
+  --on-dark-soft: rgba(255, 255, 255, 0.78); /* small labels and captions on navy */
+  --lights-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12' viewBox='0 0 64 12'%3E%3Cpath d='M0 2c8 3 24 3 32 0s24-3 32 0' fill='none' stroke='%23ffffff' stroke-opacity='.32'/%3E%3Cellipse cx='8' cy='6.6' rx='2' ry='2.7' fill='%23FFD27A'/%3E%3Cellipse cx='24' cy='6.6' rx='2' ry='2.7' fill='%236FE3F4'/%3E%3Cellipse cx='40' cy='6.6' rx='2' ry='2.7' fill='%23FFFFFF'/%3E%3Cellipse cx='56' cy='6.6' rx='2' ry='2.7' fill='%23FF9A6B'/%3E%3C/svg%3E");
+}
+
+.season-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1001;
+  height: var(--bar-h);
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+/* With JS the bar scrolls away with the page and the header slides up over it. */
+body.sb-js .season-bar { position: absolute; z-index: 999; }
+.season-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+  background: var(--lights-svg) repeat-x 0 0 / 64px 12px;
+  opacity: .9; pointer-events: none;
+}
+.season-bar-inner {
+  max-width: var(--max-w); height: 100%; margin: 0 auto;
+  padding: 0 var(--gutter) 9px;
+  display: grid; align-items: center; column-gap: 18px;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "msg phones btn close";
+}
+.season-bar p { color: inherit; margin: 0; white-space: nowrap; }
+.sb-msg { grid-area: msg; }
+.sb-msg strong { font-weight: 700; letter-spacing: 0.01em; }
+.sb-sub { color: var(--on-dark); }
+.sb-phones { grid-area: phones; display: flex; align-items: center; gap: 10px; }
+.sb-phone { color: inherit; display: inline-block; padding: 4px 0; }
+.sb-num { color: var(--teal-soft); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(var(--teal-soft-rgb), 0.45); text-underline-offset: 3px; }
+.sb-phone:hover .sb-num { color: var(--white); text-decoration-color: currentColor; }
+.sb-region { color: var(--on-dark-soft); font-size: 12px; margin-left: 2px; }
+.sb-dot { color: rgba(255,255,255,0.5); }
+.sb-btn {
+  grid-area: btn;
+  display: inline-block; line-height: 18px;
+  padding: 5px 14px; border-radius: 999px;
+  background: var(--teal-soft); color: var(--navy);
+  font-weight: 700; font-size: 12.5px; letter-spacing: 0.01em; white-space: nowrap;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.sb-btn:hover { background: var(--white); transform: translateY(-1px); }
+.sb-close {
+  grid-area: close;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--on-dark-soft);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.sb-close svg { width: 14px; height: 14px; }
+.sb-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+/* Bigger tap areas without changing the slim layout */
+.sb-btn, .sb-close { position: relative; }
+.sb-btn::before, .sb-close::before { content: ""; position: absolute; inset: -6px -4px; }
+.season-bar :focus-visible { outline: 2px solid var(--teal-soft); outline-offset: 2px; }
+
+/* Tablet: message and phones on two rows, button and close to the right */
+@media (max-width: 1199px) {
+  .season-bar-inner {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "msg btn close" "phones btn close";
+    align-content: center; row-gap: 3px;
+  }
+}
+/* Phones: short button, region label above each number */
+@media (max-width: 767px) {
+  .season-bar { font-size: 12.5px; }
+  .season-bar-inner { padding: 0 14px 10px; column-gap: 10px; row-gap: 5px; grid-template-areas: "msg btn close" "phones phones phones"; }
+  .sb-sub, .sb-long, .sb-dot { display: none; }
+  .sb-phones { gap: 18px; }
+  .sb-phone { display: inline-flex; flex-direction: column-reverse; line-height: 1.15; padding: 2px 0; }
+  .sb-num { font-size: 13.5px; }
+  .sb-region { margin: 0 0 1px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sb-btn { padding: 4px 12px; font-size: 12px; }
+  .sb-close { width: 28px; height: 28px; margin-right: -6px; }
+}
+/* 320 to 359: tighten the first row so the close button stays on screen */
+@media (max-width: 359px) {
+  .season-bar-inner { padding-left: 10px; padding-right: 10px; column-gap: 6px; }
+  .sb-msg strong { font-size: 12px; letter-spacing: 0; }
+  .sb-btn { padding: 4px 10px; }
+  .sb-close { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .sb-btn { transition: none; }
+}
+
+/* ---------- Season: Home band ---------- */
+.season-band-section { padding-top: 72px; padding-bottom: 0; }
+@media (max-width: 767px) { .season-band-section { padding-top: 48px; } }
+.season-band {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center;
+  padding: 60px 48px 48px;
+  border-radius: var(--r-xl);
+  color: var(--on-dark);
+  background:
+    radial-gradient(260px circle at 96% 4%, rgba(var(--holiday-amber-rgb), 0.16), transparent 70%),
+    radial-gradient(320px circle at 0% 100%, rgba(11,188,212,0.16), transparent 70%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  box-shadow: var(--shadow-pop);
+}
+@media (min-width: 1024px) { .season-band { padding: 72px 64px 64px; } }
+@media (min-width: 1200px) { .season-band { grid-template-columns: 1.05fr 1fr; gap: 56px; } }
+/* string of lights along the top edge, and warm light dots kept to the side padding (never behind text) */
+.season-band::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 12px; z-index: -1;
+  background: var(--lights-svg) repeat-x 0 0 / 64px 12px;
+}
+.season-band::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 1.6% 30%, rgba(var(--holiday-amber-rgb), 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 1.6% 58%, rgba(var(--teal-soft-rgb), 0.45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 1.6% 86%, rgba(var(--holiday-amber-rgb), 0.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 98.4% 24%, rgba(255,255,255,0.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 98.4% 52%, rgba(var(--holiday-amber-rgb), 0.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 98.4% 80%, rgba(var(--teal-soft-rgb), 0.45) 0 1.5px, transparent 2.5px);
+}
+.season-band h2 { color: var(--white); margin-bottom: 16px; }
+.season-band .eyebrow { margin-bottom: 18px; }
+.season-band-lead { color: var(--on-dark); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.7; max-width: 52ch; }
+.season-checks { display: grid; grid-template-columns: 1fr; gap: 10px 28px; margin: 26px 0 22px; }
+@media (min-width: 560px) { .season-checks { grid-template-columns: repeat(2, auto); justify-content: start; } }
+.season-checks li { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 600; font-size: 15px; }
+.season-checks svg { width: 18px; height: 18px; color: var(--teal-soft); flex-shrink: 0; }
+.season-band-line { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--holiday-amber); margin-bottom: 22px; }
+.season-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+.season-calls { display: flex; flex-wrap: wrap; gap: 14px; }
+.season-call { display: flex; flex-direction: column; gap: 7px; }
+.season-call-region { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-soft); padding-left: 2px; }
+.season-band-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--teal-soft); font-weight: 600; font-size: 15px;
+  border-bottom: 2px solid rgba(var(--teal-soft-rgb), 0.5); padding-bottom: 3px;
+  transition: gap .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.season-band-link:hover { gap: 12px; color: var(--white); border-color: var(--white); }
+.season-band :focus-visible { outline: 2px solid var(--teal-soft); outline-offset: 3px; }
+.season-band-media { margin: 0; max-width: 720px; }
+.season-band-media img {
+  width: 100%; height: auto; aspect-ratio: 1408 / 768; object-fit: cover;
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+}
+@media (max-width: 767px) {
+  .season-band { padding: 44px 22px 28px; border-radius: var(--r-lg); gap: 28px; }
+  .season-actions, .season-calls, .season-call { width: 100%; }
+  .season-actions { align-items: stretch; }
+  .season-actions .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.3; min-height: 48px; }
+  .season-call-region { text-align: center; }
+  /* 44px tap target: the extra height goes above the text so the underline stays under it */
+  .season-actions { margin-bottom: 10px; }
+  .season-band-link { min-height: 44px; padding: 18px 0 4px; align-items: flex-end; }
+}
+
+/* Small caption under an illustrative (AI or stock) photo: the truth rule. */
+.photo-note { font-size: 13px; color: var(--text-soft); margin-top: 10px; font-style: italic; }
+.season-band .photo-note { color: var(--on-dark-soft); }
+
+/* ---------- Season: Booking Now pill on the services-grid Christmas card ---------- */
+.season-pill {
+  position: absolute; top: 14px; left: 14px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 10px; border-radius: 999px;
+  background: var(--navy); color: var(--white);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;
+  box-shadow: 0 6px 18px rgba(10,22,40,0.28);
+}
+.season-pill::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--holiday-amber); box-shadow: 0 0 0 3px rgba(var(--holiday-amber-rgb), 0.25);
+}
+
+/* Motion: the lights glow softly. Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .season-band::before { animation: season-twinkle 2.8s ease-in-out infinite alternate; }
+  .season-pill::before { animation: season-twinkle 1.6s ease-in-out infinite alternate; }
+}
+@keyframes season-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* ---------- Season: Christmas page booking callout (in the navy page hero) ---------- */
+.season-callout {
+  position: relative; overflow: hidden;
+  margin-top: 30px; max-width: 760px;
+  padding: 34px 28px 26px;
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(var(--teal-soft-rgb), 0.35);
+}
+.season-callout::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 12px;
+  background: var(--lights-svg) repeat-x 0 0 / 64px 12px;
+}
+.season-callout-h {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+  font-family: var(--font-display); font-size: clamp(18px, 2vw, 22px); font-weight: 600;
+  color: var(--white) !important; margin-bottom: 10px;
+}
+.season-callout-h strong { color: var(--holiday-amber); font-weight: 700; }
+.season-callout-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--holiday-amber); box-shadow: 0 0 0 4px rgba(var(--holiday-amber-rgb), 0.22); }
+.season-callout p:not(.season-callout-h) { color: var(--on-dark); line-height: 1.7; }
+.season-callout p a { font-weight: 700; white-space: nowrap; }
+.season-callout .btn { margin-top: 18px; }
+.season-callout :focus-visible { outline: 2px solid var(--teal-soft); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .season-callout { padding: 32px 18px 20px; }
+  .season-callout .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .season-callout-dot { animation: season-twinkle 1.6s ease-in-out infinite alternate; }
+}
+
+/* Christmas photo, larger, in the page body */
+.season-photo { margin: 36px 0 12px; }
+.season-photo img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: var(--shadow-hover); }
+.prose .season-faq h2 { margin-bottom: 24px; }

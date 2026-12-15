@@ -303,6 +303,21 @@
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main">Skip to main content</a>
+<!-- SEASON:BAR:START -->
+<header class="season-bar" id="season-bar" role="region" aria-label="Christmas light installation" data-season="christmas-lights" data-until="2026-12-23" data-link-location="season_bar">
+  <div class="season-bar-inner">
+    <p class="sb-msg"><strong>Christmas Light Installation.</strong> <span class="sb-sub">Call for open December dates:</span></p>
+    <p class="sb-phones">
+      <a class="sb-phone" href="tel:2019178510"><span class="sb-num">(201) 917-8510</span> <span class="sb-region">North Jersey</span></a>
+      <span class="sb-dot" aria-hidden="true">&middot;</span>
+      <a class="sb-phone" href="tel:7327666975"><span class="sb-num">(732) 766-6975</span> <span class="sb-region">Central, Shore and South</span></a>
+    </p>
+    <a class="sb-btn" href="services/christmas-light-installation.html">Get a <span class="sb-long">Christmas Light </span>Quote</a>
+    <button class="sb-close" type="button" aria-label="Close the Christmas lights bar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<script>(function(b){if(!b)return;var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(t>b.getAttribute('data-until')){document.documentElement.classList.add('season-over');b.hidden=true;return}try{if(sessionStorage.getItem('dj-season-bar')===b.getAttribute('data-until'))b.hidden=true}catch(e){}})(document.getElementById('season-bar'));</script>
+<!-- SEASON:BAR:END -->
 
 <!-- ========== HEADER ========== -->
 <header class="site-header">
@@ -558,6 +573,40 @@
   </div>
 </section>
 
+<!-- SEASON:BAND:START -->
+<!-- ========== CHRISTMAS LIGHTS (season band, hides itself after 2026-12-23) ========== -->
+<section class="section season-band-section" data-until="2026-12-23" aria-labelledby="season-band-h">
+  <div class="container">
+    <div class="season-band reveal-up" data-link-location="season_band">
+      <div class="season-band-copy">
+        <span class="eyebrow dark">Holiday Lights</span>
+        <h2 id="season-band-h">Christmas Lights, Without the Ladder</h2>
+        <p class="season-band-lead">We design it, hang it, fix it if a strand goes out, and take it all down after the holidays. Homes and businesses across New Jersey.</p>
+        <ul class="season-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Design Consultation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Commercial-Grade LEDs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> In-Season Repairs Included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Takedown and Storage Included</li>
+        </ul>
+        <p class="season-band-line">Call for open December dates.</p>
+        <div class="season-actions">
+          <a href="contact.html?service=christmas" class="btn btn-primary">Get a Free Christmas Light Quote <span class="arrow">&rarr;</span></a>
+          <div class="season-calls">
+            <div class="season-call"><a href="tel:2019178510" class="btn btn-secondary light">Call (201) 917-8510</a><span class="season-call-region">North Jersey</span></div>
+            <div class="season-call"><a href="tel:7327666975" class="btn btn-secondary light">Call (732) 766-6975</a><span class="season-call-region">Central, Shore and South</span></div>
+          </div>
+        </div>
+        <a href="services/christmas-light-installation.html" class="season-band-link">See Christmas light installation <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <figure class="season-band-media">
+        <img loading="lazy" width="1408" height="768" src="images/blog/blog-christmas-lights.jpg" alt="Two-story house at dusk with white Christmas lights along the roofline and on the shrubs">
+          <figcaption class="photo-note">Illustrative image</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<!-- SEASON:BAND:END -->
+
 <!-- ========== SERVICES PREVIEW ========== -->
 <section class="section">
   <div class="container">
@@ -614,7 +663,7 @@
       </a>
 
       <a href="services/christmas-light-installation.html" class="service-card reveal-up" data-delay="200">
-        <div class="thumb"><img loading="lazy" width="426" height="285" src="images/servicethumbs/christmalight.jpg" alt="Home lit with white Christmas lights at night"></div>
+        <div class="thumb"><span class="season-pill" data-until="2026-12-23">Booking Now</span><img loading="lazy" width="426" height="285" src="images/servicethumbs/christmalight.jpg" alt="Home lit with white Christmas lights at night"></div>
         <div class="body">
           <h3>Christmas Light Installation</h3>
           <p>Skip the ladder. We design, install and remove professional holiday lights. Magic without the stress.</p>

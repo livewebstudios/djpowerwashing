@@ -1,7 +1,7 @@
 /* =====================================================================
    D&J POWER WASHING — main.js
-   Sticky header, mobile drawer, active state, reveal-on-scroll, form,
-   GA4 events (generate_lead, click_call, click_email)
+   Season bar, sticky header, mobile drawer, active state, reveal-on-scroll,
+   form (with ?service= prefill), GA4 events (generate_lead, click_call, click_email)
    ===================================================================== */
 (function () {
   'use strict';
@@ -11,11 +11,36 @@
   const drawer  = document.querySelector('.mobile-drawer');
   const navLinks = document.querySelectorAll('.nav-link, .nav-dropdown a, .mobile-drawer a');
 
+  /* ---------- Season (Christmas lights): bar, Home band, Booking Now pill ----------
+     Every element with data-until="YYYY-MM-DD" hides itself after that day (local time).
+     The inline guard after the bar already did this before first paint; this covers any
+     element with its own date. The bar scrolls away with the page (the header slides up
+     over it) and its close button keeps it closed for the rest of the browser session. */
+  const seasonBar = document.getElementById('season-bar');
+  (function () {
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      if (today > el.getAttribute('data-until')) el.hidden = true;
+    });
+    if (!seasonBar || seasonBar.hidden) return;
+    document.body.classList.add('sb-js');
+    const close = seasonBar.querySelector('.sb-close');
+    if (close) close.addEventListener('click', function () {
+      seasonBar.hidden = true;
+      document.body.classList.remove('sb-js', 'bar-passed');
+      try { sessionStorage.setItem('dj-season-bar', seasonBar.getAttribute('data-until')); } catch (e) { /* private mode */ }
+      const next = document.querySelector('.site-header .site-logo');
+      if (next) next.focus();
+    });
+  })();
+
   /* ---------- Sticky header ---------- */
   let lastScroll = 0;
   function onScroll() {
     const y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle('scrolled', y > 60);
+    if (seasonBar && !seasonBar.hidden) document.body.classList.toggle('bar-passed', y > 4);
     lastScroll = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -141,7 +166,8 @@
     if (!a) return;
     const href = a.getAttribute('href');
     if (href.indexOf('tel:') === 0) {
-      track('click_call', { phone_number: href.slice(4), link_location: a.closest('footer') ? 'footer' : (a.closest('header, .mobile-drawer') ? 'header' : 'body') });
+      const zone = a.closest('[data-link-location]'); // season_bar, season_band, season_callout
+      track('click_call', { phone_number: href.slice(4), link_location: zone ? zone.getAttribute('data-link-location') : (a.closest('footer') ? 'footer' : (a.closest('header, .mobile-drawer') ? 'header' : 'body')) });
     } else {
       track('click_email', { email_address: href.slice(7).split('?')[0] });
     }
@@ -160,6 +186,7 @@
       submitBtn.innerHTML = 'Sending...';
 
       const data = new FormData(form);
+      const service = String(data.get('service') || '');
       fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -167,7 +194,7 @@
       })
       .then(function (r) {
         if (r.ok) {
-          track('generate_lead', { form_id: form.getAttribute('id') || form.className || 'formspree', page_path: window.location.pathname });
+          track('generate_lead', { form_id: form.getAttribute('id') || form.className || 'formspree', page_path: window.location.pathname, service: service });
           form.reset();
           if (msgEl) {
             msgEl.className = 'form-msg success';
@@ -189,6 +216,34 @@
       });
     });
   });
+
+  /* ---------- Contact: ?service=christmas preselects the service and scrolls to the form ----------
+     Matches the start of an option's slug, so ?service=christmas, ?service=snow-removal
+     and ?service=gutter all work. Unknown values are ignored. */
+  (function () {
+    const sel = document.querySelector('form[action*="formspree.io"] select[name="service"]');
+    if (!sel) return;
+    let want = '';
+    try { want = new URLSearchParams(window.location.search).get('service') || ''; } catch (e) { return; }
+    const slug = function (s) { return String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+    const key = slug(want);
+    if (!key) return;
+    const opt = Array.prototype.find.call(sel.options, function (o) { return o.value && slug(o.value).indexOf(key) === 0; });
+    if (!opt) return;
+    sel.value = opt.value;
+    const form = sel.form;
+    let landed = -1;
+    function go() {
+      const offset = (header ? header.offsetHeight : 90) + 16;
+      landed = Math.max(0, Math.round(form.getBoundingClientRect().top + window.scrollY - offset));
+      window.scrollTo({ top: landed, behavior: 'auto' });
+    }
+    go();
+    // Fonts and images can move the form after the first jump; land again unless the visitor scrolled.
+    window.addEventListener('load', function () {
+      if (Math.abs((window.scrollY || 0) - landed) < 4) go();
+    }, { once: true });
+  })();
 
   /* ---------- Year stamp ---------- */
   const yr = document.querySelector('[data-year]');
