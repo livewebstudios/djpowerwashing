@@ -1602,9 +1602,6 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
 /* ---------- FORM HONEYPOT (Formspree _gotcha) ---------- */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-/* ---------- PHOTO NOTE (illustrative images until real job photos arrive) ---------- */
-.photo-note { font-size: 13px; color: var(--text-soft); margin-top: 10px; font-style: italic; }
-.page-hero .photo-note { color: rgba(255,255,255,0.75); }
 
 /* ---------- UTILITIES (moved from inline style attributes, Session 1) ---------- */
 .u-mt-0 { margin-top: 0 !important; }

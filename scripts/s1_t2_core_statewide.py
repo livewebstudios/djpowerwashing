@@ -17,7 +17,7 @@ Every touched line is written without em dashes.
 import re
 from sitelib import read, write, set_head, replace_all
 
-PHOTO_NOTE = '<p class="photo-note">Illustrative images. Real D&amp;J job photos are coming soon.</p>'
+PHOTO_NOTE = ''  # visible 'illustrative images' note removed at Jon's request, 2026-12-15
 AI_COMMENT = '<!-- PHOTO NEEDED: real D&J job photos. The images below are AI-generated (C2PA trainedAlgorithmicMedia) or unverified stock. Do not present them as D&J work. -->'
 
 EDITS = {}
@@ -40,7 +40,7 @@ EDITS['index.html'] = dict(
          '<p class="hero-sub">Based in Saddle Brook. Serving all of New Jersey, from Bergen County to Cape May.</p>'),
         ('<p class="hero-body">Transform your property\'s exterior with D&amp;J Power Washing — a family-owned company serving Saddle Brook, Rochelle Park, Paramus, and all of Bergen County, NJ. We use advanced techniques and eco-friendly solutions to strip years of grime and reveal a fresh, vibrant appearance.</p>',
          '<p class="hero-body">D&amp;J Power Washing is a family-owned company with two crews. One works North Jersey out of Saddle Brook. The other covers Central Jersey, the Shore and South Jersey. We use eco-friendly solutions to strip years of grime off homes and businesses.</p>'),
-        ('<div class="where">Saddle Brook, NJ · Soft House Wash</div>', '<div class="where">Soft House Wash · Illustrative image</div>'),
+        ('<div class="where">Saddle Brook, NJ · Soft House Wash</div>', '<div class="where">Soft House Wash</div>'),
         ('<div class="what">15 years of grime — gone in one visit.</div>', '<div class="what">Years of grime, gone in one visit.</div>'),
         ('<div class="stat"><div class="num">15</div><div class="lbl">Years Serving Bergen County</div></div>',
          '<div class="stat"><div class="num">15+</div><div class="lbl">Years in Business</div></div>'),
