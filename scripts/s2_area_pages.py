@@ -14,12 +14,16 @@ and footer links switch to the new page), s2_t3_hub.py (hub map and cards), buil
 """
 import html
 import importlib.util
+import json
 import os
 import sys
 from sitelib import (ROOT, SITE, GA4, PHONES, REGIONS, read, write, header_html, drawer_html, footer_html,
                      county_href, county_exists, phone_732_first, link, region_of)
 
 CONTENT = os.path.join(ROOT, 'scripts', 'content')
+# Session 3: official municipality lists for all 21 counties (Census 2024 Gazetteer). A content file
+# that sets 'county' and no 'municipalities' gets its list from here.
+MUNIS = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'nj_municipalities_2024.json'), encoding='utf-8'))
 
 SERVICES = [  # (slug, name) in the order the service pages list them
     ('soft-house-wash', 'Soft House Wash'),
@@ -119,7 +123,7 @@ def render(P):
 
     # --- towns (official list, in columns; link the ones that have pages)
     towns = []
-    for name in P['municipalities']:
+    for name in P.get('municipalities') or MUNIS[P['county']]:
         target = P.get('town_links', {}).get(name)
         towns.append(f'          <li><a href="{L(target)}">{name}</a></li>' if target else f'          <li>{name}</li>')
 

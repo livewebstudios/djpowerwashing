@@ -33,7 +33,7 @@ LABEL_NUDGE = {
 # Card copy. The seven counties that already had cards keep their exact wording (rule 8).
 # The rest name real municipalities only: no claims about jobs or local conditions.
 BLURBS = {
-    'Bergen': 'Our regional service hub, covering all 70+ municipalities of Bergen County with residential and commercial exterior cleaning.',
+    'Bergen': 'Our regional service hub, covering all 70 municipalities of Bergen County with residential and commercial exterior cleaning.',
     'Hudson': 'Jersey City, Hoboken, Bayonne, Union City, Secaucus. Brownstones, condos, storefronts, and warehouses across the Gold Coast.',
     'Essex': 'Newark, Montclair, Bloomfield, West Orange, Livingston, Maplewood. From urban storefronts to leafy Victorian neighborhoods.',
     'Passaic': 'Paterson, Clifton, Wayne, Hawthorne, Pompton Lakes. Right next door to Bergen and a regular run for our crew.',
@@ -45,7 +45,7 @@ BLURBS = {
     'Middlesex': 'New Brunswick, Edison, Woodbridge, Piscataway, Perth Amboy, Monroe. Homes, apartments and commercial property along the Turnpike.',
     'Somerset': 'Somerville, Bridgewater, Franklin, Hillsborough, Bernardsville, Bound Brook. Single-family neighborhoods and town centers.',
     'Hunterdon': 'Flemington, Clinton, Lambertville, Readington, Raritan Township. Homes, barns and long driveways in western Central Jersey.',
-    'Mercer': 'Trenton, Princeton, Hamilton, Ewing, Lawrence, Hopewell. From the state capital to Princeton\'s stone and brick.',
+    'Mercer': 'Trenton, Princeton, Hamilton, Ewing, Lawrence, Hopewell. From the state capital to Princeton\'s historic districts.',
     'Monmouth': 'Freehold, Red Bank, Long Branch, Asbury Park, Middletown, Union Beach. Bayshore and oceanfront towns alike.',
     'Burlington': 'Mount Holly, Moorestown, Mount Laurel, Medford, Burlington City, Willingboro. The largest county in New Jersey by land area.',
     'Camden': 'Camden, Cherry Hill, Haddonfield, Collingswood, Voorhees, Gloucester Township. Neighborhoods across the river from Philadelphia.',
