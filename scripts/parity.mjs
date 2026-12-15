@@ -19,7 +19,8 @@
 // every other comparison.
 //
 // parity-allow.json: [{ "page": "index.html" | "*", "check": "text" | "added" | ..., "match":
-// "substring of the difference" (optional), "reason": "why" }]. Every entry needs a reason.
+// "substring of the difference" (optional), "exact": true (optional: the whole difference must
+// equal "match"), "reason": "why" }]. Every entry needs a reason.
 // Unused entries are listed.
 
 import fs from 'node:fs';
@@ -47,7 +48,8 @@ for (const a of allow) if (!a.reason) { console.error(`parity-allow.json: entry 
 const used = new Set();
 const diffs = [];
 function diff(page, check, detail) {
-  const i = allow.findIndex((a) => (a.page === page || a.page === '*') && a.check === check && (!a.match || detail.includes(a.match)));
+  const i = allow.findIndex((a) => (a.page === page || a.page === '*') && a.check === check
+    && (!a.match || (a.exact ? detail === a.match : detail.includes(a.match))));
   if (i >= 0) { used.add(i); return; }
   diffs.push({ page, check, detail });
 }

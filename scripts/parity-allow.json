@@ -1,11 +1,13 @@
 [
-  { "page": "index.html", "check": "added", "match": "hero-photo", "reason": "Handoff section 7: the added hero photo after-pavers.jpg (section 5.3, the rounded photo hero card)." },
-  { "page": "index.html", "check": "added", "match": "google-chip", "reason": "Handoff section 7: the \"5.0 Google Rated\" and \"Read our reviews\" chip text, inside today's reviews link next to today's gr2.jpg (section 5.3)." },
-  { "page": "index.html", "check": "added", "match": "quote-bar", "reason": "Handoff section 7: the quote bar and its option labels (section 5.4), a GET form to contact.html." },
-  { "page": "index.html", "check": "added", "match": "quote-dock", "reason": "Handoff section 7: the quote bar and its option labels. This is the compact copy that docks under the header on desktop (section 5.4, the signature move)." },
-  { "page": "index.html", "check": "added", "match": "mobile-bar", "reason": "Handoff section 7: the quote bar. On phones its docked version is the bottom Call and Free Estimate bar with the call sheet (sections 5.4 and Mobile)." },
-  { "page": "index.html", "check": "added", "match": "trust-lines", "reason": "Handoff section 7: the short lines on the trust tiles (section 5.5), each a piece of a sentence already on Home." },
-  { "page": "index.html", "check": "added", "match": "why-tag", "reason": "Handoff section 7: the \"Two crews, all 21 counties\" tag with both numbers on the Why photo (section 5.7)." },
-  { "page": "index.html", "check": "added", "match": "card-meta", "reason": "Handoff section 7: the service card meta lines: the category tags, \"All of New Jersey\", the three checks, \"Free Estimate\" and \"No cost, no pressure\" (section 5.9)." },
-  { "page": "index.html", "check": "added", "match": "how-it-works", "reason": "Handoff section 7: the How It Works section, one H2, three H3s, three lines (section 5.10)." }
+  {"page": "index.html", "check": "added", "match": "hero-photo", "reason": "Handoff section 7: the added hero photo after-pavers.jpg (section 5.3, the rounded photo hero card)."},
+  {"page": "index.html", "check": "added", "match": "google-chip", "reason": "Handoff section 7: the \"5.0 Google Rated\" and \"Read our reviews\" chip text, inside today's reviews link next to today's gr2.jpg (section 5.3)."},
+  {"page": "index.html", "check": "added", "match": "quote-bar", "reason": "Handoff section 7: the quote bar and its option labels (section 5.4), a GET form to contact.html."},
+  {"page": "index.html", "check": "added", "match": "quote-dock", "reason": "Handoff section 7: the quote bar and its option labels. This is the compact copy that docks under the header on desktop (section 5.4, the signature move)."},
+  {"page": "index.html", "check": "added", "match": "mobile-bar", "reason": "Handoff section 7: the quote bar. On phones its docked version is the bottom Call and Free Estimate bar with the call sheet (sections 5.4 and Mobile)."},
+  {"page": "index.html", "check": "added", "match": "trust-lines", "reason": "Handoff section 7: the short lines on the trust tiles (section 5.5), each a piece of a sentence already on Home."},
+  {"page": "index.html", "check": "added", "match": "why-tag", "reason": "Handoff section 7: the \"Two crews, all 21 counties\" tag with both numbers on the Why photo (section 5.7)."},
+  {"page": "index.html", "check": "added", "match": "card-meta", "reason": "Handoff section 7: the service card meta lines: the category tags, \"All of New Jersey\", the three checks, \"Free Estimate\" and \"No cost, no pressure\" (section 5.9)."},
+  {"page": "index.html", "check": "added", "match": "how-it-works", "reason": "Handoff section 7: the How It Works section, one H2, three H3s, three lines (section 5.10)."},
+  {"page": "*", "check": "header-links", "match": "added tel:2019178510 | (201) 917-8510", "exact": true, "reason": "Jon's request in Session 2 (after the merge): both header numbers are tappable. From 1200px the stacked 201 and 732 numbers are tel: links (below 1200px the round button stays the only phone control, so the page's region number is in the HTML twice). Header only; nothing else changes."},
+  {"page": "*", "check": "header-links", "match": "added tel:7327666975 | (732) 766-6975", "exact": true, "reason": "Jon's request in Session 2 (after the merge): both header numbers are tappable. From 1200px the stacked 201 and 732 numbers are tel: links (below 1200px the round button stays the only phone control, so the page's region number is in the HTML twice). Header only; nothing else changes."}
 ]
