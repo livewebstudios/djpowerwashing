@@ -70,9 +70,14 @@
     doc.classList.add('has-rail');
     doc.style.setProperty('--rail-h', rail.offsetHeight + 'px');
 
+    var dock = rail.parentNode, hero = document.querySelector('main .page-hero');
     var current = null, queued = false;
     function update() {
       queued = false;
+      // The rail shows once the hero has scrolled up under the header (instantly: no animation).
+      var head = document.querySelector('.site-header');
+      var on = !hero || hero.getBoundingClientRect().bottom < (head ? head.getBoundingClientRect().bottom : 0) + 8;
+      dock.classList.toggle('rail-on', on);
       // The current chapter: the last heading above the upper third of the screen.
       var line = window.innerHeight * 0.33, pick = 0;
       heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= line) pick = i; });

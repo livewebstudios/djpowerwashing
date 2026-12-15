@@ -16,27 +16,30 @@
 
 /* ---------- LAYOUT AND RHYTHM ---------- */
 main .container { max-width: calc(var(--hb-max) + 2 * var(--hb-gutter)); padding-left: var(--hb-gutter); padding-right: var(--hb-gutter); }
-main .section { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); background: transparent; }
-main .section.alt { background: var(--band); }
-main .section.alt + .section.alt { background: var(--white); }   /* two band sections in a row (county FAQ after Top Services) alternate back to white */
+/* Media and motion pass: every section of an inner page is a band with one of the five surfaces
+   (home-base.css). The old .section.alt rhythm is replaced by the surface classes. */
+:root { --band-pad: clamp(56px, 7vw, 96px); }
+body:not(.page-home) { background: var(--sky-pale); }   /* behind the header, matching the top of the sky hero */
+body:not(.page-home) .site-footer { margin-top: 0; }   /* the last band meets the footer */
+main .section, main .band { padding-top: var(--band-pad); padding-bottom: var(--band-pad); }
+main .band.wl { padding-top: calc(var(--band-pad) + var(--wl-h)); }
+main .band:has(+ .band.wl) { padding-bottom: calc(var(--band-pad) + var(--wl-h)); }   /* the next band's curve rides over this one */
 main .section-head { margin-bottom: clamp(28px, 3.4vw, 44px); max-width: 780px; }
-body.page-about { background: var(--page-sky) no-repeat, var(--white); }   /* waterbg.jpg retired, as on Home */
-@media (max-width: 767px) { body.page-about { background: var(--page-sky) no-repeat, var(--white); } }
 
 /* ---------- TYPE ---------- */
-main h1, main h2, main h3, main h4 { color: var(--ink); font-family: var(--font-display); }
+main h1, main h2, main h3, main h4 { color: var(--sf-h, var(--ink)); font-family: var(--font-display); }
 main h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
 main .section-head h2 { font-size: clamp(30px, 3.2vw, 44px); }
 main h3 { font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
-main p { color: var(--hb-text); }
-main .lead { color: var(--hb-soft); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; }
+main p { color: var(--sf-t, var(--hb-text)); }
+main .lead { color: var(--sf-soft, var(--hb-soft)); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; }
 main .eyebrow {
   padding: 0; margin-bottom: 14px; background: none; border: 0; border-radius: 0;
-  font: 700 12.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--teal-dark);
+  font: 700 12.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--sf-ey, var(--teal-dark));
 }
 main .eyebrow.dark { background: none; border: 0; color: var(--teal-soft); }
-main p a:not(.btn):not(.btn-link), main .feature-list li a, main .answer a { color: var(--teal-dark); }
-main p a:not(.btn):not(.btn-link):hover, main .feature-list li a:hover, main .answer a:hover { color: var(--ink); }
+main p a:not(.btn):not(.btn-link), main .feature-list li a, main .answer a { color: var(--sf-a, var(--teal-dark)); }
+main p a:not(.btn):not(.btn-link):hover, main .feature-list li a:hover, main .answer a:hover { color: var(--sf-h, var(--ink)); }
 
 /* ---------- BUTTONS: navy pills (the orange is retired) ---------- */
 main .btn { min-height: 48px; padding: 14px 26px; border-radius: 999px; font: 600 15px/1.2 var(--font-body); letter-spacing: 0; }
@@ -128,60 +131,27 @@ html.season-over main .page-hero.ph-holiday .crumbs a { color: var(--teal-dark);
 html.season-over main .page-hero.ph-holiday .crumbs > span:last-child { color: var(--ink); }
 
 /* =====================================================================
-   PROSE COLUMN AND ASIDE
+   ASIDE CARD (the estimate card; on About it keeps the video)
    ===================================================================== */
-main .split { gap: clamp(36px, 5vw, 72px); }
-@media (min-width: 1024px) { main .split { grid-template-columns: minmax(0, 1fr) 360px; } }
-main .prose { max-width: 760px; }
-main .prose p { color: var(--hb-text); font-size: 16.5px; line-height: 1.75; }
-main .prose h2 { margin: clamp(44px, 5vw, 64px) 0 18px; }
-main .prose h2.u-mt-0, main .prose > h2:first-child { margin-top: 0; }
-main .prose h3 { margin: 30px 0 10px; }
-main .prose h3 > a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-main .prose h3 > a:hover { color: var(--teal-dark); }
-main .prose ul:not(.feature-list):not(.where-tiles) li::before { background: var(--teal); height: 2px; top: 11px; }
-
-/* Aside: white card, phones by region */
 main .aside-card {
   background: var(--white); border: 1px solid var(--hb-line); border-top: 1px solid var(--hb-line);
   border-radius: var(--rad-card); box-shadow: var(--card-shadow);
-  padding: 30px 28px; top: calc(var(--header-h) + 24px);
+  padding: 30px 28px; position: static;
 }
 main .aside-card:hover { box-shadow: var(--card-shadow); }
 main .aside-card h3 { font-size: 20px; margin-bottom: 10px; }
-main .aside-card p { color: var(--hb-soft); }
+main .aside-card p { color: var(--sf-soft, var(--hb-soft)); }
 main .aside-card .phone { border-top: 1px solid var(--hairline-soft); text-align: left; display: grid; gap: 2px; }
-main .aside-card .phone .l { font: 700 11px/1.3 var(--font-body); letter-spacing: .14em; color: var(--teal-dark); margin: 10px 0 0; }
-main .aside-card .phone a { font-size: 21px; color: var(--ink); padding: 2px 0; }
-main .aside-card .phone a:hover { color: var(--teal-dark); }
+main .aside-card .phone .l { font: 700 11px/1.3 var(--font-body); letter-spacing: .14em; color: var(--sf-ey, var(--teal-dark)); margin: 10px 0 0; }
+main .aside-card .phone a { font-size: 21px; color: var(--sf-h, var(--ink)); padding: 2px 0; }
+main .aside-card .phone a:hover { color: var(--sf-a, var(--teal-dark)); }
 main .aside-card .phone a + .l { margin-top: 12px; }
-
-/* County and town pages: the aside column holds the jump list above the card, and sticks */
-main .aside-col { display: grid; gap: 18px; align-content: start; }
-main .aside-col .aside-card { position: static; }
-@media (min-width: 1024px) { main .aside-col { position: sticky; top: calc(var(--header-h) + 20px); } }
-main .jump-list { padding: 18px 18px 14px; border-radius: var(--rad-tile); background: var(--band); border: 1px solid var(--hb-line); }
-main .jump-list[hidden] { display: none; }
-main .jump-label { margin: 0 0 10px; font: 700 11px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); }
-main .jump-list ul { display: flex; flex-wrap: wrap; gap: 8px; }
-main .jump-chip {
-  display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; border-radius: 999px;
-  background: var(--white); border: 1px solid var(--hb-line-strong);
-  font: 600 12.5px/1.25 var(--font-body); color: var(--ink);
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-main .jump-chip:hover { background: var(--teal-tint); border-color: var(--teal-border); }
-main .jump-chip[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--white); }
-@media (max-width: 1023px) { main .jump-list { display: none; } }   /* desktop only; phones read top to bottom */
-@media (min-width: 1024px) and (max-height: 760px) { main .aside-col { position: static; } }
 
 /* =====================================================================
    SHARED KIT
    ===================================================================== */
 /* Numbered steps: cards with the teal gradient circle */
 main .steps { gap: 18px; margin-top: 8px; }
-@media (min-width: 768px) { main .prose .steps { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { main .prose .steps { grid-template-columns: repeat(2, 1fr); } }
 main .step {
   background: var(--white); border: 1px solid var(--hb-line); border-radius: var(--rad-card);
   box-shadow: var(--card-shadow); padding: 24px 22px 22px;
@@ -198,14 +168,13 @@ main .step p { color: var(--hb-soft); font-size: 15px; line-height: 1.65; margin
 
 /* Feature lists: pastel icon wells */
 main .feature-list { max-width: none; gap: 12px; margin: 20px 0 8px; counter-reset: fl; }
-@media (min-width: 768px) { main .prose .feature-list { grid-template-columns: repeat(2, 1fr); } }
 main .feature-list li {
   position: relative; padding: 18px 18px 18px 72px; min-height: 84px;
   background: var(--white); border: 1px solid var(--hb-line); border-left: 1px solid var(--hb-line);
   border-radius: var(--rad-tile); box-shadow: var(--card-shadow);
   font-size: 14.5px; line-height: 1.6; color: var(--hb-soft);
 }
-main .prose .feature-list li { margin: 0; }
+main .feature-list li { margin: 0; }
 main .feature-list li::before {
   content: ""; position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 12px;
   background: var(--p-green-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E7A43' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 20px no-repeat;
@@ -216,31 +185,27 @@ main .feature-list li:nth-child(4n+4)::before { background-color: var(--p-rose-b
 main .feature-list li strong { color: var(--ink); font: 600 15.5px/1.35 var(--font-display); margin-bottom: 4px; }
 
 /* Service lists (county and town pages) */
-main .prose ul.svc-list:not(.where-tiles) li { padding: 12px 0 12px 28px; margin: 0; border-bottom: 1px solid var(--hairline-soft); }
-main .prose ul.svc-list:not(.where-tiles) li::before { top: 23px; }
-main .prose ul.svc-list li a strong { color: var(--ink); }
-main .prose ul.svc-list li a:hover strong { color: var(--teal-dark); }
-main .prose ul.town-cols li { color: var(--hb-text); }
-main .prose .area-note { background: var(--teal-tint); border: 1px solid var(--teal-border); border-left: 1px solid var(--teal-border); border-radius: var(--rad-tile); padding: 18px 20px; }
+main .chapter ul.town-cols li { color: var(--sf-t, var(--hb-text)); }
+main .chapter .area-note { background: var(--teal-tint); border: 1px solid var(--teal-border); border-left: 1px solid var(--teal-border); border-radius: var(--rad-tile); padding: 18px 20px; }
 
 /* "Where We Work": four region tiles, 2 x 2 */
-main .prose ul.where-tiles { display: grid; gap: 12px; margin: 16px 0 8px; }
-@media (min-width: 640px) { main .prose ul.where-tiles { grid-template-columns: repeat(2, 1fr); } }
-main .prose ul.where-tiles li.where-tile {
+main .chapter ul.where-tiles { display: grid; gap: 12px; margin: 16px 0 8px; }
+@media (min-width: 640px) { main .chapter ul.where-tiles { grid-template-columns: repeat(2, 1fr); } }
+main .chapter ul.where-tiles li.where-tile {
   margin: 0; padding: 18px 18px 16px 18px; border-radius: var(--rad-tile); background: var(--band); border: 1px solid var(--hb-line);
   font-size: 14px; line-height: 1.7; color: var(--hb-soft);
 }
-main .prose ul.where-tiles li.where-tile::before {
+main .chapter ul.where-tiles li.where-tile::before {
   position: static; display: inline-block; width: 12px; height: 12px; margin: 0 8px 0 0; border-radius: 3px; vertical-align: 0; top: auto;
 }
-main .prose ul.where-tiles li.r-north::before { background: var(--r-north); }
-main .prose ul.where-tiles li.r-central::before { background: var(--r-central); }
-main .prose ul.where-tiles li.r-shore::before { background: var(--r-shore); }
-main .prose ul.where-tiles li.r-south::before { background: var(--r-south); }
-main .prose ul.where-tiles li a { color: var(--ink); text-decoration: none; }
-main .prose ul.where-tiles li a strong { color: var(--ink); font: 600 16px/1.3 var(--font-display); }
-main .prose ul.where-tiles li a[href^="tel:"] { color: var(--teal-dark); font-weight: 600; white-space: nowrap; }
-main .prose ul.where-tiles li a:hover, main .prose ul.where-tiles li a:hover strong { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+main .chapter ul.where-tiles li.r-north::before { background: var(--r-north); }
+main .chapter ul.where-tiles li.r-central::before { background: var(--r-central); }
+main .chapter ul.where-tiles li.r-shore::before { background: var(--r-shore); }
+main .chapter ul.where-tiles li.r-south::before { background: var(--r-south); }
+main .chapter ul.where-tiles li a { color: var(--ink); text-decoration: none; }
+main .chapter ul.where-tiles li a strong { color: var(--ink); font: 600 16px/1.3 var(--font-display); }
+main .chapter ul.where-tiles li a[href^="tel:"] { color: var(--teal-dark); font-weight: 600; white-space: nowrap; }
+main .chapter ul.where-tiles li a:hover, main .chapter ul.where-tiles li a:hover strong { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Chips */
 main .chip-list { gap: 8px; }
@@ -310,7 +275,7 @@ main .faq-item summary::after { right: 20px; width: 32px; height: 32px; backgrou
 main .faq-item[open] summary::after { background: var(--ink); color: var(--white); }
 main .faq-item summary:focus-visible { outline-offset: -3px; }
 main .faq-item .answer { padding: 0 24px 22px; color: var(--hb-soft); font-size: 15.5px; }
-main .section.alt .faq-item summary:hover { background: var(--sky-mid); }
+main .sf-wash .faq-item summary:hover, main .sf-sky .faq-item summary:hover { background: var(--sky-mid); }
 
 /* CTA band: the rounded gradient (the closing band of every inner page) */
 main .cta-banner {
@@ -506,6 +471,255 @@ main .nf-card { padding: clamp(24px, 4vw, 44px); border-radius: var(--rad-card);
 main .nf-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
 main .nf-card p { margin: 0; }
 @media (max-width: 600px) { main .nf-links .btn { width: 100%; justify-content: center; } }
+
+/* =====================================================================
+   CHAPTERS (media and motion pass): the long column broken into
+   full-width chapters by src/lib/chapters.ts, one surface each.
+   ===================================================================== */
+/* White things on any surface keep today's card colours */
+main :is(.step, .faq-item, .service-card, .feature-list li, .area-card, .feature, .contact-form, .nf-card, .ba-tile, .blog-card, .stats, .hub-map-grid, .related .btn-link, .tile, .fact-card, .aside-card:not(.est-panel)) {
+  --sf-h: initial; --sf-t: initial; --sf-soft: initial; --sf-ey: initial; --sf-a: initial; --sf-ring: initial;
+}
+
+/* Hero: the photo settles once inside its frame, the text rises once at load (CSS only, so the
+   LCP element paints with the page), the circle drifts. */
+main .page-hero.ph { padding-bottom: clamp(48px, 5.5vw, 84px); }
+.ph-photo { overflow: hidden; border-radius: 26px; border: 6px solid var(--white); box-shadow: 0 22px 50px rgba(15, 35, 64, .14); background: var(--photo-wait); }
+.ph-photo img { border: 0; border-radius: 0; box-shadow: none; display: block; }
+main .page-hero.ph-holiday .ph-photo { border-color: rgba(255, 255, 255, .12); box-shadow: 0 22px 50px rgba(0, 0, 0, .3); }
+html.mo .ph-photo:not(.in) img { transform: scale(var(--mo-settle)); }
+html.mo .ph-photo img { transition: transform var(--dur-settle) var(--ease-out); }
+html.mo .ph-photo[data-surface]:not(.in) { opacity: 1; }    /* the LCP photo is never hidden: it only settles */
+html.mo .ph-photo[data-surface].in { animation: none; }
+html.mo .ph-text { animation: mo-rise var(--dur-rise) var(--ease-out) .05s backwards; }
+.ph-band { padding: 0 0 clamp(40px, 5vw, 64px); }
+main .page-hero.has-pano { --pano-h: 220px; }
+@media (max-width: 767px) { main .page-hero.has-pano { --pano-h: 110px; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ph-circle { animation: mo-drift-y linear both; animation-timeline: view(); }
+  }
+}
+
+/* Type inside chapters (the .prose column's rules, rescoped) */
+main .chapter h2 { margin: 0 0 18px; }
+main .chapter h3 { margin: 28px 0 10px; }
+main .chapter p { font-size: 16.5px; line-height: 1.75; margin: 0 0 16px; }
+main .chapter p:last-child { margin-bottom: 0; }
+main .chapter h3 > a { color: var(--sf-h, var(--ink)); text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+main .chapter h3 > a:hover { color: var(--sf-a, var(--teal-dark)); }
+main .chapter ul.town-cols { columns: 2; column-gap: 28px; margin: 20px 0 0; padding: 0; }
+@media (min-width: 768px) { main .chapter ul.town-cols { columns: 3; } }
+@media (min-width: 1024px) { main .chapter ul.town-cols { columns: 4; } }
+main .chapter ul.town-cols li { break-inside: avoid; margin: 0 0 8px; font-size: 15px; padding-left: 18px; position: relative; }
+main .chapter ul.town-cols li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; border-radius: 2px; background: var(--teal); }
+main .chapter .chip-list { margin-top: 22px; }
+main .chapter .chip { min-height: 44px; }
+main .chapter .season-photo { margin: 28px 0 0; }
+main .chapter .season-photo img { border-radius: 22px; }
+main .chapter .season-faq { margin-top: 36px; }
+main .chapter .season-faq h2 { margin-bottom: 20px; }
+main .ch-head { max-width: 780px; margin-bottom: clamp(28px, 3.4vw, 44px); }
+main .ch-head > :last-child { margin-bottom: 0; }
+
+/* The statement band (the page's one cobalt band): heading up to 60px */
+main .sf-cobalt.chapter h2, main .sf-cobalt .est-statement h3 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1.06; letter-spacing: -.025em; }
+
+/* intro: text left (62ch, the first paragraph as a lead), media card right; media first on phones */
+.ch-intro { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.ch-intro .ch-text { max-width: 62ch; }
+main .ch-intro .ch-text > p:first-of-type { font-size: 19px; line-height: 1.65; color: var(--sf-h, var(--ink)); }
+.ch-media .ill-card, .ch-media .loc-card { width: 100%; max-width: 520px; margin-inline: auto; }
+@media (min-width: 1024px) {
+  .ch-intro { grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); }
+}
+@media (max-width: 1023px) { .ch-intro .ch-media { order: -1; } }
+
+/* cards: a sticky left column (H2, the lines before the first H3, an illustration), fact cards right */
+.ch-cards { display: grid; gap: 36px; }
+.ch-side .ill-card { margin-top: 28px; max-width: 460px; }
+.fact-list { display: grid; gap: 18px; counter-reset: fc; }
+.fact-card {
+  position: relative; overflow: hidden; padding: 28px 28px 24px;
+  background: var(--white); border: 1px solid var(--hb-line); border-radius: var(--rad-card); box-shadow: var(--card-shadow);
+}
+.fact-list .fact-card { counter-increment: fc; }
+.fact-list .fact-card::before {   /* the big pale numeral: CSS only, not in the DOM, silent to screen readers */
+  content: counter(fc, decimal-leading-zero) / ""; position: absolute; right: 22px; top: 14px;
+  font: 700 clamp(44px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: -.03em; color: var(--sky-soft); pointer-events: none;
+}
+main .fact-card h3 { margin: 0 0 10px; padding-right: 76px; }
+main .fact-card p { font-size: 15.5px; line-height: 1.7; margin: 0 0 10px; color: var(--sf-t, var(--hb-text)); }
+main .fact-card p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) {
+  .ch-cards { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+  .ch-stick { position: sticky; top: calc(var(--header-h) + var(--rail-h, 0px) + 24px); }
+}
+@media (min-width: 1024px) and (max-height: 760px) { .ch-stick { position: static; } }
+
+/* grid: the same cards in three columns, each with its service icon; no sticky column */
+.fact-grid { display: grid; gap: 18px; }
+@media (min-width: 768px) { .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .fact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact-grid > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }   /* never an orphan card on a row of its own */
+  .fact-grid > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
+@media (min-width: 768px) and (max-width: 1099px) { .fact-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+main .fact-grid .fact-card h3 { padding-right: 0; font-size: 18.5px; }
+.fc-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px; background: var(--teal-tint); color: var(--teal-dark); }
+.fc-ic svg, .tile > svg { width: 24px; height: 24px; }
+
+/* Panels on deep (service lists and grids on county and town pages) */
+main .sf-deep .fact-card, main .sf-deep ul.tile-grid li.tile {
+  background: var(--blue-royal); border-color: var(--deep-line); box-shadow: none;
+  --sf-h: var(--white); --sf-t: var(--on-deep); --sf-soft: var(--on-deep); --sf-a: var(--teal-soft); --sf-ring: var(--teal-soft);
+}
+main .sf-deep .fc-ic { background: var(--blue-deep); color: var(--teal-soft); }
+main .sf-deep .tile > svg { color: var(--teal-soft); }
+main .sf-deep .chapter h3 > a, main .sf-deep h3 > a { text-decoration-color: var(--teal-soft); }
+
+/* steps: one row joined by a connector line that draws (2 x 2 on tablets, one column on phones) */
+.steps-wrap { position: relative; }
+main .steps-row { position: relative; z-index: 1; display: grid; gap: 18px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { main .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { main .steps-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps-line { display: none; }
+@media (min-width: 1024px) {
+  .steps-line { display: block; position: absolute; z-index: 0; left: 6%; width: 88%; top: 45px; height: 4px; overflow: visible; }
+  .steps-line path { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linecap: round; }
+}
+main .steps-row .step { margin: 0; }
+
+/* list: service tiles, three columns, each with its icon */
+main ul.tile-grid { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { main ul.tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { main ul.tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+main ul.tile-grid li.tile {
+  margin: 0; padding: 22px 22px 20px; border-radius: var(--rad-tile);
+  background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow);
+  font-size: 15px; line-height: 1.65; color: var(--sf-t, var(--hb-soft));
+}
+main ul.tile-grid li.tile::before { content: none; }
+.tile > svg { display: block; margin-bottom: 14px; color: var(--teal-dark); }
+main ul.tile-grid li a { text-decoration: none; }
+main ul.tile-grid li a strong { display: block; margin-bottom: 4px; font: 600 17px/1.3 var(--font-display); color: var(--sf-h, var(--ink)); }
+main ul.tile-grid li a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* features: tiles in three columns (county and town: the two crews heading the row from 1024px) */
+main ul.feature-list.tiles { display: grid; gap: 14px; margin: 0; max-width: none; }
+@media (min-width: 640px) { main ul.feature-list.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { main ul.feature-list.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feat-ill { display: none; }
+@media (min-width: 1024px) {
+  .feat-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: start; }
+  .feat-row .feat-ill { display: block; }
+  main .feat-row ul.feature-list.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* towns: chips and town columns */
+.ch-towns-body { max-width: 1100px; }
+main .ch-towns-body > p { max-width: 68ch; }
+
+/* where (service pages): the regions locator left, the text and region tiles right, the neighborhood below */
+.ch-where { display: grid; gap: 36px; }
+.ch-where .ch-text { max-width: 68ch; }
+@media (min-width: 1024px) { .ch-where { grid-template-columns: minmax(260px, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; } }
+@media (max-width: 1023px) {   /* phones and tablets: the locator right after the heading */
+  .ch-where { gap: 0; }
+  .ch-where .ch-text { display: contents; }
+  .ch-where .ch-text > * { order: 2; }
+  .ch-where .ch-text > h2 { order: 0; }
+  .ch-where .ch-media { order: 1; margin: 4px 0 28px; }
+}
+main .chapter ul.where-tiles li.where-tile { background: var(--white); }
+
+/* plain: one column, 68ch */
+.ch-plain { max-width: 68ch; }
+
+/* estimate: the aside card as its own band */
+.ch-estimate { display: grid; gap: 40px; align-items: center; }
+.est-ill { display: none; }
+@media (min-width: 1024px) {
+  .ch-estimate { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
+  .est-ill { display: block; }
+}
+main .aside-card.est-panel { max-width: 640px; padding: clamp(28px, 3.4vw, 44px); }
+main .sf-deep .aside-card.est-panel { background: var(--blue-royal); border-color: var(--deep-line); box-shadow: none; }
+main .sf-cobalt .aside-card.est-panel { background: transparent; border: 0; box-shadow: none; padding: 0; }
+main .est-panel h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; margin-bottom: 14px; }
+main .est-panel p { font-size: 17px; line-height: 1.65; }
+main .est-panel .btn-primary { background: var(--white); color: var(--ink); box-shadow: 0 10px 24px rgba(5, 20, 40, .22); margin-top: 6px; }
+main .est-panel .btn-primary:hover { background: var(--sky-pale); color: var(--ink); }
+main .est-panel .phone { border-top-color: var(--deep-line); margin-top: 24px; padding-top: 6px; }
+main .est-panel .phone a { color: var(--white); font-size: 24px; }
+main .est-panel .phone a:hover { color: var(--sf-a); }
+.est-about { grid-template-columns: 1fr; }
+main .est-about .aside-card { max-width: 980px; }
+@media (min-width: 1024px) {
+  main .est-about .aside-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 48px; align-items: start; }
+  main .est-about .aside-card > :not(.aside-video) { grid-column: 1; }
+  main .est-about .aside-video { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; border: 0; }
+}
+
+/* County and town FAQ: questions left, the equipment card right (sticky) */
+.faq-cols { display: grid; gap: 36px; }
+.faq-side { display: none; }
+@media (min-width: 1024px) {
+  .faq-cols { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 56px; align-items: start; }
+  .faq-side { display: block; }
+  .faq-side .ch-stick { top: calc(var(--header-h) + var(--rail-h, 0px) + 24px); }
+}
+
+/* CTA card: a water texture inside, under the copy */
+main .cta-banner.has-bd { isolation: isolate; }
+main .cta-banner > :not(.bd) { position: relative; z-index: 1; }
+
+/* =====================================================================
+   THE CHAPTER RAIL (county and town pages): a sticky dock before the
+   hero, filled by motion.js, shown once the hero has scrolled away.
+   ===================================================================== */
+.rail-dock { position: sticky; top: var(--header-h); z-index: 900; height: 0; }
+.chapter-rail {
+  position: absolute; left: 0; right: 0; top: 0;
+  background: var(--white); border-bottom: 1px solid var(--hb-line); box-shadow: 0 10px 24px rgba(15, 35, 64, .06);
+  visibility: hidden; opacity: 0;
+}
+.chapter-rail[hidden] { display: none; }
+.rail-dock.rail-on .chapter-rail { visibility: visible; opacity: 1; }
+.rail-inner { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.rail-chips { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; margin: 0; padding: 8px 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.rail-chips::-webkit-scrollbar { display: none; }
+.rail-chips li { flex: none; }
+.rail-chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+  background: var(--white); border: 1px solid var(--hb-line-strong); font: 600 13px/1.2 var(--font-body); color: var(--ink);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.rail-chip:hover { background: var(--teal-tint); border-color: var(--teal-border); }
+.rail-chip[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.rail-cta {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px;
+  background: var(--ink); color: var(--white); font: 600 14px/1.2 var(--font-body); white-space: nowrap;
+}
+.rail-cta:hover { background: var(--ink-hover); }
+.chapter-rail .mo-progress { bottom: -1px; }
+@media (max-width: 767px) {
+  .rail-inner { gap: 10px; padding-right: 12px; }
+  .rail-chip { min-height: 44px; }
+  .rail-cta { padding: 10px 14px; font-size: 13px; }
+}
+html.has-rail [id] { scroll-margin-top: calc(var(--header-h) + var(--rail-h, 60px) + 16px); }
+html.has-rail { scroll-padding-top: calc(var(--header-h) + var(--rail-h, 60px) + 16px); }
+
+/* =====================================================================
+   PHONES: one column, sticky columns off, illustrations at 16:10
+   ===================================================================== */
+@media (max-width: 767px) {
+  .ill-card .ill-frame { aspect-ratio: 16 / 10; }
+  .ill-card .ill-frame img { height: 100%; object-fit: cover; }
+  .loc-card { height: 300px; }
+}
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {

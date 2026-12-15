@@ -672,15 +672,15 @@ main { padding-top: 0; }
 .bd-img { position: absolute; left: 0; top: -6%; width: 100%; max-width: none; height: 112%; object-fit: cover; }
 .bd-o25 .bd-img { opacity: .25; } .bd-o30 .bd-img { opacity: .30; } .bd-o35 .bd-img { opacity: .35; }
 .bd-o40 .bd-img { opacity: .40; } .bd-o45 .bd-img { opacity: .45; } .bd-o55 .bd-img { opacity: .55; }
-.bd-screen .bd-img { mix-blend-mode: screen; }
-.bd-multiply .bd-img { mix-blend-mode: multiply; }
+.bd-light .bd-img { mix-blend-mode: screen; }
+.bd-dark .bd-img { mix-blend-mode: normal; }
 
 /* ---------- THE NJ LOCATOR ---------- */
 .loc-card {
-  margin: 0; display: grid; place-items: center; height: 340px; padding: 20px;
+  margin: 0; display: flex; align-items: center; justify-content: center; height: 340px; padding: 20px;
   border-radius: 26px; background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow);
 }
-.loc { display: block; height: 100%; width: auto; max-width: 100%; overflow: visible; }
+.loc { display: block; flex: none; height: 100%; width: auto; max-width: 100%; overflow: visible; }
 .loc path { stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
 .loc-out { fill: var(--sky-wash); }
 .loc-reg, .loc-me-base { fill: var(--sky); }

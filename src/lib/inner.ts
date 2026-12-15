@@ -9,14 +9,18 @@
 //   service pages      the page's own service photo moves from "You Might Also Need" into the hero;
 //                      the Christmas page in season uses its Christmas photo and the ink holiday hero
 //   "Where We Work"    the four region lines become region tiles (class + region per line)
-//   county and town    every H2 gets an id; the aside column gets an empty jump-list <nav> that
-//                      public/assets/js/inner.js fills from the H2s (no text in the server HTML)
+//   county and town    every H2 gets an id; an empty chapter rail <nav> before the hero that
+//                      public/assets/js/motion.js fills from the H2s (no text in the server HTML)
+//   media and motion   (Dec 15) the chapter engine (src/lib/chapters.ts) turns the .split column
+//                      into full-width chapters; every band gets a surface, media and a waterline
 //   service-areas hub  the county map <svg> becomes the NjMap island (same paths, titles, labels)
 //   beforeafter        each comparison becomes the BeforeAfter island (same images, alt, labels)
 //
 // Nothing here may add visible text to <main>: scripts/parity.mjs compares the word sequence.
 import type { PageRecord } from './pages';
 import { addSrcsets, derivedSet } from './images';
+import { prefix } from './paths';
+import { chapterize, waterlines, must, panorama, backdrop, illCard, regionOf, regionArt, countyOf, bdBlend, type Sf } from './chapters';
 
 export interface SliderProps {
   before: { src: string; alt: string; width: number; height: number };
@@ -41,7 +45,6 @@ const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#9733;/g, '★'
 const slugify = (s: string) => decode(s.replace(/<[^>]+>/g, '')).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const rootPath = (src: string) => src.replace(/^(\.\.\/)+/, '');
 
-function must(cond: unknown, msg: string): asserts cond { if (!cond) throw new Error(`inner.ts: ${msg}`); }
 
 export function transformInner(rec: PageRecord, input: string, opts: { inSeason: boolean }): InnerResult {
   let html = input;
@@ -85,11 +88,27 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
   }
 
   // ---------- Page hero (every inner page) ----------
-  html = html.replace(/<section class="page-hero">\s*(?:<span class="glow-top" aria-hidden="true"><\/span>\s*)?<div class="container">([\s\S]*?)<\/div>\s*<\/section>/, (_m, inner) =>
-    `<section class="page-hero ph${heroClass}">\n  <span class="ph-circle" aria-hidden="true"></span>\n  <div class="container ph-grid">\n    <div class="ph-text">${inner}</div>${photo ? `\n    <figure class="ph-photo">${photo}</figure>` : ''}\n  </div>\n</section>`);
-  must(html.includes('class="page-hero ph'), `no page hero on ${rec.path}`);
+  // Media and motion pass: the hero is the first band, on .sf-sky. Service pages get the droplets
+  // backdrop (45%, the 960w copy, not lazy, low priority), county and town pages their region's
+  // panorama on the bottom edge. The hero photo settles once; the text rises once (CSS, at load).
+  const p = prefix(rec.path);
+  const slug = rec.path.replace(/^.*\//, '').replace(/\.html$/, '');
+  const holidayHero = heroClass.includes('ph-holiday');
+  let heroMedia = '', heroBand = '';
+  if (type === 'service' && !holidayHero) { heroMedia = backdrop(p, 'bd-droplets-sky', 45, { hero: true }); heroBand = ` has-bd${bdBlend('sky')}`; }
+  if (type === 'county' || type === 'town') {
+    const art = regionArt(regionOf(countyOf(rec.path)!));
+    heroMedia = panorama(p, art.name, { mirror: art.mirror });
+    heroBand = ' has-pano';
+  }
+  html = html.replace(/<section class="page-hero">\s*(?:<span class="glow-top" aria-hidden="true"><\/span>\s*)?<div class="container">([\s\S]*?)<\/div>\s*<\/section>/, (_m, inner) => {
+    const hero = `<section class="${holidayHero ? '' : 'band '}page-hero ph${holidayHero ? '' : ' sf-sky'}${heroClass}${heroBand}">${heroMedia}\n  <span class="ph-circle" aria-hidden="true"></span>\n  <div class="container ph-grid">\n    <div class="ph-text">${inner}</div>${photo ? `\n    <figure class="ph-photo" data-surface>${photo}</figure>` : ''}\n  </div>\n</section>`;
+    // The in-season Christmas hero stays the rounded ink card; the sky band is a wrapper around it.
+    return holidayHero ? `<div class="band ph-band sf-sky">\n${hero}\n</div>` : hero;
+  });
+  must(html.includes('page-hero ph'), `no page hero on ${rec.path}`);
 
-  // ---------- County and town pages: H2 ids and the jump list ----------
+  // ---------- County and town pages: H2 ids and the chapter rail ----------
   if (type === 'county' || type === 'town') {
     const used = new Set<string>([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     html = html.replace(/<h2(\s+class="[^"]*")?>([\s\S]*?)<\/h2>/g, (_m, cls = '', text) => {
@@ -101,10 +120,14 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
       used.add(id);
       return `<h2${cls} id="${id}">${text}</h2>`;
     });
-    const before = html;
-    html = html.replace(/(<aside class="aside-card">[\s\S]*?<\/aside>)/, '<div class="aside-col">\n        <nav class="jump-list" aria-label="On this page" hidden></nav>\n        $1\n      </div>');
-    must(html !== before, `no aside on ${rec.path}`);
+    // The chapter rail (section 6, point 3): a sticky dock before the hero, empty in the server HTML;
+    // motion.js fills it with one chip per H2 and the Free Estimate button, and shows it once the hero
+    // has scrolled away. Without JavaScript it stays hidden and nothing depends on it.
+    html = `<div class="rail-dock">\n  <nav class="chapter-rail" aria-label="On this page" hidden><div class="container rail-inner"><ul class="rail-chips"></ul></div><span class="mo-progress" aria-hidden="true"></span></nav>\n</div>\n` + html;
   }
+
+  // ---------- The chapter engine (service, county, town, About) ----------
+  if (['service', 'county', 'town', 'about'].includes(type)) html = chapterize({ path: rec.path, type, p, slug }, html);
 
   // ---------- Service areas hub: the county map island ----------
   if (type === 'area-hub') {
@@ -147,5 +170,51 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
   // ---------- Gallery: srcset on the 1376px before and after photos shown as tiles ----------
   if (type === 'gallery') html = addSrcsets(html, '(min-width: 1360px) 318px, (min-width: 1100px) 24vw, (min-width: 768px) 32vw, 48vw');
 
+  html = surfaceSections(rec, html, p);
+  html = waterlines(html, rec.path);
   return { html, preload, sliders, map };
+}
+
+// ---------- Every other band: its surface and media (section 7) ----------
+type Role = 'related' | 'cta' | 'faq' | 'top' | 'nearby' | 'other';
+function roleOf(sec: string): Role {
+  if (/class="cta-banner"/.test(sec)) return 'cta';
+  if (/class="related"/.test(sec)) return 'related';
+  if (/<section[^>]*id="faq"/.test(sec)) return 'faq';
+  if (/<section class="section nearby"/.test(sec)) return 'nearby';
+  if (/class="service-grid"/.test(sec) && /class="section-head"/.test(sec)) return 'top';
+  return 'other';
+}
+const ROLE_SF: Record<string, Partial<Record<Role, Sf>>> = {
+  service: { related: 'white', cta: 'wash' },
+  county: { top: 'wash', faq: 'white', cta: 'sky', nearby: 'wash' },
+};
+ROLE_SF.town = ROLE_SF.county;
+
+function surfaceSections(rec: PageRecord, html: string, p: string): string {
+  const table = ROLE_SF[rec.type] || {};
+  let prev: Sf | null = null;
+  return html.replace(/<section class="(section(?: alt)?(?: nearby)?(?: region-section)?|container)"((?: id="[^"]*")?)>([\s\S]*?)<\/section>|<(section|div) class="band [^"]*\bsf-(\w+)/g, (whole, cls, id, body, _el, bandSf) => {
+    if (bandSf) { prev = bandSf as Sf; return whole; }
+    const role = roleOf(whole);
+    let sf: Sf = table[role] ?? (/\balt\b/.test(cls) ? 'wash' : 'white');
+    if (sf === prev) sf = sf === 'white' ? 'wash' : 'white';
+    prev = sf;
+    let inner = body;
+    let extra = '';
+    if (role === 'cta') {
+      // The rounded gradient card keeps its shape and gets a water texture inside.
+      const bd = rec.type === 'service' ? backdrop(p, 'bd-ripple-cobalt', 25) : backdrop(p, 'bd-deep-water', 40);
+      inner = inner.replace('<div class="cta-banner">', `<div class="cta-banner has-bd bd-dark">${bd}`);
+    }
+    if (role === 'faq' && (rec.type === 'county' || rec.type === 'town')) {
+      const m = inner.match(/^(\s*<div class="container">)([\s\S]*)(<\/div>\s*)$/);
+      must(m, `faq section shape on ${rec.path}`);
+      inner = `${m[1]}<div class="faq-cols"><div class="faq-main">${m[2]}</div><div class="faq-side"><div class="ch-stick">${illCard(p, 'ill-equipment', { cls: 'faq-ill', sizes: '(min-width: 1024px) 400px, 1px' })}</div></div></div>${m[3]}`;
+      extra = ' faq-band';
+    }
+    const rest = cls.replace(/^section|^container/, '').replace(/\balt\b/, '').replace(/\s+/g, ' ').trim();
+    const base = cls.startsWith('container') ? 'section stats-band' : 'section';
+    return `<section class="band ${base}${rest ? ` ${rest}` : ''} sf-${sf}${extra}"${id}>${inner}</section>`;
+  });
 }
