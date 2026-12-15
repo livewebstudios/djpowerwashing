@@ -23,27 +23,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "description": "Family-owned power washing company serving Saddle Brook and Bergen County NJ. Residential and commercial exterior cleaning services.",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Saddle Brook",
-      "addressRegion": "NJ",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      "Saddle Brook NJ", "Rochelle Park NJ", "Lodi NJ", "Garfield NJ",
-      "Elmwood Park NJ", "Paramus NJ", "Fair Lawn NJ", "Hackensack NJ",
-      "Maywood NJ", "Hasbrouck Heights NJ", "Wood-Ridge NJ",
-      "Wallington NJ", "Lyndhurst NJ", "Bergen County NJ"
-    ],
-    "openingHours": "Mo-Sa 07:00-18:00",
-    "priceRange": "$$",
-    "image": "https://djpowerwashing.net/images/logo.png"
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://djpowerwashing.net/blog/index.html#webpage",
+        "url": "https://djpowerwashing.net/blog/index.html",
+        "name": "Power Washing Blog: Tips & Advice | D&J Power Washing",
+        "description": "Power washing tips and seasonal advice from D&J Power Washing, a family-owned company based in Saddle Brook and serving homes and businesses across New Jersey.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://djpowerwashing.net/blog/index.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://djpowerwashing.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://djpowerwashing.net/blog/index.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->

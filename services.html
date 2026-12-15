@@ -23,14 +23,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {"@type":"PostalAddress","addressLocality":"Saddle Brook","addressRegion":"NJ","addressCountry":"US"},
-    "areaServed": ["Bergen County NJ","Saddle Brook NJ","Paramus NJ","Hackensack NJ","Fair Lawn NJ","Lodi NJ"],
-    "image": "https://djpowerwashing.net/images/logo.png"
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://djpowerwashing.net/services.html#webpage",
+        "url": "https://djpowerwashing.net/services.html",
+        "name": "Power Washing Services in New Jersey | D&J Power Washing",
+        "description": "Soft house wash, driveway and paver cleaning, gutters, commercial washing, Christmas lights and snow removal across New Jersey. Family-owned. Free estimates.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://djpowerwashing.net/services.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://djpowerwashing.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://djpowerwashing.net/services.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->

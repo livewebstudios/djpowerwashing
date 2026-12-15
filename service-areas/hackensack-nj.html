@@ -23,23 +23,75 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {"@type":"PostalAddress","addressLocality":"Saddle Brook","addressRegion":"NJ","addressCountry":"US"},
-    "areaServed": ["Hackensack NJ","Bergen County NJ"],
-    "image": "https://djpowerwashing.net/images/logo.png"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Place",
-    "name": "Hackensack, NJ",
-    "address": {"@type":"PostalAddress","addressLocality":"Hackensack","addressRegion":"NJ","addressCountry":"US"},
-    "containedInPlace": {"@type":"AdministrativeArea","name":"Bergen County, NJ"}
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#webpage",
+        "url": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+        "name": "Power Washing in Hackensack, NJ | D&J Power Washing",
+        "description": "D&J Power Washing provides residential & commercial pressure washing, soft house wash, gutter cleaning & more in Hackensack, NJ. Family-owned. Free estimates.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US",
+        "mainEntity": {
+          "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#service"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#service",
+        "name": "Power washing in Hackensack, NJ",
+        "serviceType": "Power washing and exterior cleaning",
+        "provider": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Hackensack, NJ",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Bergen County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          }
+        },
+        "url": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+        "description": "D&J Power Washing provides residential & commercial pressure washing, soft house wash, gutter cleaning & more in Hackensack, NJ. Family-owned. Free estimates."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://djpowerwashing.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Service Areas",
+            "item": "https://djpowerwashing.net/service-areas.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Hackensack, NJ",
+            "item": "https://djpowerwashing.net/service-areas/hackensack-nj.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->

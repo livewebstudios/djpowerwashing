@@ -23,31 +23,269 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- LocalBusiness Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "description": "Family-owned power washing company serving Saddle Brook and Bergen County NJ. Residential and commercial exterior cleaning services.",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Saddle Brook",
-      "addressRegion": "NJ",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      "Saddle Brook NJ", "Rochelle Park NJ", "Lodi NJ", "Garfield NJ",
-      "Elmwood Park NJ", "Paramus NJ", "Fair Lawn NJ", "Hackensack NJ",
-      "Maywood NJ", "Hasbrouck Heights NJ", "Wood-Ridge NJ",
-      "Wallington NJ", "Lyndhurst NJ", "Bergen County NJ"
-    ],
-    "openingHours": "Mo-Sa 07:00-18:00",
-    "priceRange": "$$",
-    "image": "https://djpowerwashing.net/images/logo.png"
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://djpowerwashing.net/#business",
+        "name": "D&J Power Washing LLC & More",
+        "alternateName": "D&J Power Washing",
+        "description": "Family-owned power washing and exterior cleaning company based in Saddle Brook, NJ, serving homes and businesses in all 21 New Jersey counties.",
+        "url": "https://djpowerwashing.net/",
+        "logo": "https://djpowerwashing.net/images/logo.png",
+        "image": "https://djpowerwashing.net/images/og/og-default.jpg",
+        "telephone": [
+          "+1-201-917-8510",
+          "+1-732-766-6975"
+        ],
+        "email": "djpwllc@gmail.com",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+1-201-917-8510",
+            "contactType": "customer service",
+            "areaServed": "North Jersey",
+            "availableLanguage": "English"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+1-732-766-6975",
+            "contactType": "customer service",
+            "areaServed": "Central Jersey, Jersey Shore and South Jersey",
+            "availableLanguage": "English"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Saddle Brook",
+          "addressRegion": "NJ",
+          "addressCountry": "US"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "areaServed": [
+          {
+            "@type": "State",
+            "name": "New Jersey"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Atlantic County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Bergen County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Burlington County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Camden County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Cape May County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Cumberland County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Essex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Gloucester County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Hudson County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Hunterdon County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Mercer County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Middlesex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Monmouth County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Morris County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Ocean County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Passaic County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Salem County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Somerset County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Sussex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Union County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Warren County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/djpwllc/",
+          "https://www.yelp.com/biz/d-and-j-power-washing-saddle-brook-3"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://djpowerwashing.net/#website",
+        "url": "https://djpowerwashing.net/",
+        "name": "D&J Power Washing",
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://djpowerwashing.net/#webpage",
+        "url": "https://djpowerwashing.net/",
+        "name": "Power Washing Across New Jersey | D&J Power Washing",
+        "description": "Family-owned power washing based in Saddle Brook, serving all of New Jersey. Homes and businesses, two crews, free estimates. Call (201) 917-8510.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US"
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->

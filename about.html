@@ -23,14 +23,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {"@type":"PostalAddress","addressLocality":"Saddle Brook","addressRegion":"NJ","addressCountry":"US"},
-    "founder": [{"@type":"Person","name":"John"},{"@type":"Person","name":"Danielle"}],
-    "image": "https://djpowerwashing.net/images/logo.png"
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://djpowerwashing.net/about.html#webpage",
+        "url": "https://djpowerwashing.net/about.html",
+        "name": "About D&J Power Washing | Family-Owned in Saddle Brook NJ",
+        "description": "Meet John and Danielle, owners of D&J Power Washing. Family-owned and based in Saddle Brook, NJ, with crews serving homes and businesses across New Jersey.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://djpowerwashing.net/about.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://djpowerwashing.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://djpowerwashing.net/about.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->

@@ -23,31 +23,67 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "D&J Power Washing LLC & More",
-    "url": "https://djpowerwashing.net",
-    "telephone": ["(201) 917-8510", "(732) 766-6975"],
-    "email": "djpwllc@gmail.com",
-    "address": {"@type":"PostalAddress","addressLocality":"Saddle Brook","addressRegion":"NJ","addressCountry":"US"},
-    "areaServed": ["Bergen County NJ","Saddle Brook NJ","Paramus NJ","Hackensack NJ","Fair Lawn NJ","Lodi NJ","Rochelle Park NJ"],
-    "image": "https://djpowerwashing.net/images/logo.png"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Exterior Window Cleaning",
-    "serviceType": "Residential and Commercial Window Cleaning",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "D&J Power Washing LLC & More",
-      "telephone": "(201) 917-8510",
-      "address": {"@type":"PostalAddress","addressLocality":"Saddle Brook","addressRegion":"NJ","addressCountry":"US"}
-    },
-    "areaServed": {"@type":"AdministrativeArea","name":"Bergen County, NJ"},
-    "url": "https://djpowerwashing.net/services/window-cleaning.html",
-    "description": "Streak-free exterior window cleaning for homes and commercial properties throughout Bergen County NJ."
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://djpowerwashing.net/services/window-cleaning.html#webpage",
+        "url": "https://djpowerwashing.net/services/window-cleaning.html",
+        "name": "Exterior Window Cleaning in New Jersey | D&J Power Washing",
+        "description": "Streak-free exterior window cleaning across New Jersey for homes and businesses. D&J Power Washing clears dirt, pollen and water spots. Free estimates.",
+        "isPartOf": {
+          "@id": "https://djpowerwashing.net/#website"
+        },
+        "about": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "publisher": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "inLanguage": "en-US",
+        "mainEntity": {
+          "@id": "https://djpowerwashing.net/services/window-cleaning.html#service"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://djpowerwashing.net/services/window-cleaning.html#service",
+        "name": "Exterior Window Cleaning",
+        "serviceType": "Exterior Window Cleaning",
+        "provider": {
+          "@id": "https://djpowerwashing.net/#business"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New Jersey"
+        },
+        "url": "https://djpowerwashing.net/services/window-cleaning.html",
+        "description": "Streak-free exterior window cleaning across New Jersey for homes and businesses. D&J Power Washing clears dirt, pollen and water spots. Free estimates."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://djpowerwashing.net/services/window-cleaning.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://djpowerwashing.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://djpowerwashing.net/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Exterior Window Cleaning",
+            "item": "https://djpowerwashing.net/services/window-cleaning.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <!-- Google tag (gtag.js) -->
