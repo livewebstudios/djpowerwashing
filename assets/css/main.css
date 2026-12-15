@@ -1208,7 +1208,8 @@ main { padding-top: var(--header-h); }
 @media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 56px; } }
 
-.site-footer h4 {
+.site-footer h4,
+.site-footer .footer-h {
   color: #fff;
   font-family: var(--font-body);
   font-size: 12px;
@@ -1223,6 +1224,7 @@ main { padding-top: var(--header-h); }
 .site-footer ul li a { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
 .footer-brand img { height: 84px; width: auto; margin-bottom: 18px; }
+.site-footer .footer-h { line-height: 1.4; }
 .footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 22px; max-width: 32ch; line-height: 1.6; }
 
 .footer-contact .row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; font-size: 14px; }
@@ -1246,8 +1248,8 @@ main { padding-top: var(--header-h); }
 .footer-bottom a { color: rgba(255,255,255,0.7); }
 .footer-bottom a:hover { color: var(--teal); }
 .footer-bottom .lws-badge { display: inline-flex; line-height: 0; vertical-align: middle; margin-left: 4px; }
-.footer-bottom .lws-badge img { height: 28px; width: auto; opacity: 0.92; transition: opacity .15s var(--ease); }
-.footer-bottom .lws-badge:hover img { opacity: 1; }
+/* LWS badge: native 150x37, full opacity (the PNG has no alpha) */
+.footer-bottom .lws-badge img { width: 150px; height: auto; opacity: 1; }
 
 /* ---------- TOWNS LIST CHIPS ---------- */
 .chip-list { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1573,3 +1575,6 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
   font-style: italic;
   margin: 0 0 18px;
 }
+
+/* ---------- FORM HONEYPOT (Formspree _gotcha) ---------- */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

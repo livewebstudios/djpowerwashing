@@ -1,6 +1,7 @@
 /* =====================================================================
    D&J POWER WASHING — main.js
-   Sticky header, mobile drawer, active state, reveal-on-scroll, form
+   Sticky header, mobile drawer, active state, reveal-on-scroll, form,
+   GA4 events (generate_lead, click_call, click_email)
    ===================================================================== */
 (function () {
   'use strict';
@@ -78,9 +79,24 @@
     });
   });
 
-  /* ---------- Contact form (Formspree) ---------- */
-  const form = document.querySelector('form.contact-form');
-  if (form) {
+  /* ---------- GA4 events ---------- */
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  // One delegated listener covers every tel: and mailto: link, including ones added later.
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) {
+      track('click_call', { phone_number: href.slice(4), link_location: a.closest('footer') ? 'footer' : (a.closest('header, .mobile-drawer') ? 'header' : 'body') });
+    } else {
+      track('click_email', { email_address: href.slice(7).split('?')[0] });
+    }
+  });
+
+  /* ---------- Formspree forms (any form posting to formspree.io) ---------- */
+  document.querySelectorAll('form[action*="formspree.io"]').forEach(function (form) {
     const msgEl = form.querySelector('.form-msg');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -99,6 +115,7 @@
       })
       .then(function (r) {
         if (r.ok) {
+          track('generate_lead', { form_id: form.getAttribute('id') || form.className || 'formspree', page_path: window.location.pathname });
           form.reset();
           if (msgEl) {
             msgEl.className = 'form-msg success';
@@ -113,13 +130,13 @@
       .catch(function () {
         if (msgEl) {
           msgEl.className = 'form-msg error';
-          msgEl.textContent = 'Something went wrong. Please call us directly at (201) 917-8510.';
+          msgEl.textContent = 'Something went wrong. Please call us at (201) 917-8510 or (732) 766-6975.';
         }
         submitBtn.innerHTML = original;
         submitBtn.disabled = false;
       });
     });
-  }
+  });
 
   /* ---------- Year stamp ---------- */
   const yr = document.querySelector('[data-year]');

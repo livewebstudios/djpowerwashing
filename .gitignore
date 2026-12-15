@@ -1,5 +1,17 @@
-.DS_Store
+# Windows
+desktop.ini
 Thumbs.db
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors / tools
 *.log
 .vscode/
 .idea/
+.claude/
+node_modules/
