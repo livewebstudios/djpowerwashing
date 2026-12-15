@@ -1855,3 +1855,27 @@ main p a:not(.btn):not(.btn-link):hover,
 main .feature-list li a:hover,
 main .answer a:hover { color: var(--navy); }
 .hero p a, .page-hero p a, .cta-banner p a, .section.navy p a { color: var(--teal) !important; }
+
+/* ---------- UI/UX PRO MAX FOLLOW-UPS (Session 1 QA) ---------- */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 10001;
+  background: var(--navy); color: var(--white); padding: 12px 18px; border-radius: var(--r);
+  font-weight: 600; transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 12px; outline: 2px solid var(--teal); outline-offset: 2px; }
+/* 44px touch targets on phones for list-style links (footer, breadcrumbs, contact rows) */
+@media (max-width: 767px) {
+  .site-footer ul li { margin-bottom: 0; }
+  .site-footer ul li a,
+  .footer-contact .row a,
+  .footer-bottom a:not(.lws-badge),
+  .contact-info .val a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
+  .crumbs a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+}
+.btn { min-height: 44px; }
+@media (max-width: 767px) {
+  .chip, .btn-link, .post-back, .blog-more, .lws-badge,
+  .aside-card .phone a, .cta-banner .phone-line a,
+  .prose h3 > a { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-bottom .lws-badge { line-height: 1; }
+}
