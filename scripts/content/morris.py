@@ -1,4 +1,5 @@
-"""Morris County, NJ (North Jersey region, 201 first). Sources: _handoff/session2/SESSION_SUMMARY.md."""
+"""Morris County, NJ (North Jersey region, 201 first).
+Every local fact is from _handoff/session2/sources_county_research.md (government sources)."""
 
 PAGE = {
     'slug': 'morris-county-nj',
@@ -22,10 +23,45 @@ PAGE = {
 
     'conditions_h2': 'What Morris County Homes and Businesses Deal With',
     'conditions_intro': [
-        'Morris County is greener and hillier than the counties closer to New York. That is great to live with and '
-        'hard on a house.',
+        'Morris County is greener and hillier than the counties closer to New York. Nice to live with. Hard on a house.',
     ],
-    'conditions': [],  # filled after verification
+    'conditions': [
+        ('Highlands woods and shade', [
+            ('The state\'s Highlands Council puts 32 of Morris County\'s 39 municipalities, and 89 percent of its '
+             'land, inside the New Jersey Highlands. A lot of houses here sit under tall trees on hilly lots.'),
+            ('Shade keeps siding damp. Damp siding grows green algae and black mildew, usually worst on the north '
+             'wall and anywhere branches hang over the roof. A <a href="../services/soft-house-wash.html">soft house '
+             'wash</a> kills that growth and rinses it off at low pressure, so water doesn\'t get pushed behind vinyl '
+             'or into wood.'),
+        ]),
+        ('Leaves, gutters and drain lines', [
+            ('More trees means more leaves, seed pods and twigs on the roof every fall. Gutters overflow, and the '
+             'water spills against the foundation instead of going down the spout.'),
+            ('We clean the gutters by hand and flush the downspouts. When a buried drain line is packed with leaves '
+             'and silt, <a href="../services/downspout-jetting.html">perimeter downspout jetting</a> clears it.'),
+        ]),
+        ('Lake houses', [
+            ('Lake Hopatcong is the largest lake in New Jersey. Morris County shares it with Sussex, with Jefferson, '
+             'Mount Arlington and Roxbury on the Morris side. Budd Lake, in Mount Olive, is the headwaters of the '
+             'South Branch of the Raritan River.'),
+            ('Houses near water stay humid. Decks, railings and siding facing a lake pick up mildew and green film '
+             'faster than the same materials up on a dry ridge. We clean decks at the right pressure for the wood or '
+             'composite, so the surface comes clean without getting chewed up.'),
+        ]),
+        ('Wetland edges', [
+            ('The Great Swamp National Wildlife Refuge covers more than 7,700 acres in Chatham, Harding and Long '
+             'Hill townships. Homes near wetlands and low ground deal with the same damp air: mildew on siding, '
+             'slick algae on brick walks and patios.'),
+            ('A slippery patio is a safety problem, not just a looks problem. '
+             '<a href="../services/driveway-patio-cleaning.html">Driveway, patio and sidewalk cleaning</a> takes the '
+             'algae off.'),
+        ]),
+        ('Morristown and the town centers', [
+            ('Morristown is the county seat. It and the county\'s other town centers have storefronts, offices and '
+             'restaurants that want clean sidewalks, awnings and entrances. We wash commercial buildings on a '
+             'schedule that works around your hours.'),
+        ]),
+    ],
     'services_h2': 'Our Services in Morris County',
     'services_intro': 'Every one of our 12 services covers Morris County. This is how each one fits here.',
     'services': {
@@ -44,8 +80,19 @@ PAGE = {
     },
 
     'towns_h2': 'Towns We Serve in Morris County',
-    'towns_intro': 'Morris County has 39 municipalities. We cover all of them. Here is the full list.',
-    'municipalities': [],
+    'towns_intro': ('Morris County has 39 municipalities, and we cover all of them. This is the full list from the '
+                    'U.S. Census Bureau, which matches the county\'s own count.'),
+    'municipalities': [
+        'Boonton Town', 'Boonton Township', 'Butler Borough', 'Chatham Borough', 'Chatham Township',
+        'Chester Borough', 'Chester Township', 'Denville Township', 'Dover Town', 'East Hanover Township',
+        'Florham Park Borough', 'Hanover Township', 'Harding Township', 'Jefferson Township', 'Kinnelon Borough',
+        'Lincoln Park Borough', 'Long Hill Township', 'Madison Borough', 'Mendham Borough', 'Mendham Township',
+        'Mine Hill Township', 'Montville Township', 'Morris Township', 'Morris Plains Borough', 'Morristown Town',
+        'Mountain Lakes Borough', 'Mount Arlington Borough', 'Mount Olive Township', 'Netcong Borough',
+        'Parsippany-Troy Hills Township', 'Pequannock Township', 'Randolph Township', 'Riverdale Borough',
+        'Rockaway Borough', 'Rockaway Township', 'Roxbury Township', 'Victory Gardens Borough',
+        'Washington Township', 'Wharton Borough',
+    ],
     'town_links': {},
 
     'aside': ('Free Morris County Estimate',
@@ -74,6 +121,7 @@ PAGE = {
 
     'nearby_eyebrow': 'Nearby Counties',
     'nearby_h2': 'Counties Next to Morris',
-    'nearby_intro': 'We cover every county that borders Morris as well.',
-    'nearby': [],
+    'nearby_intro': ('Morris borders Passaic, Essex, Union, Somerset, Hunterdon, Warren and Sussex counties. We work in '
+                     'every one of them.'),
+    'nearby': ['Passaic', 'Essex', 'Union', 'Somerset', 'Hunterdon', 'Warren', 'Sussex'],
 }
