@@ -220,7 +220,7 @@ main { padding-top: 0; }
   transition: background .25s var(--ease), box-shadow .25s var(--ease);
 }
 .site-header.scrolled {
-  background: rgba(255, 255, 255, .97);
+  background: #FFFFFF;
   box-shadow: 0 1px 0 var(--hb-line), 0 8px 24px rgba(15, 35, 64, .06);
 }
 .site-header .container {
@@ -494,7 +494,7 @@ main { padding-top: 0; }
 @media (max-width: 767px) {
   .site-footer { padding-top: 56px; }
   .site-footer ul li a, .footer-region-h a, .site-footer a.footer-region-phone, .footer-bottom .fb-credit a, .footer-contact .row a { min-height: 44px; display: inline-flex; align-items: center; }
-  .footer-region ul li a { min-height: 40px; }
+  .footer-region ul li a { min-height: 44px; }
 }
 
 /* ---------- REDUCED MOTION ---------- */

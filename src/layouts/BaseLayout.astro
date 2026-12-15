@@ -12,13 +12,19 @@ import MobileDrawer from '../components/MobileDrawer.astro';
 import Footer from '../components/Footer.astro';
 import type { PageRecord } from '../lib/pages';
 import { prefix } from '../lib/paths';
+import fontsCss from '../../public/assets/css/fonts.css?raw';
 interface Props { rec: PageRecord }
 const { rec } = Astro.props;
-const RETIRED = ['assets/js/hero-animation.js', 'assets/js/hero-banner-animation.js'];
-const scripts = rec.scripts.filter((s) => !(s.src && RETIRED.includes(s.src)));
 const p = rec.headExtra.some((x) => x.meta === 'base') ? '' : prefix(rec.path);
 const verify = rec.headExtra.find((x) => x.meta === 'google-site-verification');
 const identity = rec.headExtra.find((x) => x.script);
+const RETIRED = ['assets/js/hero-animation.js', 'assets/js/hero-banner-animation.js'];
+const scripts = rec.scripts.filter((s) => !(s.src && RETIRED.includes(s.src)));
+// fonts.css inlined (one render-blocking request fewer); its url(../fonts/...) become page-relative.
+const fontFaces = fontsCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/url\(\.\.\/fonts\//g, `url(${p}assets/fonts/`).trim();
+// The Netlify Identity widget (Home only, for Decap invite and password links) loads only when the
+// URL carries one of its tokens, so ordinary visits skip 54 KB of third-party script.
+const identityLoader = identity ? `(function(h){if(/(invite|recovery|confirmation|email_change)_token=/.test(h)){var s=document.createElement('script');s.src=${JSON.stringify(identity.script)};document.head.appendChild(s)}})(location.hash)` : '';
 const gtag = `
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -35,12 +41,12 @@ const gtag = `
   <link rel="icon" href={`${p}images/favicon.png`}>
 <Fragment set:html={rec.preload.map((src) => `  <link rel="preload" as="image" href="${p + src}">\n`).join('')} />  <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/inter-latin-400-normal.woff2`} crossorigin>
   <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/poppins-latin-700-normal.woff2`} crossorigin>
-  <link rel="stylesheet" href={`${p}assets/css/fonts.css`}>
+  <style set:html={fontFaces}></style>
   <link rel="stylesheet" href={`${p}assets/css/main.css`}>
   <link rel="stylesheet" href={`${p}assets/css/home-base.css`}>
   <slot name="head" />
   <noscript><link rel="stylesheet" href={`${p}assets/css/noscript.css`}></noscript>
-<Fragment set:html={identity ? `  <script src="${identity.script}"></script>\n` : ''} />
+{identity && <script is:inline set:html={identityLoader}></script>}
 <Seo rec={rec} slot="social" />
   <!-- Google tag (gtag.js) -->
   <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4}`}></script>

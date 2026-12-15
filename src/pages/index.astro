@@ -92,10 +92,14 @@ const reviews = [
 const services = ['Soft House Wash', 'Driveway, Patio & Sidewalk Cleaning', 'Deck & Paver Cleaning and Sanding', 'Gutter Cleaning', 'Commercial Building Wash', 'Exterior Window Cleaning', 'Solar Panel Cleaning', 'Dryer Vent Cleaning', 'Awning Cleaning', 'Perimeter Downspout Jetting', 'Christmas Light Installation', 'Snow Removal', 'Multiple / Not Sure'];
 
 const img = (src: string) => r(`images/${src}`);
+// Smaller copies of the large photos (images/derived/, never upscaled); the original stays the src.
+const set = (name: string) => `${img(`derived/${name}-640.jpg`)} 640w, ${img(`derived/${name}-960.jpg`)} 960w, ${img(`${name}.jpg`)} 1376w`;
+const HERO_SIZES = '(max-width: 767px) calc(100vw - 60px), min(1312px, 100vw - 64px)';
+const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640px, 600px';
 ---
 <BaseLayout rec={rec}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href={img('after-pavers.jpg')} fetchpriority="high">
+    <link rel="preload" as="image" href={img('after-pavers.jpg')} imagesrcset={set('after-pavers')} imagesizes={HERO_SIZES} fetchpriority="high">
     <link rel="stylesheet" href={r('assets/css/home.css')}>
     <script is:inline>(function(h){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('mo');setTimeout(function(){if(!window.__hbMotion)h.classList.remove('mo')},4000)}}catch(e){}})(document.documentElement)</script>
   </Fragment>
@@ -105,7 +109,7 @@ const img = (src: string) => r(`images/${src}`);
   <!-- ========== HERO CARD ========== -->
   <section class="hb-hero-sec" aria-labelledby="hero-h1">
     <div class="hb-hero" data-hero>
-      <div class="hero-photo" data-parity-add="hero-photo"><div class="hero-zoom"><img src={img('after-pavers.jpg')} width="1376" height="768" alt="Brick paver walkway leading up to a front porch" fetchpriority="high" decoding="async"></div></div>
+      <div class="hero-photo" data-parity-add="hero-photo"><div class="hero-zoom"><img src={img('after-pavers.jpg')} srcset={set('after-pavers')} sizes={HERO_SIZES} width="1376" height="768" alt="Brick paver walkway leading up to a front porch" fetchpriority="high" decoding="async"></div></div>
       <div class="hero-copy">
         <span class="hb-pill h-pill hr hr1"><Fragment set:html={I.homeSm} /> Family-Owned · Based in Saddle Brook, NJ</span>
         <h1 id="hero-h1" class="h-title hr hr2">Power Washing Across New Jersey</h1>
@@ -113,7 +117,7 @@ const img = (src: string) => r(`images/${src}`);
         <p class="h-sub hr hr5">Based in Saddle Brook. Serving all of New Jersey, from Bergen County to Cape May.</p>
         <a href={r('beforeafter.html')} class="hb-link hero-results hr hr6"><span class="u">See Our Results</span><Fragment set:html={I.arrow} /></a>
       </div>
-      <a href={GOOGLE} target="_blank" rel="noopener noreferrer" class="g-chip" aria-label="Read our 5-star Google Reviews">
+      <a href={GOOGLE} target="_blank" rel="noopener noreferrer" class="g-chip">
         <img width="247" height="113" src={img('gr2.jpg')} alt="Google Reviews: 5 stars for D&amp;J Power Washing">
         <span class="g-txt" data-parity-add="google-chip"><b>5.0 Google Rated</b><small>Read our reviews</small></span>
       </a>
@@ -180,10 +184,10 @@ const img = (src: string) => r(`images/${src}`);
       <div class="why-media" data-drift>
         <div class="why-card">
           <BeforeAfter client:visible
-            before={{ src: img('before-vinyl-siding.jpg'), alt: 'Vinyl siding with green algae and grime before a soft house wash', width: 1376, height: 768 }}
-            after={{ src: img('after-vinyl-siding.jpg'), alt: 'The same vinyl siding clean after a soft house wash', width: 1376, height: 768 }}
-            start={50} wipe="reveal-after" label="Soft house wash, before and after: drag or use the arrow keys to compare" className="why-ba" />
-          <div class="why-tag" data-parity-add="why-tag"><b>Two crews, all 21 counties</b><small><a href={`tel:${N.tel}`}>North {N.display}</a> · <a href={`tel:${S.tel}`}>Central, Shore &amp; South {S.display}</a></small></div>
+            before={{ src: img('before-vinyl-siding.jpg'), srcSet: set('before-vinyl-siding'), alt: 'Vinyl siding with green algae and grime before a soft house wash', width: 1376, height: 768 }}
+            after={{ src: img('after-vinyl-siding.jpg'), srcSet: set('after-vinyl-siding'), alt: 'The same vinyl siding clean after a soft house wash', width: 1376, height: 768 }}
+            start={50} wipe="reveal-after" sizes={BA_SIZES} label="Soft house wash, before and after: drag or use the arrow keys to compare" className="why-ba" />
+          <div class="why-tag" data-parity-add="why-tag"><b>Two crews, all 21 counties</b><small>North {N.display} · Central, Shore &amp; South {S.display}</small></div>
         </div>
         <div class="why-cap">
           <div class="where">Soft House Wash · Serving Saddle Brook, NJ</div>
@@ -265,9 +269,9 @@ const img = (src: string) => r(`images/${src}`);
       <div class="ba-grid">
         <div class="ba-card hb-card" data-rise>
           <BeforeAfter client:visible
-            before={{ src: img('before-driveway.jpg'), alt: 'Stained concrete driveway before pressure washing', width: 1376, height: 768 }}
-            after={{ src: img('after-driveway.jpg'), alt: 'Clean concrete driveway after pressure washing', width: 1376, height: 768 }}
-            label="Concrete driveway, before and after: drag or use the arrow keys to compare" />
+            before={{ src: img('before-driveway.jpg'), srcSet: set('before-driveway'), alt: 'Stained concrete driveway before pressure washing', width: 1376, height: 768 }}
+            after={{ src: img('after-driveway.jpg'), srcSet: set('after-driveway'), alt: 'Clean concrete driveway after pressure washing', width: 1376, height: 768 }}
+            sizes={BA_SIZES} label="Concrete driveway, before and after: drag or use the arrow keys to compare" />
           <div class="meta">
             <h3>Concrete Driveway Restoration</h3>
             <p>Serving Saddle Brook, NJ · Soft chemical pre-treatment plus surface clean</p>
@@ -275,9 +279,9 @@ const img = (src: string) => r(`images/${src}`);
         </div>
         <div class="ba-card hb-card" data-rise>
           <BeforeAfter client:visible
-            before={{ src: img('before-deck.jpg'), alt: 'Weathered gray wood deck before cleaning', width: 1376, height: 768 }}
-            after={{ src: img('after-deck.jpg'), alt: 'Wood deck after cleaning', width: 1376, height: 768 }}
-            label="Backyard deck, before and after: drag or use the arrow keys to compare" />
+            before={{ src: img('before-deck.jpg'), srcSet: set('before-deck'), alt: 'Weathered gray wood deck before cleaning', width: 1376, height: 768 }}
+            after={{ src: img('after-deck.jpg'), srcSet: set('after-deck'), alt: 'Wood deck after cleaning', width: 1376, height: 768 }}
+            sizes={BA_SIZES} label="Backyard deck, before and after: drag or use the arrow keys to compare" />
           <div class="meta">
             <h3>Backyard Deck Revival</h3>
             <p>Serving Rochelle Park, NJ · Soft wash plus brightener treatment</p>

@@ -8,7 +8,7 @@
 // prefers-reduced-motion and never after the visitor has touched it.
 import { useEffect, useRef, useState } from 'react';
 
-interface Img { src: string; alt: string; width: number; height: number }
+interface Img { src: string; srcSet?: string; alt: string; width: number; height: number }
 interface Props {
   before: Img;
   after: Img;
@@ -84,9 +84,9 @@ export default function BeforeAfter({ before, after, start = 50, wipe = 'sweep',
       onPointerDown={ready ? down : undefined}
       onPointerMove={ready ? move : undefined}
     >
-      <img className="ba-img ba-after" src={after.src} alt={after.alt} width={after.width} height={after.height} loading="lazy" decoding="async" sizes={sizes} />
+      <img className="ba-img ba-after" src={after.src} srcSet={after.srcSet} alt={after.alt} width={after.width} height={after.height} loading="lazy" decoding="async" sizes={sizes} />
       <div className="ba-clip">
-        <img className="ba-img ba-before" src={before.src} alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" sizes={sizes} />
+        <img className="ba-img ba-before" src={before.src} srcSet={before.srcSet} alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" sizes={sizes} />
       </div>
       <span className="ba-line" aria-hidden="true"></span>
       <span className="ba-knob" aria-hidden="true">

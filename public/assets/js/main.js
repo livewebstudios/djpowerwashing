@@ -55,7 +55,8 @@
     toggle.classList.toggle('open', open);
     drawer.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Lock the page on <html>: hiding overflow on <body> would make it the scroll container and unstick the header.
+    document.documentElement.style.overflow = open ? 'hidden' : '';
   }
   if (toggle && drawer) {
     toggle.addEventListener('click', function () {
