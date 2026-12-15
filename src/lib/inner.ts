@@ -20,7 +20,8 @@
 import type { PageRecord } from './pages';
 import { addSrcsets, derivedSet } from './images';
 import { prefix } from './paths';
-import { chapterize, waterlines, must, panorama, backdrop, illCard, regionOf, regionArt, countyOf, bdBlend, type Sf } from './chapters';
+import { chapterize, waterlines, must, panorama, backdrop, illCard, locatorCard, regionOf, regionArt, countyOf, bdBlend, splitAt, type Sf } from './chapters';
+import { serviceIcon } from './media';
 
 export interface SliderProps {
   before: { src: string; alt: string; width: number; height: number };
@@ -176,9 +177,77 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
   // ---------- Gallery: srcset on the 1376px before and after photos shown as tiles ----------
   if (type === 'gallery') html = addSrcsets(html, '(min-width: 1360px) 318px, (min-width: 1100px) 24vw, (min-width: 768px) 32vw, 48vw');
 
+  html = restBands(rec, html, p);
   html = surfaceSections(rec, html, p);
   html = waterlines(html, rec.path);
   return { html, preload, sliders, map };
+}
+
+// ---------- About, Contact, FAQ, Gallery, Before & After: their own bands (section 7, "The rest") ----------
+// One section holding several groups becomes one band per group; the words and their order stay.
+function groupBands(html: string, groupCls: string, path: string, band: (g: string, i: number) => string): string {
+  const re = new RegExp(`<section class="section">\\s*<div class="container">((?:\\s|<!--[\\s\\S]*?-->)*<div class="${groupCls}">[\\s\\S]*?)<\\/div>\\s*<\\/section>`);
+  const m = html.match(re);
+  must(m, `no ${groupCls} groups on ${path}`);
+  const parts = splitAt(m[1], 'div');
+  must(!parts[0].replace(/<!--[\s\S]*?-->/g, '').trim(), `content before the ${groupCls} groups on ${path}`);
+  const groups = parts.slice(1);
+  must(groups.every((g) => g.startsWith(`<div class="${groupCls}`)), `unexpected block among the ${groupCls} groups on ${path}`);
+  return html.replace(m[0], groups.map((g, i) => band(g.trim(), i)).join('\n\n'));
+}
+const GALLERY_ICON: Record<string, string> = {
+  'Soft House Washes': 'soft-house-wash', 'Driveways, Patios &amp; Sidewalks': 'driveway-patio-cleaning', 'Decks &amp; Pavers': 'deck-paver-cleaning',
+  'Gutters &amp; Downspouts': 'gutter-cleaning', 'Solar Panels': 'solar-panel-cleaning', 'Dryer Vents': 'dryer-vent-cleaning',
+  'Commercial Work': 'commercial-building-wash', 'School &amp; Institutional Cleaning': 'commercial-building-wash', 'Christmas Lights': 'christmas-light-installation',
+};
+function restBands(rec: PageRecord, html: string, p: string): string {
+  const type = rec.type;
+  if (type === 'about') {
+    // The values grid is the cobalt statement band.
+    const v = html.match(/<section class="section alt">(\s*<div class="container">\s*<div class="section-head">[\s\S]*?class="feature-grid"[\s\S]*?)<\/section>/);
+    must(v, 'no values grid on About');
+    html = html.replace(v[0], `<section class="band section sf-cobalt has-bd bd-dark statement">${backdrop(p, 'bd-ripple-cobalt', 30)}${v[1]}</section>`);
+    // "Saddle Brook Roots, Statewide Reach" on sky with the regions locator; "Where D&J Is Headed" on white with the neighborhood.
+    const r = html.match(/<section class="section">\s*<div class="container">\s*<div class="prose u-maxw-840">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/);
+    must(r, 'no roots section on About');
+    const parts = splitAt(r[1], 'h2');
+    must(parts.length === 3, `About roots: expected two H2s, got ${parts.length - 1}`);
+    const roots = (parts[0] + parts[1]).trim(), headed = parts[2].trim();
+    html = html.replace(r[0], `<section class="band chapter sf-sky" data-kind="where">\n  <div class="container ch-where"><div class="ch-media">${locatorCard('regions', undefined, 'ch-loc')}</div><div class="ch-text">${roots}</div></div>\n</section>\n\n<section class="band chapter sf-white" data-kind="plain">\n  <div class="container ch-duo"><div class="ch-text">${headed}</div><div class="ch-media">${illCard(p, 'ill-neighborhood', { cls: 'ch-ill' })}</div></div>\n</section>`);
+  }
+  if (type === 'contact') {
+    // The form on a light band with the droplets at 40%. Nothing in or near the form moves after load.
+    const m = html.match(/<section class="section">(\s*<div class="container">\s*<div class="contact-grid">)/);
+    must(m, 'no contact grid on Contact');
+    html = html.replace(m[0], `<section class="band section sf-wash has-bd bd-still contact-band">${backdrop(p, 'bd-droplets-sky', 40)}${m[1]}`);
+  }
+  if (type === 'faq') {
+    const ills = ['ill-equipment', 'ill-estimate', 'ill-two-crews'];
+    const sfs: Sf[] = ['white', 'wash', 'white'];
+    html = groupBands(html, 'faq-section', rec.path, (g, i) => {
+      must(i < 3, 'more than three FAQ groups');
+      return `<section class="band section sf-${sfs[i]} faq-band">\n  <div class="container"><div class="faq-cols"><div class="faq-main">${g}</div><div class="faq-side"><div class="ch-stick">${illCard(p, ills[i], { cls: 'faq-ill', sizes: '(min-width: 1024px) 400px, 1px' })}</div></div></div></div>\n</section>`;
+    });
+  }
+  if (type === 'gallery') {
+    html = groupBands(html, 'gallery-section', rec.path, (g, i) => {
+      const out = g.replace(/<h2>([^<]*)<\/h2>/, (_m, t) => {
+        const slug = GALLERY_ICON[t];
+        must(slug, `no icon for the gallery section "${t}"`);
+        return `<h2 class="gal-h">${serviceIcon(slug, 'svc-ic gal-ic')}${t}</h2>`;
+      }).replace('<div class="photo-grid">', '<div class="photo-grid" data-surface-group>');
+      return `<section class="band section sf-${i % 2 ? 'wash' : 'white'} gallery-band">\n  <div class="container">${out}</div>\n</section>`;
+    });
+  }
+  if (type === 'beforeafter') {
+    const st = html.match(/<section class="container">(\s*<div class="stats[^"]*">[\s\S]*?)<\/section>/);
+    must(st, 'no stats on Before & After');
+    html = html.replace(st[0], `<section class="band section sf-cobalt has-bd bd-dark statement stats-band">${backdrop(p, 'bd-ripple-cobalt', 30)}\n  <div class="container">${st[1]}</div>\n</section>`);
+    const ba = html.match(/<section class="section">(\s*<div class="container">\s*<div class="section-head">[\s\S]*?<div class="ba-grid">)/);
+    must(ba, 'no slider grid on Before & After');
+    html = html.replace(ba[0], `<section class="band section sf-deep has-bd bd-dark ba-band">${backdrop(p, 'bd-deep-water', 45)}${ba[1]}`);
+  }
+  return html;
 }
 
 // ---------- Every other band: its surface and media (section 7) ----------
@@ -196,6 +265,12 @@ const ROLE_SF: Record<string, Partial<Record<Role, Sf>>> = {
   county: { top: 'wash', faq: 'white', cta: 'sky', nearby: 'wash' },
   'services-hub': { top: 'wash', cta: 'white' },
   'area-hub': { cta: 'sky' },
+  about: { cta: 'wash' },
+  contact: {},
+  faq: { cta: 'wash' },
+  gallery: { cta: 'wash' },
+  beforeafter: { cta: 'wash' },
+  'blog-index': { other: 'wash' },
 };
 // Bands known by their id (the service areas hub, section 7): surface and the panorama on the bottom edge.
 const ID_SF: Record<string, Record<string, { sf: Sf; pano?: [string, boolean] }>> = {

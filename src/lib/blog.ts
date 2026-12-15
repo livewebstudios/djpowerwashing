@@ -1,4 +1,6 @@
 import { derivedSet } from './images';
+import { waterlines } from './chapters';
+import { backdrop } from './media';
 // Blog posts from _content/posts.json (Decap CMS writes this file). Ported from the static
 // site's scripts/build.mjs so titles, descriptions, schema and markup stay the same.
 import fs from 'node:fs';
@@ -180,13 +182,16 @@ export function postPage(p: Post): { rec: PageRecord; html: string } {
     headExtra: [], bodyClass: null, phone: 'north', scripts: [],
   };
 
+  // Media and motion pass: the post header (breadcrumb, photo, meta, title) on a sky band, the body
+  // on white at the 720px measure, a reading progress line under the site header. Same words in the
+  // same order; the breadcrumb and the back link now sit inside the <article>.
   const html = `
-
-<section class="section">
+<div class="rail-dock post-progress" aria-hidden="true"><span class="mo-progress"></span></div>
+<article class="post-article post-bands">
+<div class="band post-head sf-sky">
   <div class="container">
     <div class="post-wrap">
       <nav class="crumbs crumbs-light" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Blog</a> <span class="sep">/</span> <span aria-current="page">${esc(p.title)}</span></nav>
-      <article class="post-article">
         ${img
           ? `<div class="post-hero"><img src="${img.src}"${img.set ? ` srcset="${img.set}" sizes="${POST_SIZES}"` : ''} width="${img.w}" height="${img.h}" alt="${esc(alt)}" fetchpriority="high"></div>`
           : '<div class="post-hero placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C7 8 4 12 4 16a8 8 0 0 0 16 0c0-4-3-8-8-14z"/></svg></div>'}
@@ -195,18 +200,24 @@ export function postPage(p: Post): { rec: PageRecord; html: string } {
           <time class="blog-date" datetime="${isoDay(p.date)}">${fmtDate(p.date)}</time>
         </div>
         <h1>${esc(p.title)}</h1>
+    </div>
+  </div>
+</div>
+<div class="band post-main sf-white">
+  <div class="container">
+    <div class="post-wrap">
         <div class="post-body">
 ${body.trim()}
         </div>
-      </article>
       <a href="index.html" class="post-back">← Back to all posts</a>
     </div>
   </div>
-</section>
+</div>
+</article>
 
-<section class="section">
+<section class="band section sf-wash">
   <div class="container">
-    <div class="cta-banner">
+    <div class="cta-banner has-bd bd-dark">${backdrop('../', 'bd-deep-water', 40)}
       <div>
         <span class="eyebrow dark">Free Estimates Across New Jersey</span>
         <h2>Want D&amp;J to Take Care of It?</h2>
@@ -218,7 +229,7 @@ ${body.trim()}
   </div>
 </section>
 ${others.length ? `
-<section class="section alt">
+<section class="band section sf-white">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Keep Reading</span>
@@ -231,5 +242,5 @@ ${others.map((o) => card(o)).join('\n')}
 </section>
 ` : ''}
 `;
-  return { rec, html };
+  return { rec, html: waterlines(html, rel) };
 }

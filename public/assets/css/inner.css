@@ -466,7 +466,7 @@ main .crumbs-light [aria-current] { color: var(--ink); }
 /* =====================================================================
    404
    ===================================================================== */
-main .section.nf { padding-top: 0; }
+main .section.nf:not(.wl) { padding-top: 0; }
 main .nf-card { padding: clamp(24px, 4vw, 44px); border-radius: var(--rad-card); background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow); }
 main .nf-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
 main .nf-card p { margin: 0; }
@@ -689,6 +689,49 @@ main .est-about .aside-card { max-width: 980px; }
 /* CTA card: a water texture inside, under the copy */
 main .cta-banner.has-bd { isolation: isolate; }
 main .cta-banner > :not(.bd) { position: relative; z-index: 1; }
+
+/* =====================================================================
+   THE REST (About, Contact, FAQ, Gallery, Before & After, blog, 404)
+   ===================================================================== */
+/* Two columns, text left and media right; on phones the media comes right after the heading */
+.ch-duo { display: grid; gap: 36px; align-items: center; }
+.ch-duo .ch-text { max-width: 68ch; }
+@media (min-width: 1024px) { .ch-duo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; } }
+@media (max-width: 1023px) {
+  .ch-duo { gap: 0; }
+  .ch-duo .ch-text { display: contents; }
+  .ch-duo .ch-text > * { order: 2; }
+  .ch-duo .ch-text > :is(h2, .eyebrow) { order: 0; }
+  .ch-duo .ch-media { order: 1; margin: 4px 0 28px; }
+}
+/* Statement bands on cobalt (About values, Before & After stats): heading up to 60px */
+main .statement .section-head h2 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1.06; letter-spacing: -.025em; }
+main .statement .section-head { max-width: 900px; }
+/* Before & After: the stats on cobalt, white numbers */
+main .stats-band .stats { background: none; border: 0; box-shadow: none; padding: 0; }
+main .stats-band .stat .num { color: var(--white); font-size: clamp(40px, 4.6vw, 64px); }
+main .stats-band .stat .lbl { color: var(--on-cobalt); }
+main .stats-band .stat + .stat { border-color: var(--deep-line); }
+main .stats-band .stats { --sf-h: var(--white); }
+/* Contact: the form band. The backdrop does not drift; the form and the info card do not rise. */
+.bd-still .bd-img { animation: none !important; transform: none; top: 0; height: 100%; }
+main .contact-band .reveal-up { opacity: 1; transform: none; transition: none; }
+/* FAQ page: each group its own band, questions left, an illustration right (sticky) */
+main .faq-band .faq-section { max-width: none; margin: 0; }
+main .faq-band .faq-section h2 { margin-bottom: 22px; }
+/* Gallery: each section's heading with its service icon; tiles rise by row */
+main .gal-h { display: flex; align-items: center; gap: 14px; }
+main .gal-ic { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: var(--teal-tint); color: var(--teal-dark); box-sizing: border-box; }
+main .gallery-band .gallery-section + .gallery-section { margin-top: 0; }
+/* Blog posts: the header on sky, the body white at the 720px measure */
+main .post-bands { margin: 0; }
+main .post-head { padding-bottom: calc(var(--band-pad) * .7 + var(--wl-h)); }
+main .post-main.wl { padding-top: calc(var(--band-pad) * .6 + var(--wl-h)); }
+main .post-head .post-wrap, main .post-main .post-wrap { max-width: 720px; }
+.post-progress { z-index: 900; }
+.post-progress .mo-progress { top: 0; bottom: auto; }
+/* 404: a white card on white after the sky hero */
+main .nf-band .nf-card { max-width: 900px; }
 
 /* =====================================================================
    THE CHAPTER RAIL (county and town pages): a sticky dock before the
