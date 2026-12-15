@@ -571,7 +571,10 @@ main { padding-top: 0; }
 .ba-slider:has(.ba-range:focus-visible) .ba-knob { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
 .ba-slider:has(.ba-range:focus-visible) { outline: 2px solid var(--teal-dark); outline-offset: 3px; }
 
-.ba-knob-text { font: 900 14px/1 var(--font-body); letter-spacing: -3px; padding-right: 3px; }
+.ba-knob-text {   /* the Before & After page keeps today's decorative "◀▶" glyph in the HTML (aria-hidden); the knob shows the same arrows icon as Home */
+  font-size: 0; color: transparent;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F2340' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {

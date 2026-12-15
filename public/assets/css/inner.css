@@ -446,6 +446,7 @@ main .photo-tile img { transition: transform var(--dur-zoom) var(--ease); }
 main .photo-tile figcaption { background: linear-gradient(180deg, rgba(15, 35, 64, .45), rgba(15, 35, 64, .92)); padding: 12px 14px; }
 main .gallery-section + .gallery-section { margin-top: clamp(48px, 6vw, 80px); }
 
+main .u-mt-neg60 { margin-top: 0; }   /* the B&A stats no longer overlap a dark hero */
 main .stats {
   border: 1px solid var(--hb-line); border-radius: var(--rad-card); background: var(--white);
   box-shadow: var(--card-shadow);
@@ -490,7 +491,11 @@ main .crumbs-light [aria-current] { color: var(--ink); }
 /* =====================================================================
    404
    ===================================================================== */
+main .section.nf { padding-top: 0; }
+main .nf-card { padding: clamp(24px, 4vw, 44px); border-radius: var(--rad-card); background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow); }
 main .nf-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+main .nf-card p { margin: 0; }
+@media (max-width: 600px) { main .nf-links .btn { width: 100%; justify-content: center; } }
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
