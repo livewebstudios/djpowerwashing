@@ -1,5 +1,8 @@
 """Session 1, Task 3: the 12 service pages go statewide.
 
+RUN ONCE, in order (T1 -> T6). T5 rewrites some of the sentences this script matches,
+so re-running it after T5 stops with "text not found" before writing anything.
+
 Keeps each page's URL, primary keyword phrase (title + H1) and every existing
 section. "Bergen County" becomes "New Jersey" where Bergen is not the subject.
 The "Across Bergen County" town paragraph keeps its Bergen towns (they are the

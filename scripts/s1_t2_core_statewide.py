@@ -1,5 +1,8 @@
 """Session 1, Task 2: core pages go statewide.
 
+RUN ONCE, in order (T1 -> T6). T5 rewrites some of the sentences this script matches,
+so re-running it after T5 stops with "text not found" before writing anything.
+
 Home, About, Services hub, FAQ, Gallery, Before/After, Blog index, Contact:
 new title, description, og:title, og:description and H1 built on the positioning
 line "Based in Saddle Brook. Serving all of New Jersey." Body copy: "Bergen County"

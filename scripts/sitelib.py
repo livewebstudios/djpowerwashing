@@ -174,8 +174,8 @@ def set_head(h, rel, title=None, desc=None, og_title=None, og_desc=None):
 def replace_all(h, rel, pairs):
     """Apply exact (old, new) replacements; every old string must be present."""
     for old, new in pairs:
-        if old not in h and new in h:
-            continue  # already applied (scripts are safe to re-run)
+        if new in h:
+            continue  # already applied (scripts are safe to re-run, even when new contains old)
         if old not in h:
             raise SystemExit(f'{rel}: text not found:\n  {old[:160]}')
         h = h.replace(old, new)
