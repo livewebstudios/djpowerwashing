@@ -211,11 +211,21 @@ def scrub_dashes(h, rel):
 
 # ------------------------------------------------------------------ 3. learn more
 def literal_labels(h):
-    def lab(m):
-        name = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
+    """Within each card (<a ...>...</a>), label the "more" span from that card's own <h3>.
+    Also repairs labels a first version of this function built from the wrong heading."""
+    def card(m):
+        block = m.group(0)
+        h3 = re.search(r'<h3>(.*?)</h3>', block, re.S)
+        more = re.search(r'<span class="more">(.*?)</span>', block, re.S)
+        if not h3 or not more:
+            return block
+        current = more.group(1)
+        if not (current.startswith('Learn More') or (current.startswith('See ') and ('\n' in current or len(current) > 60))):
+            return block
+        name = html.unescape(re.sub(r'<[^>]+>', '', h3.group(1))).strip()
         label = name.lower().replace('christmas', 'Christmas')
-        return m.group(0).replace(m.group(2), f'See {html.escape(label, quote=False)} →')
-    return re.sub(r'<h3>(.*?)</h3>(?:(?!</a>).)*?<span class="more">(Learn More (?:&rarr;|→))</span>', lab, h, flags=re.S)
+        return block[:more.start(1)] + f'See {html.escape(label, quote=False)} →' + block[more.end(1):]
+    return re.sub(r'<a\b[^>]*class="service-card"[^>]*>.*?</a>', card, h, flags=re.S)
 
 
 # ------------------------------------------------------------------ 4. inline styles

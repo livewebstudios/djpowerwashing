@@ -120,25 +120,25 @@ FALLBACK = [
 ]
 
 CHRISTMAS_DEPTH = '''<h2>Booking, Takedown and Commercial Displays</h2>
-        <h3>When to book Christmas light installation</h3>
+        <h3>When to Book Christmas Light Installation</h3>
         <p>We start booking the holiday season in early autumn, and the calendar fills fast. Book before Halloween and you get first pick of installation dates.</p>
         <p>Reading this in December? Call anyway and ask which install dates are still open in your part of the state. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
-        <h3>Takedown and storage after the holidays</h3>
+        <h3>Takedown and Storage After the Holidays</h3>
         <p>Takedown is part of the job, not an add-on. After the season we remove every clip and strand and store your lights cleanly for next year. Nothing left hanging on the gutters. No tangled boxes in the basement.</p>
-        <h3>Commercial holiday displays</h3>
+        <h3>Commercial Holiday Displays</h3>
         <p>Storefronts, corporate properties and multi-building campuses get the same full-service package as a house: design, commercial-grade LEDs, in-season repairs and takedown. Rooflines, trees, columns, walkways and signage can all be lit.</p>
         <p>If a strand goes out mid-season, we come back and fix it. That's included with the install.</p>
 
         '''
 
 SNOW_DEPTH = '''<h2>Residential vs. Commercial Snow Removal</h2>
-        <h3>Residential snow removal</h3>
+        <h3>Residential Snow Removal</h3>
         <p>For homes we clear driveways, walkways and sidewalks, then salt or de-ice them so they don't refreeze overnight. You sign on for the season before the first storm, so you're already on the schedule when it snows.</p>
-        <h3>Commercial snow removal</h3>
+        <h3>Commercial Snow Removal</h3>
         <p>For businesses and property managers we plow parking lots and clear entrances, sidewalks, ADA paths and fire lanes. Priority zones get marked during the property walk, before winter starts. Single storefronts and multi-tenant lots both work.</p>
-        <h3>How storm response works</h3>
+        <h3>How Storm Response Works</h3>
         <p>Every contract has a trigger depth. When a storm reaches it, we mobilize. Driveways and walkways get cleared, lots get plowed and salted on schedule, and we keep going when the snow gets heavy. Pricing is per-storm, per-event or a flat seasonal rate, agreed before winter.</p>
-        <h3>Where we plow</h3>
+        <h3>Where We Plow</h3>
         <p>Snow removal runs on seasonal contracts booked through the fall. Want to know whether your address can still get on the schedule this winter? Call the crew for your region. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
 
         '''
