@@ -1,5 +1,7 @@
 ---
-// Home: the Christmas band (Session 0 markup). Not rendered out of season, so Home has no gap.
+// Home: the Christmas band (Session 0 copy, Home Base look in Session 2: one rounded --ink card,
+// warm light dots, the photo in a rounded frame, white buttons with ink text). Not rendered out of
+// season, so Home has no gap.
 import { SEASON, seasonOn } from '../lib/season';
 import { rel } from '../lib/paths';
 interface Props { page: string }
@@ -11,9 +13,9 @@ const checks = ['Design Consultation', 'Commercial-Grade LEDs', 'In-Season Repai
 ---
 {seasonOn() && (<Fragment>
 <Fragment set:html={`<!-- ========== CHRISTMAS LIGHTS (season band, hides itself after ${U}) ========== -->`} />
-<section class="section season-band-section" data-until={U} aria-labelledby="season-band-h">
-  <div class="container">
-    <div class="season-band reveal-up" data-link-location="season_band">
+<section class="hb-sec season-band-section" data-until={U} aria-labelledby="season-band-h">
+  <div class="hb-c">
+    <div class="season-band hb-dark" data-rise data-link-location="season_band">
       <div class="season-band-copy">
         <span class="eyebrow dark">Holiday Lights</span>
         <h2 id="season-band-h">Christmas Lights, Without the Ladder</h2>
@@ -25,16 +27,16 @@ const checks = ['Design Consultation', 'Commercial-Grade LEDs', 'In-Season Repai
         </ul>
         <p class="season-band-line">Call for open December dates.</p>
         <div class="season-actions">
-          <a href={r('contact.html') + '?service=christmas'} class="btn btn-primary">Get a Free Christmas Light Quote <span class="arrow">&rarr;</span></a>
+          <a href={r('contact.html') + '?service=christmas'} class="hb-btn light">Get a Free Christmas Light Quote <span class="arrow">&rarr;</span></a>
           <div class="season-calls">
-            <div class="season-call"><a href="tel:2019178510" class="btn btn-secondary light">Call (201) 917-8510</a><span class="season-call-region">North Jersey</span></div>
-            <div class="season-call"><a href="tel:7327666975" class="btn btn-secondary light">Call (732) 766-6975</a><span class="season-call-region">Central, Shore and South</span></div>
+            <div class="season-call"><a href="tel:2019178510" class="hb-btn ghost">Call (201) 917-8510</a><span class="season-call-region">North Jersey</span></div>
+            <div class="season-call"><a href="tel:7327666975" class="hb-btn ghost">Call (732) 766-6975</a><span class="season-call-region">Central, Shore and South</span></div>
           </div>
         </div>
         <a href={r('services/christmas-light-installation.html')} class="season-band-link">See Christmas light installation <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
       <figure class="season-band-media">
-        <img loading="lazy" width="1408" height="768" src={r('images/blog/blog-christmas-lights.jpg')} alt="Two-story house at dusk with white Christmas lights along the roofline and on the shrubs">
+        <img loading="lazy" decoding="async" width="1408" height="768" src={r('images/blog/blog-christmas-lights.jpg')} srcset={`${r('images/derived/blog-christmas-lights-720.jpg')} 720w, ${r('images/blog/blog-christmas-lights.jpg')} 1408w`} sizes="(max-width: 767px) calc(100vw - 84px), (max-width: 1199px) 720px, 560px" alt="Two-story house at dusk with white Christmas lights along the roofline and on the shrubs">
       </figure>
     </div>
   </div>

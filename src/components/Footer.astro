@@ -1,5 +1,7 @@
 ---
-// Footer: brand line, services, contact, the four-region areas block, copyright, LWS credit.
+// Footer (Home Base, Session 2): navy, same content and links as before. Brand line, services,
+// contact, the four-region areas block, then copyright, the verifiedsecured badge (150px wide,
+// height auto) and the Live Web Studios credit.
 import site from '../data/site.json';
 import { rel } from '../lib/paths';
 interface Props { page: string; phone: 'north' | 'south' }
@@ -62,8 +64,9 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-bottom">
-      <div>&copy; <span data-year>{year}</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
-      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src={r('images/verifiedsecured.png')} alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a></div>
+      <div class="fb-copy">&copy; <span data-year>{year}</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
+      <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src={r('images/verifiedsecured.png')} alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a>
+      <div class="fb-credit">Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a></div>
     </div>
   </div>
 </footer>

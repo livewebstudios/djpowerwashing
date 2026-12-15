@@ -1,7 +1,12 @@
 ---
-// Site header with the Services and Service Areas mega menus (Session 1: today's markup and look).
-// Navigation links are plain HTML in the server output. The header phone follows the page's
-// region (North Jersey number by default, the 732 number on Central, Shore and South pages).
+// Site header, Home Base (Session 2). No capsule: logo left, nav centered in ALL CAPS (CSS) with
+// today's items and mega menus, the current section underlined in teal, then a round phone button,
+// both numbers stacked (201 first) and the Free Estimate button. Sticky; gains a white background
+// and hairline shadow after 40px of scroll (main.js sets .scrolled).
+//
+// Parity: the header's link set is unchanged. The round phone button is today's header phone link
+// (the page's region number, same anchor text, kept for screen readers); the stacked numbers beside
+// it are plain text so the header gains no new links.
 import site from '../data/site.json';
 import { rel } from '../lib/paths';
 interface Props { page: string; phone: 'north' | 'south' }
@@ -10,15 +15,28 @@ const r = (to: string) => rel(page, to);
 const svc = Object.fromEntries(site.services.map((s) => [s.slug, s]));
 const town = Object.fromEntries(site.towns.map((t) => [t.slug, t]));
 const ph = site.phones[phone];
+const rk: Record<string, string> = { 'north-jersey': 'north', 'central-jersey': 'central', 'jersey-shore': 'shore', 'south-jersey': 'south' };
 const caret = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.36 1.88.68 2.78a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.11-.45c.9.32 1.83.55 2.78.68A2 2 0 0 1 22 16.92z"/></svg>';
+const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+// Which top-level item the current page belongs to (teal underline).
+const section =
+  page === 'services.html' || page.startsWith('services/') ? 'services'
+  : page === 'service-areas.html' || page.startsWith('service-areas/') ? 'areas'
+  : page === 'gallery.html' || page === 'beforeafter.html' ? 'gallery'
+  : page === 'about.html' || page === 'faq.html' ? 'about'
+  : page.startsWith('blog/') ? 'blog'
+  : '';
+const cur = (s: string, href: string) => ({
+  class: `nav-link${section === s ? ' is-current' : ''}`,
+  'aria-current': r(href) === r(page) ? 'page' : undefined,
+});
 ---
 <header class="site-header">
   <div class="container">
-    <a href={r('index.html')} class="site-logo"><img width="480" height="273" src={r('images/logoblack.png')} alt="D&amp;J Power Washing LLC &amp; More"></a>
+    <a href={r('index.html')} class="site-logo"><img width="480" height="273" src={r('images/logoblack.png')} srcset={`${r('images/derived/logoblack-200.png')} 200w, ${r('images/derived/logoblack-300.png')} 300w, ${r('images/logoblack.png')} 480w`} sizes="(max-width: 767px) 78px, 96px" alt="D&amp;J Power Washing LLC &amp; More"></a>
     <nav class="primary-nav" aria-label="Primary">
       <div class="nav-item has-dropdown">
-        <a class="nav-link" href={r('services.html')}>Services</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-services"><span class="sr-only">Services menu</span><Fragment set:html={caret} /></button>
+        <a {...cur('services', 'services.html')} href={r('services.html')}>Services</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-services"><span class="sr-only">Services menu</span><Fragment set:html={caret} /></button>
         <div class="nav-dropdown mega" id="menu-services">
 {site.nav.megaGroups.map((g) => (<Fragment>
           <div class="mega-col">
@@ -35,11 +53,11 @@ const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
         </div>
       </div>
       <div class="nav-item has-dropdown nav-item-areas">
-        <a class="nav-link" href={r('service-areas.html')}>Service Areas</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-areas"><span class="sr-only">Service Areas menu</span><Fragment set:html={caret} /></button>
+        <a {...cur('areas', 'service-areas.html')} href={r('service-areas.html')}>Service Areas</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-areas"><span class="sr-only">Service Areas menu</span><Fragment set:html={caret} /></button>
         <div class="nav-dropdown mega mega-areas" id="menu-areas">
 {site.regions.map((g) => (<Fragment>
           <div class="mega-col">
-            <a class="mega-label" href={r(`service-areas.html#${g.id}`)}>{g.name}</a>
+            <a class="mega-label" href={r(`service-areas.html#${g.id}`)}><span class={`mega-sw r-${rk[g.id]}`} aria-hidden="true"></span>{g.name}</a>
 {g.counties.map((c) => (<Fragment>
             <a href={r(`service-areas/${c.slug}.html`)}>{c.name} County{c.star && ' ★'}</a>
 </Fragment>))}
@@ -58,28 +76,31 @@ const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
         </div>
       </div>
       <div class="nav-item has-dropdown">
-        <a class="nav-link" href={r('gallery.html')}>Gallery</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-gallery"><span class="sr-only">Gallery menu</span><Fragment set:html={caret} /></button>
+        <a {...cur('gallery', 'gallery.html')} href={r('gallery.html')}>Gallery</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-gallery"><span class="sr-only">Gallery menu</span><Fragment set:html={caret} /></button>
         <div class="nav-dropdown" id="menu-gallery">
           <a href={r('gallery.html')}>Photo Gallery</a>
           <a href={r('beforeafter.html')}>Before &amp; After</a>
         </div>
       </div>
       <div class="nav-item has-dropdown">
-        <a class="nav-link" href={r('about.html')}>About</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-about"><span class="sr-only">About menu</span><Fragment set:html={caret} /></button>
+        <a {...cur('about', 'about.html')} href={r('about.html')}>About</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-about"><span class="sr-only">About menu</span><Fragment set:html={caret} /></button>
         <div class="nav-dropdown" id="menu-about">
           <a href={r('about.html')}>Our Story</a>
           <a href={r('faq.html')}>FAQ</a>
         </div>
       </div>
-      <div class="nav-item"><a class="nav-link" href={r('blog/index.html')}>Blog</a></div>
+      <div class="nav-item"><a {...cur('blog', 'blog/index.html')} href={r('blog/index.html')}>Blog</a></div>
     </nav>
 
     <div class="header-cta">
-      <a href={`tel:${ph.tel}`} class="header-phone" aria-label={`Call ${ph.display}`}>
-        <Fragment set:html={phoneIcon} />
-        <span>{ph.display}</span>
-      </a>
-      <a href={r('contact.html')} class="btn btn-primary">Free Estimate <span class="arrow">&rarr;</span></a>
+      <div class="header-call">
+        <a href={`tel:${ph.tel}`} class="header-phone" aria-label={`Call ${ph.display}`}>
+          <Fragment set:html={phoneIcon} />
+          <span class="sr-only">{ph.display}</span>
+        </a>
+        <span class="header-nums"><span class="hn-1">{site.phones.north.display}</span><span class="hn-2">{site.phones.south.display}</span></span>
+      </div>
+      <a href={r('contact.html')} class="btn btn-primary header-btn">Free Estimate <span class="arrow">&rarr;</span></a>
       <button class="mobile-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>

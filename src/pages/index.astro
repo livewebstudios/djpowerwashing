@@ -1,4 +1,405 @@
 ---
-import PortedPage from '../components/PortedPage.astro';
+// Home in Home Base (Session 2, handoff section 5). Every word comes from the Session 1 Home
+// (src/port/index.html); the SEO record still comes from src/port/index.json. The only new words
+// are the handoff's allowed additions, each marked data-parity-add="<key>" for the parity gate:
+// hero-photo, google-chip, quote-bar, quote-dock, mobile-bar, trust-lines, why-tag, card-meta,
+// how-it-works.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SeasonBand from '../components/SeasonBand.astro';
+import SeasonPill from '../components/SeasonPill.astro';
+import BeforeAfter from '../components/BeforeAfter.tsx';
+import site from '../data/site.json';
+import { getPage } from '../lib/pages';
+import { seasonOn } from '../lib/season';
+import { rel } from '../lib/paths';
+
+const { rec } = getPage('index.html');
+const page = rec.path;
+const r = (to: string) => rel(page, to);
+const inSeason = seasonOn();
+const GOOGLE = 'https://www.google.com/search?sca_esv=3b7d4b981d3fa8bd&rlz=1C5AJCO_enUS1199US1199&sxsrf=ANbL-n6S-v60bK8FvfcSB5gBbkbj35Akqw:1777815575745&kgmid=/g/11mdl885wt&q=D%26J+Power+Washing&shem=epsd1,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=ad73dd57ee5ffa7a&utm';
+const N = site.phones.north, S = site.phones.south;
+
+// Icons (inline, decorative)
+const svg = (d: string, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const I = {
+  home: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'),
+  homeSm: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', 2),
+  leaf: svg('<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l9-9"/>'),
+  pin: svg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 2),
+  shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+  people: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/>'),
+  clip: svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),
+  phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6),
+  tick: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.4),
+  arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.2),
+  chev: svg('<path d="M6 9l6 6 6-6"/>', 2),
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>',
+};
+
+// Services rail: today's six cards; Christmas lights first while the season is on.
+type Card = { slug: string; thumb: string; alt: string; title: string; text: string; more: string; cat: 'Residential' | 'Commercial' | 'Seasonal' };
+const cards: Card[] = [
+  { slug: 'soft-house-wash', thumb: 'softhouse.jpg', alt: 'Soft house wash on a two-story home', title: 'Soft House Wash', text: 'Gentle, low-pressure cleaning lifts algae, mold, and oxidation from siding, stucco and stone, without damaging the surface.', more: 'See soft house wash', cat: 'Residential' },
+  { slug: 'driveway-patio-cleaning', thumb: 'sidewalk.jpg', alt: 'Pressure washing a concrete walkway', title: 'Driveway, Patio & Sidewalk', text: 'High-pressure cleaning lifts oil stains, tire marks and ground-in grime from concrete, asphalt and pavers. Like-new finish.', more: 'See driveway, patio & sidewalk', cat: 'Residential' },
+  { slug: 'deck-paver-cleaning', thumb: 'paver.jpg', alt: 'Surface cleaner on a paver patio', title: 'Deck & Paver Cleaning', text: 'We revive weathered wood and tired pavers, then re-sand the joints for a finished, polished result that holds up.', more: 'See deck & paver cleaning', cat: 'Residential' },
+  { slug: 'gutter-cleaning', thumb: 'gutter.jpg', alt: 'Gutter being flushed with water', title: 'Gutter Cleaning', text: 'Clogged gutters cause real damage. We clear leaves, debris and buildup so water flows where it should, away from your home.', more: 'See gutter cleaning', cat: 'Residential' },
+  { slug: 'commercial-building-wash', thumb: 'commerica.jpg', alt: 'Pressure washing a commercial storefront', title: 'Commercial Building Wash', text: 'Storefronts, offices, warehouses. A clean exterior looks professional. We tailor pressure washing to every commercial property.', more: 'See commercial building wash', cat: 'Commercial' },
+  { slug: 'christmas-light-installation', thumb: 'christmalight.jpg', alt: 'Home lit with white Christmas lights at night', title: 'Christmas Light Installation', text: 'Skip the ladder. We design, install and remove professional holiday lights. Magic without the stress.', more: 'See Christmas light installation', cat: 'Seasonal' },
+];
+const rail = inSeason ? [cards[5], ...cards.slice(0, 5)] : cards;
+const tagClass = { Residential: 'res', Commercial: 'com', Seasonal: 'sea' };
+
+// Why D&J: today's four reasons
+const reasons = [
+  ['Real People. Real Results.', 'Owned and operated by John and Danielle. Not a franchise. Not a call center. When you call us, you get us.'],
+  ['Tough on Grime. Easy on the Earth.', 'Eco-friendly, biodegradable cleaning solutions that are safe for your landscaping, family and pets, and still strong enough to do the job.'],
+  ["Not Done Until You're Happy.", "Every job comes with our satisfaction guarantee. If something isn't right, we come back and make it right. Period."],
+  ['No Surprises. No Pressure.', "We come out, assess the work, and give you a detailed estimate at no cost. You'll know exactly what the job includes before we start."],
+];
+
+// Trust tiles: today's four trust items; the short lines are pieces of sentences already on Home.
+const trust = [
+  ['c1', I.shield, 'Licensed & Insured', 'Owned and operated by John and Danielle.'],
+  ['c2', I.leaf, 'Eco-Friendly Solutions', 'Safe for your landscaping, family and pets.'],
+  ['c4', I.people, '100% Satisfaction Guarantee', "If something isn't right, we come back and make it right."],
+  ['c3', I.clip, 'Free On-Site Estimates', 'A detailed estimate at no cost.'],
+];
+
+// Stats: same four values
+const stats = [
+  { n: '800', sym: '+', to: 800, dec: 0, lbl: 'Jobs Completed' },
+  { n: '15', sym: '+', to: 15, dec: 0, lbl: 'Years in Business' },
+  { n: '5.0', sym: '★', to: 5, dec: 1, lbl: 'Google Rated' },
+  { n: '100', sym: '%', to: 100, dec: 0, lbl: 'Satisfaction Guaranteed' },
+];
+
+// Service areas: today's tags, in today's order
+const countyTags = [['bergen-county-nj', 'Bergen County'], ['passaic-county-nj', 'Passaic County'], ['essex-county-nj', 'Essex County'], ['hudson-county-nj', 'Hudson County'], ['union-county-nj', 'Union County'], ['sussex-county-nj', 'Sussex County'], ['ocean-county-nj', 'Ocean County']];
+const townTags = ['saddle-brook-nj', 'rochelle-park-nj', 'lodi-nj', 'garfield-nj', 'elmwood-park-nj', 'paramus-nj', 'fair-lawn-nj', 'hackensack-nj', 'maywood-nj', 'hasbrouck-heights-nj', 'wood-ridge-nj', 'wallington-nj', 'lyndhurst-nj'];
+const townName = Object.fromEntries(site.towns.map((t) => [t.slug, t.name + (t.star ? ' ★' : '')]));
+const rk: Record<string, string> = { 'north-jersey': 'north', 'central-jersey': 'central', 'jersey-shore': 'shore', 'south-jersey': 'south' };
+
+// Reviews
+const reviews = [
+  ['"John and his team treated our home like it was their own. The siding looks like the day we moved in. Booking was easy and the price was fair, exactly what they quoted."', 'M', 'Michelle T.', 'Saddle Brook, NJ'],
+  ['"Our driveway hadn\'t been touched in over a decade. After D&J got to it, the difference was night and day. They were on time, professional, and explained every step."', 'R', 'Robert K.', 'Paramus, NJ'],
+  ['"Danielle made scheduling effortless and John did flawless work on our commercial property. We\'ve already booked them for our two other locations."', 'A', 'Anthony D.', 'Hackensack, NJ'],
+];
+
+// Quote bar options: the contact form's service list, the 21 counties by region, Home or Business
+const services = ['Soft House Wash', 'Driveway, Patio & Sidewalk Cleaning', 'Deck & Paver Cleaning and Sanding', 'Gutter Cleaning', 'Commercial Building Wash', 'Exterior Window Cleaning', 'Solar Panel Cleaning', 'Dryer Vent Cleaning', 'Awning Cleaning', 'Perimeter Downspout Jetting', 'Christmas Light Installation', 'Snow Removal', 'Multiple / Not Sure'];
+
+const img = (src: string) => r(`images/${src}`);
+// Smaller copies of the large photos (images/derived/, never upscaled); the original stays the src.
+const set = (name: string) => `${img(`derived/${name}-640.jpg`)} 640w, ${img(`derived/${name}-960.jpg`)} 960w, ${img(`${name}.jpg`)} 1376w`;
+const HERO_SIZES = '(max-width: 767px) calc(100vw - 60px), min(1312px, 100vw - 64px)';
+const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640px, 600px';
 ---
-<PortedPage page="index.html" />
+<BaseLayout rec={rec}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={img('after-pavers.jpg')} imagesrcset={set('after-pavers')} imagesizes={HERO_SIZES} fetchpriority="high">
+    <link rel="stylesheet" href={r('assets/css/home.css')}>
+    <script is:inline>(function(h){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('mo');setTimeout(function(){if(!window.__hbMotion)h.classList.remove('mo')},4000)}}catch(e){}})(document.documentElement)</script>
+  </Fragment>
+
+  <div class="hb-orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <!-- ========== HERO CARD ========== -->
+  <section class="hb-hero-sec" aria-labelledby="hero-h1">
+    <div class="hb-hero" data-hero>
+      <div class="hero-photo" data-parity-add="hero-photo"><div class="hero-zoom"><img src={img('after-pavers.jpg')} srcset={set('after-pavers')} sizes={HERO_SIZES} width="1376" height="768" alt="Brick paver walkway leading up to a front porch" fetchpriority="high" decoding="async"></div></div>
+      <div class="hero-copy">
+        <span class="hb-pill h-pill hr hr1"><Fragment set:html={I.homeSm} /> Family-Owned · Based in Saddle Brook, NJ</span>
+        <h1 id="hero-h1" class="h-title hr hr2">Power Washing Across New Jersey</h1>
+        <p class="h-tag"><span class="tl hr hr3">Spotless Results.</span><br><span class="accent hr hr4">Every Time.<svg class="hero-ul" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 12 C 70 2, 150 2, 296 9" pathLength="1"/></svg></span></p>
+        <p class="h-sub hr hr5">Based in Saddle Brook. Serving all of New Jersey, from Bergen County to Cape May.</p>
+        <a href={r('beforeafter.html')} class="hb-link hero-results hr hr6"><span class="u">See Our Results</span><Fragment set:html={I.arrow} /></a>
+      </div>
+      <a href={GOOGLE} target="_blank" rel="noopener noreferrer" class="g-chip">
+        <img width="247" height="113" src={img('gr2.jpg')} alt="Google Reviews: 5 stars for D&amp;J Power Washing">
+        <span class="g-txt" data-parity-add="google-chip"><b>5.0 Google Rated</b><small>Read our reviews</small></span>
+      </a>
+    </div>
+
+    <!-- Quote bar: a real GET form to contact.html, so it works with JavaScript off -->
+    <form class="hb-quote" id="quote-bar" action={r('contact.html')} method="get" aria-label="Get a free estimate" data-parity-add="quote-bar">
+      <input type="hidden" name="source" value="quote_bar">
+      <div class="qf">
+        <span class="qi"><Fragment set:html={I.leaf} /></span>
+        <label class="ql" for="q-service">Service</label>
+        <select id="q-service" name="service" data-sync="service">
+          <option value="">Choose a service</option>
+          {services.map((s) => <option value={s}>{s}</option>)}
+        </select>
+        <span class="qc"><Fragment set:html={I.chev} /></span>
+      </div>
+      <div class="qf">
+        <span class="qi"><Fragment set:html={I.pin} /></span>
+        <label class="ql" for="q-county">Location</label>
+        <select id="q-county" name="county" data-sync="county">
+          <option value="">Choose your county</option>
+          {site.regions.map((g) => (<optgroup label={g.name}>{g.counties.map((c) => <option value={c.name}>{c.name} County</option>)}</optgroup>))}
+        </select>
+        <span class="qc"><Fragment set:html={I.chev} /></span>
+      </div>
+      <div class="qf">
+        <span class="qi"><Fragment set:html={I.homeSm} /></span>
+        <label class="ql" for="q-type">Property type</label>
+        <select id="q-type" name="type" data-sync="type">
+          <option value="Home">Home</option>
+          <option value="Business">Business</option>
+        </select>
+        <span class="qc"><Fragment set:html={I.chev} /></span>
+      </div>
+      <button type="submit" class="hb-btn q-go">Get My Free Estimate <Fragment set:html={I.arrow} /></button>
+    </form>
+
+    <!-- Trust tiles -->
+    <ul class="hb-trust">
+{trust.map(([c, icon, bold, line]) => (
+      <li class="hb-card trust-tile" data-pop><span class={`hb-well ${c}`}><Fragment set:html={icon} /></span><div><b>{bold}</b> <small data-parity-add="trust-lines">{line}</small></div></li>
+))}
+    </ul>
+  </section>
+
+  <SeasonBand page={page} />
+
+  <!-- ========== WHY D&J ========== -->
+  <section class="hb-sec hb-why" aria-labelledby="why-h">
+    <div class="hb-c why-grid">
+      <div class="why-copy">
+        <span class="hb-ey" data-rise>The D&amp;J Difference</span>
+        <h2 id="why-h" class="hb-h2" data-rise>Why New Jersey Picks D&amp;J Power Washing</h2>
+        <p class="hb-lead" data-rise>Four reasons families and business owners across New Jersey keep calling us back.</p>
+        <p class="why-body" data-rise>D&amp;J Power Washing is a family-owned company with two crews. One works North Jersey out of Saddle Brook. The other covers Central Jersey, the Shore and South Jersey. We use eco-friendly solutions to strip years of grime off homes and businesses.</p>
+        <ul class="why-checks">
+{reasons.map(([h, p]) => (
+          <li data-tick><span class="ck"><Fragment set:html={I.check} /></span><div><h3>{h}</h3><p>{p}</p></div></li>
+))}
+        </ul>
+        <a href={r('contact.html')} class="hb-btn" data-rise>Get Your Free Estimate <span class="arrow">→</span></a>
+      </div>
+      <div class="why-media" data-drift>
+        <div class="why-card">
+          <BeforeAfter client:visible
+            before={{ src: img('before-vinyl-siding.jpg'), srcSet: set('before-vinyl-siding'), alt: 'White split-level house with green algae streaks on the siding', width: 1376, height: 768 }}
+            after={{ src: img('after-vinyl-siding.jpg'), srcSet: set('after-vinyl-siding'), alt: 'The same house with clean white siding', width: 1376, height: 768 }}
+            start={50} wipe="reveal-after" sizes={BA_SIZES} label="Soft house wash, before and after: drag or use the arrow keys to compare" className="why-ba" />
+          <div class="why-tag" data-parity-add="why-tag"><b>Two crews, all 21 counties</b><small>North {N.display} · Central, Shore &amp; South {S.display}</small></div>
+        </div>
+        <div class="why-cap">
+          <div class="where">Soft House Wash · Serving Saddle Brook, NJ</div>
+          <div class="what">Years of grime, gone in one visit.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="hb-stats-sec" aria-label="D&amp;J Power Washing by the numbers">
+    <div class="hb-c">
+      <div class="hb-card hb-stats">
+{stats.map((s) => (
+        <div class="stat" data-rise><div class="num" data-count={s.to} data-dec={s.dec}><span class="n">{s.n}</span><span class="sym">{s.sym}</span></div><div class="lbl">{s.lbl}</div></div>
+))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="hb-sec hb-services" aria-labelledby="svc-h">
+    <div class="hb-c">
+      <div class="hb-hd">
+        <div class="hd-copy">
+          <span class="hb-ey" data-rise>What We Do</span>
+          <h2 id="svc-h" class="hb-h2" data-rise>What D&amp;J Power Washing Does Best</h2>
+          <p class="hb-lead" data-rise>From the siding on your house to the pavers in your driveway. If it's outside and it's dirty, we clean it, for homeowners and businesses across New Jersey.</p>
+        </div>
+        <a href={r('services.html')} class="hb-link hd-link" data-rise><span class="u">View All 12 Services →</span></a>
+      </div>
+      <div class="svc-grid">
+{rail.map((c) => (
+        <a href={r(`services/${c.slug}.html`)} class="svc-card hb-card" data-card>
+          <div class="thumb">{c.cat === 'Seasonal' && inSeason
+            ? (<Fragment><SeasonPill /><span class="hb-tag sea tag-after" data-parity-add="card-meta">Seasonal</span></Fragment>)
+            : <span class={`hb-tag ${tagClass[c.cat]}`} data-parity-add="card-meta">{c.cat}</span>}<img loading="lazy" decoding="async" width="426" height="285" src={img(`servicethumbs/${c.thumb}`)} alt={c.alt}></div>
+          <div class="body">
+            <h3>{c.title}</h3>
+            <div class="loc" data-parity-add="card-meta"><Fragment set:html={I.pin} /> All of New Jersey</div>
+            <p>{c.text}</p>
+            <ul class="mt" data-parity-add="card-meta"><li><Fragment set:html={I.tick} />Free estimate</li><li><Fragment set:html={I.tick} />Insured</li><li><Fragment set:html={I.tick} />{c.cat}</li></ul>
+            <div class="ft"><span class="fe" data-parity-add="card-meta"><b>Free Estimate</b><small>No cost, no pressure</small></span><span class="more">{c.more} →</span></div>
+          </div>
+        </a>
+))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS (new section, words from the site) ========== -->
+  <section class="hb-sec hb-how" aria-labelledby="how-h" data-parity-add="how-it-works">
+    <div class="hb-c">
+      <span class="hb-ey" data-rise>How It Works</span>
+      <h2 id="how-h" class="hb-h2" data-rise>Spotless in Three Easy Steps</h2>
+      <div class="how-wrap">
+      <span class="how-line" aria-hidden="true"></span>
+      <ol class="how-steps">
+        <li class="hb-card how-card" data-step><span class="how-ic"><Fragment set:html={I.phone} /></span><div><span class="how-n">01</span><h3>Call or Send a Quick Form</h3><p>North Jersey <a href={`tel:${N.tel}`}>{N.display}</a>. Central Jersey, the Shore and South Jersey <a href={`tel:${S.tel}`}>{S.display}</a>.</p></div></li>
+        <li class="hb-card how-card" data-step><span class="how-ic"><Fragment set:html={I.clip} /></span><div><span class="how-n">02</span><h3>Free On-Site Estimate</h3><p>We come out, assess the work, and give you a detailed estimate at no cost.</p></div></li>
+        <li class="hb-card how-card" data-step><span class="how-ic"><Fragment set:html={I.shield} /></span><div><span class="how-n">03</span><h3>Satisfaction Guaranteed</h3><p>If something isn't right, we come back and make it right.</p></div></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BEFORE & AFTER ========== -->
+  <section class="hb-sec hb-ba" aria-labelledby="ba-h">
+    <div class="hb-c">
+      <div class="hb-hd">
+        <div class="hd-copy">
+          <span class="hb-ey" data-rise>Before &amp; After</span>
+          <h2 id="ba-h" class="hb-h2" data-rise>What a Proper Wash Does</h2>
+          <p class="hb-lead" data-rise>Concrete and wood hold years of grime. Here is the kind of difference a proper wash makes.</p>
+        </div>
+        <a href={r('beforeafter.html')} class="hb-link hd-link" data-rise><span class="u">Explore the Full Before &amp; After Gallery →</span></a>
+      </div>
+      <!-- PHOTO NEEDED: real D&J job photos. These images are AI-generated (C2PA trainedAlgorithmicMedia) or unverified stock. Do not present them as D&J work. -->
+      <div class="ba-grid">
+        <div class="ba-card hb-card" data-rise>
+          <BeforeAfter client:visible
+            before={{ src: img('before-driveway.jpg'), srcSet: set('before-driveway'), alt: 'Stained concrete driveway before pressure washing', width: 1376, height: 768 }}
+            after={{ src: img('after-driveway.jpg'), srcSet: set('after-driveway'), alt: 'Clean concrete driveway after pressure washing', width: 1376, height: 768 }}
+            sizes={BA_SIZES} label="Concrete driveway, before and after: drag or use the arrow keys to compare" />
+          <div class="meta">
+            <h3>Concrete Driveway Restoration</h3>
+            <p>Serving Saddle Brook, NJ · Soft chemical pre-treatment plus surface clean</p>
+          </div>
+        </div>
+        <div class="ba-card hb-card" data-rise>
+          <BeforeAfter client:visible
+            before={{ src: img('before-deck.jpg'), srcSet: set('before-deck'), alt: 'Weathered gray wood deck before cleaning', width: 1376, height: 768 }}
+            after={{ src: img('after-deck.jpg'), srcSet: set('after-deck'), alt: 'Wood deck after cleaning', width: 1376, height: 768 }}
+            sizes={BA_SIZES} label="Backyard deck, before and after: drag or use the arrow keys to compare" />
+          <div class="meta">
+            <h3>Backyard Deck Revival</h3>
+            <p>Serving Rochelle Park, NJ · Soft wash plus brightener treatment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICE AREAS ========== -->
+  <section class="hb-sec hb-areas" aria-labelledby="areas-h">
+    <div class="hb-c">
+      <div class="areas-box hb-card">
+        <div class="areas-left">
+          <span class="hb-ey" data-rise>All 21 Counties</span>
+          <h2 id="areas-h" class="hb-h2" data-rise>Based in Saddle Brook. Serving All of New Jersey.</h2>
+          <p class="hb-lead" data-rise>Home base is Saddle Brook, and the crews go statewide. North Jersey calls <a href={`tel:${N.tel}`}>{N.display}</a>. Central Jersey, the Shore and South Jersey call <a href={`tel:${S.tel}`}>{S.display}</a>.</p>
+          <div class="area-chips" data-rise>
+{countyTags.map(([slug, name]) => (<Fragment><a href={r(`service-areas/${slug}.html`)} class="hb-chip">{name}</a>{'\n            '}</Fragment>))}
+{townTags.map((slug) => (<Fragment><a href={r(`service-areas/${slug}.html`)} class={`hb-chip${slug === 'saddle-brook-nj' ? ' is-star' : ''}`}>{townName[slug]}</a>{'\n            '}</Fragment>))}
+            <a href={r('service-areas.html')} class="hb-chip see-all">See all service areas</a>
+          </div>
+          <a href={r('service-areas.html')} class="hb-btn areas-btn" data-rise>See the Service Area Map <span class="arrow">&rarr;</span></a>
+        </div>
+        <div class="areas-right">
+          <h3 data-rise>Serving All 21 New Jersey Counties</h3>
+          <p data-rise>Pick your county to see the towns we cover, what local homes deal with, and which crew to call.</p>
+          <div class="region-tiles">
+{site.regions.map((g) => {
+  const ph = site.phones[g.phone as 'north' | 'south'];
+  return (
+            <div class="rt" data-tile>
+              <h4><span class={`sw r-${rk[g.id]}`} aria-hidden="true"></span><a href={r(`service-areas.html#${g.id}`)}>{g.name}</a></h4>
+              <a class="rt-phone" href={`tel:${ph.tel}`}>{ph.display}</a>
+              <div class="rt-chips">
+{g.counties.map((c) => (<Fragment><a class="hb-chip sm" href={r(`service-areas/${c.slug}.html`)}>{c.name}</a>{'\n                '}</Fragment>))}
+              </div>
+            </div>
+  );
+})}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== REVIEWS ========== -->
+  <section class="hb-sec hb-reviews" aria-labelledby="rev-h">
+    <div class="hb-c">
+      <div class="rev-head">
+        <span class="hb-ey" data-rise>Word of Mouth</span>
+        <h2 id="rev-h" class="hb-h2" data-rise>What Our Customers Are Saying</h2>
+        <p class="hb-lead" data-rise>A few words from homeowners and business owners in Saddle Brook, Paramus and Hackensack.</p>
+      </div>
+      <div class="rev-grid">
+{reviews.map(([q, a, name, where], i) => (
+        <figure class="hb-card rev" data-rise>
+          <div class="rev-top"><div class={`avatar av${i + 1}`} aria-hidden="true">{a}</div><div><div class="name">{name}</div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></div></div>
+          <blockquote>{q}</blockquote>
+          <div class="where"><Fragment set:html={I.pin} />{where}</div>
+        </figure>
+))}
+      </div>
+      <div class="rev-badge">
+        <a href={GOOGLE} target="_blank" rel="noopener noreferrer" aria-label="Read our Google Reviews">
+          <img loading="lazy" width="247" height="113" class="reviews-badge-sm" src={img('gr2.jpg')} alt="Google Reviews: 5 stars for D&amp;J Power Washing">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BAND ========== -->
+  <section class="hb-cta-sec" aria-labelledby="cta-h">
+    <div class="hb-cta hb-dark" id="cta-band" data-rise>
+      <span class="cta-ic" aria-hidden="true"><Fragment set:html={I.home} /></span>
+      <div class="cta-copy">
+        <span class="hb-ey">Ready When You Are</span>
+        <h2 id="cta-h">Ready to See What D&amp;J Can Do for Your Property?</h2>
+        <p>Call us or fill out a quick form. We'll set up your free on-site estimate at a time that works for you.</p>
+      </div>
+      <div class="cta-phones phone-line"><span class="pp"><a href={`tel:${N.tel}`}>{N.display}</a> <span class="phone-region">North Jersey</span></span> <span class="pp"><a href={`tel:${S.tel}`}>{S.display}</a> <span class="phone-region">Central, Shore &amp; South</span></span></div>
+      <a href={r('contact.html')} class="hb-btn light cta-btn">Get Your Free Estimate <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- Docked quote bar (desktop) and the bottom Call / Free Estimate bar (phones): the signature move -->
+  <div class="hb-dock" id="quote-dock" aria-hidden="true" data-parity-add="quote-dock">
+    <form class="dock-form" action={r('contact.html')} method="get" aria-label="Get a free estimate">
+      <input type="hidden" name="source" value="quote_bar">
+      <span class="dock-t">Free estimate</span>
+      <label class="sr-only" for="d-service">Service</label>
+      <select id="d-service" name="service" data-sync="service" tabindex="-1">
+        <option value="">Choose a service</option>
+        {services.map((s) => <option value={s}>{s}</option>)}
+      </select>
+      <label class="sr-only" for="d-county">Location</label>
+      <select id="d-county" name="county" data-sync="county" tabindex="-1">
+        <option value="">Choose your county</option>
+        {site.regions.map((g) => (<optgroup label={g.name}>{g.counties.map((c) => <option value={c.name}>{c.name} County</option>)}</optgroup>))}
+      </select>
+      <label class="sr-only" for="d-type">Property type</label>
+      <select id="d-type" name="type" data-sync="type" tabindex="-1">
+        <option value="Home">Home</option>
+        <option value="Business">Business</option>
+      </select>
+      <button type="submit" class="hb-btn sm" tabindex="-1">Get My Free Estimate <Fragment set:html={I.arrow} /></button>
+    </form>
+  </div>
+  <div class="hb-mbar" id="mobile-bar" aria-hidden="true" data-parity-add="mobile-bar">
+    <button type="button" class="mb-call" aria-expanded="false" aria-controls="call-sheet" tabindex="-1"><Fragment set:html={I.phone} />Call</button>
+    <a class="mb-est" href={r('contact.html')} tabindex="-1">Free Estimate</a>
+    <div class="call-sheet" id="call-sheet" role="dialog" aria-label="Call D&amp;J Power Washing" hidden>
+      <a href={`tel:${N.tel}`}><small>North Jersey</small>{N.display}</a>
+      <a href={`tel:${S.tel}`}><small>Central, Shore &amp; South</small>{S.display}</a>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/home';
+  </script>
+</BaseLayout>
