@@ -508,12 +508,14 @@ main .chapter p { font-size: 16.5px; line-height: 1.75; margin: 0 0 16px; }
 main .chapter p:last-child { margin-bottom: 0; }
 main .chapter h3 > a { color: var(--sf-h, var(--ink)); text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 main .chapter h3 > a:hover { color: var(--sf-a, var(--teal-dark)); }
-main .chapter ul.town-cols { columns: 2; column-gap: 28px; margin: 20px 0 0; padding: 0; }
+main .chapter ul.town-cols { columns: 2; column-gap: 28px; margin: 20px 0 22px; padding: 0; }
+main .chapter ul.town-cols:last-child { margin-bottom: 0; }
 @media (min-width: 768px) { main .chapter ul.town-cols { columns: 3; } }
 @media (min-width: 1024px) { main .chapter ul.town-cols { columns: 4; } }
 main .chapter ul.town-cols li { break-inside: avoid; margin: 0 0 8px; font-size: 15px; padding-left: 18px; position: relative; }
 main .chapter ul.town-cols li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; border-radius: 2px; background: var(--teal); }
-main .chapter .chip-list { margin-top: 22px; }
+main .chapter .chip-list { margin: 22px 0 22px; }
+main .chapter .chip-list:last-child { margin-bottom: 0; }
 main .chapter .chip { min-height: 44px; }
 main .chapter .season-photo { margin: 28px 0 0; }
 main .chapter .season-photo img { border-radius: 22px; }
@@ -615,6 +617,10 @@ main ul.feature-list.tiles { display: grid; gap: 14px; margin: 0; max-width: non
   .feat-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: start; }
   .feat-row .feat-ill { display: block; }
   main .feat-row ul.feature-list.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .feat-row ul.feature-list.tiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* five features: no orphan */
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  main ul.feature-list.tiles > li:last-child:nth-child(odd), main ul.tile-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* towns: chips and town columns */
