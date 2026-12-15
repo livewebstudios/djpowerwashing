@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/salem-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Salem County, NJ | D&J Power Washing",
+  "description": "Power washing in Salem County, NJ: Salem, Pennsville, Carneys Point, Woodstown and farm country. Old brick and farmhouses. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/salem-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Salem County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Salem County, NJ: Salem, Pennsville, Carneys Point, Woodstown and farm country. Old brick and farmhouses. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/salem-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/salem-county-nj.html",
+          "name": "Power Washing in Salem County, NJ | D&J Power Washing",
+          "description": "Power washing in Salem County, NJ: Salem, Pennsville, Carneys Point, Woodstown and farm country. Old brick and farmhouses. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#service",
+          "name": "Power washing in Salem County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Salem County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/salem-county-nj.html",
+          "description": "Power washing in Salem County, NJ: Salem, Pennsville, Carneys Point, Woodstown and farm country. Old brick and farmhouses. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/salem-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you go as far as Salem County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All 15 municipalities, from Pennsville to Elmer. Call (732) 766-6975, our South Jersey line."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will power washing hurt my old brick?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not the way we do it. Old brick and mortar get low pressure and the right cleaning solution, so the surface comes clean without the mortar being washed out."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a farmhouse and the buildings around it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tell us what's on the property when you call. We clean houses, decks and driveways, and we do commercial building washes, and we'll price what you need in the estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you use chemicals that could hurt my garden or animals?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We use biodegradable cleaning solutions, and we rinse and protect plants before and during the job. Let us know about animals or crops near the house so we can plan around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does it cost to get an estimate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing. It's free, and the price is written down before we start."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number do I call from Salem County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975, our South Jersey line. (201) 917-8510 reaches us as well."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean my deck and porch too?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Decks, porches and paver patios are cleaned at the right pressure for the material, so the surface comes clean without damage."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/salem-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Salem County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/salem-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

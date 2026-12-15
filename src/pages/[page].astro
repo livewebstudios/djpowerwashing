@@ -1,0 +1,10 @@
+---
+// Top-level pages: about, beforeafter, contact, faq, gallery, services (hub), service-areas (hub).
+import PortedPage from '../components/PortedPage.astro';
+import { pathsIn } from '../lib/pages';
+export function getStaticPaths() {
+  return pathsIn('').filter((p) => p !== 'index').map((page) => ({ params: { page } }));
+}
+const { page } = Astro.params;
+---
+<PortedPage page={`${page}.html`} />

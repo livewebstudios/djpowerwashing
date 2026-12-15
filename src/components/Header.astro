@@ -1,0 +1,88 @@
+---
+// Site header with the Services and Service Areas mega menus (Session 1: today's markup and look).
+// Navigation links are plain HTML in the server output. The header phone follows the page's
+// region (North Jersey number by default, the 732 number on Central, Shore and South pages).
+import site from '../data/site.json';
+import { rel } from '../lib/paths';
+interface Props { page: string; phone: 'north' | 'south' }
+const { page, phone } = Astro.props;
+const r = (to: string) => rel(page, to);
+const svc = Object.fromEntries(site.services.map((s) => [s.slug, s]));
+const town = Object.fromEntries(site.towns.map((t) => [t.slug, t]));
+const ph = site.phones[phone];
+const caret = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.36 1.88.68 2.78a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.11-.45c.9.32 1.83.55 2.78.68A2 2 0 0 1 22 16.92z"/></svg>';
+---
+<header class="site-header">
+  <div class="container">
+    <a href={r('index.html')} class="site-logo"><img width="480" height="273" src={r('images/logoblack.png')} alt="D&amp;J Power Washing LLC &amp; More"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href={r('services.html')}>Services</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-services"><span class="sr-only">Services menu</span><Fragment set:html={caret} /></button>
+        <div class="nav-dropdown mega" id="menu-services">
+{site.nav.megaGroups.map((g) => (<Fragment>
+          <div class="mega-col">
+            <div class="mega-label">{g.label}</div>
+{g.services.map((s) => (<Fragment>
+            <a href={r(`services/${s}.html`)}>{svc[s].mega}</a>
+</Fragment>))}
+          </div>
+</Fragment>))}
+          <div class="mega-foot">
+            <span>{site.nav.servicesFoot}</span>
+            <a href={r('services.html')}>View All Services &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown nav-item-areas">
+        <a class="nav-link" href={r('service-areas.html')}>Service Areas</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-areas"><span class="sr-only">Service Areas menu</span><Fragment set:html={caret} /></button>
+        <div class="nav-dropdown mega mega-areas" id="menu-areas">
+{site.regions.map((g) => (<Fragment>
+          <div class="mega-col">
+            <a class="mega-label" href={r(`service-areas.html#${g.id}`)}>{g.name}</a>
+{g.counties.map((c) => (<Fragment>
+            <a href={r(`service-areas/${c.slug}.html`)}>{c.name} County{c.star && ' ★'}</a>
+</Fragment>))}
+          </div>
+</Fragment>))}
+          <div class="mega-towns">
+            <span class="mega-towns-label">{site.nav.townsLabel}</span>
+{site.nav.megaTowns.map((t) => (<Fragment>
+            <a href={r(`service-areas/${t}.html`)}>{town[t].name}{town[t].star && ' ★'}</a>
+</Fragment>))}
+          </div>
+          <div class="mega-foot">
+            <span>{site.nav.areasFoot}</span>
+            <a href={r('service-areas.html')}>All Service Areas &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href={r('gallery.html')}>Gallery</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-gallery"><span class="sr-only">Gallery menu</span><Fragment set:html={caret} /></button>
+        <div class="nav-dropdown" id="menu-gallery">
+          <a href={r('gallery.html')}>Photo Gallery</a>
+          <a href={r('beforeafter.html')}>Before &amp; After</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href={r('about.html')}>About</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="menu-about"><span class="sr-only">About menu</span><Fragment set:html={caret} /></button>
+        <div class="nav-dropdown" id="menu-about">
+          <a href={r('about.html')}>Our Story</a>
+          <a href={r('faq.html')}>FAQ</a>
+        </div>
+      </div>
+      <div class="nav-item"><a class="nav-link" href={r('blog/index.html')}>Blog</a></div>
+    </nav>
+
+    <div class="header-cta">
+      <a href={`tel:${ph.tel}`} class="header-phone" aria-label={`Call ${ph.display}`}>
+        <Fragment set:html={phoneIcon} />
+        <span>{ph.display}</span>
+      </a>
+      <a href={r('contact.html')} class="btn btn-primary">Free Estimate <span class="arrow">&rarr;</span></a>
+      <button class="mobile-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

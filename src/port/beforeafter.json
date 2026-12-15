@@ -1,0 +1,101 @@
+{
+  "path": "beforeafter.html",
+  "type": "beforeafter",
+  "title": "Before & After Power Washing | D&J Power Washing NJ",
+  "description": "Drag the sliders to compare surfaces before and after power washing: siding, driveways, decks, gutters and storefronts. D&J serves all of New Jersey.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/beforeafter.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Before & After Power Washing | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Drag the sliders and see what a proper wash does. Based in Saddle Brook. Serving all of New Jersey."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/beforeafter.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://djpowerwashing.net/beforeafter.html#webpage",
+          "url": "https://djpowerwashing.net/beforeafter.html",
+          "name": "Before & After Power Washing | D&J Power Washing NJ",
+          "description": "Drag the sliders to compare surfaces before and after power washing: siding, driveways, decks, gutters and storefronts. D&J serves all of New Jersey.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/beforeafter.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Before & After",
+              "item": "https://djpowerwashing.net/beforeafter.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": [
+    {
+      "inline": "\n  /* Before/After comparison slider */\n  (function () {\n    document.querySelectorAll('[data-slider]').forEach(function (comp) {\n      var after  = comp.querySelector('.ba-img-after');\n      var handle = comp.querySelector('[data-handle]');\n      if (!after || !handle) return;\n      var active = false;\n\n      function move(cx) {\n        var r   = comp.getBoundingClientRect();\n        var pct = Math.max(2, Math.min(98, (cx - r.left) / r.width * 100));\n        after.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';\n        handle.style.left    = pct + '%';\n      }\n\n      comp.addEventListener('mousedown', function (e) {\n        active = true; move(e.clientX); e.preventDefault();\n      });\n      window.addEventListener('mouseup',   function () { active = false; });\n      window.addEventListener('mousemove', function (e) { if (active) move(e.clientX); });\n\n      comp.addEventListener('touchstart', function (e) {\n        active = true; move(e.touches[0].clientX);\n      }, { passive: true });\n      window.addEventListener('touchend',  function () { active = false; });\n      window.addEventListener('touchmove', function (e) {\n        if (active) move(e.touches[0].clientX);\n      }, { passive: true });\n\n      after.style.clipPath = 'inset(0 50% 0 0)';\n      handle.style.left    = '50%';\n    });\n  })();\n"
+    }
+  ]
+}

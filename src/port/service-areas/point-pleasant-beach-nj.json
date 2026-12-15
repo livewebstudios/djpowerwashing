@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/point-pleasant-beach-nj.html",
+  "type": "town",
+  "title": "Power Washing in Point Pleasant Beach, NJ | D&J",
+  "description": "Power washing in the Borough of Point Pleasant Beach, Ocean County. Salt film, sandy decks, rentals and storefronts near the ocean. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Point Pleasant Beach, NJ | D&J"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in the Borough of Point Pleasant Beach, Ocean County. Salt film, sandy decks, rentals and storefronts near the ocean. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html",
+          "name": "Power Washing in Point Pleasant Beach, NJ | D&J",
+          "description": "Power washing in the Borough of Point Pleasant Beach, Ocean County. Salt film, sandy decks, rentals and storefronts near the ocean. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#service",
+          "name": "Power washing in Point Pleasant Beach, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Point Pleasant Beach, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Ocean County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html",
+          "description": "Power washing in the Borough of Point Pleasant Beach, Ocean County. Salt film, sandy decks, rentals and storefronts near the ocean. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is this page for Point Pleasant or Point Pleasant Beach?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Point Pleasant Beach, the borough on the ocean. Point Pleasant Borough, just west of it, is a different town. Both are in Ocean County, and the same crew covers both."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean my rental between tenants?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We wash homes and do commercial work, and we can clean siding, decks, walks and windows on a rental. Call (732) 766-6975 to set up a free estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will soft washing hurt the plants by my porch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Our cleaning solutions are biodegradable, and we rinse and protect your plants before and after."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean businesses near the water?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Building fronts, awnings and windows are part of what we do for businesses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who runs D&J?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "John and Danielle own and run it. Call either (732) 766-6975 or (201) 917-8510."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ocean County",
+              "item": "https://djpowerwashing.net/service-areas/ocean-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Point Pleasant Beach, NJ",
+              "item": "https://djpowerwashing.net/service-areas/point-pleasant-beach-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

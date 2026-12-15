@@ -1,0 +1,97 @@
+{
+  "path": "contact.html",
+  "type": "contact",
+  "title": "Contact D&J Power Washing | Free Estimates Across NJ",
+  "description": "Get a free power washing estimate anywhere in New Jersey. Call (201) 917-8510 in North Jersey or (732) 766-6975 for Central, Shore and South Jersey.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/contact.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Get a Free Estimate | D&J Power Washing, Serving All of NJ"
+    },
+    {
+      "property": "og:description",
+      "content": "Based in Saddle Brook. Serving all of New Jersey. Call (201) 917-8510 or (732) 766-6975, or send the form."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/contact.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "@id": "https://djpowerwashing.net/contact.html#webpage",
+          "url": "https://djpowerwashing.net/contact.html",
+          "name": "Contact D&J Power Washing | Free Estimates Across NJ",
+          "description": "Get a free power washing estimate anywhere in New Jersey. Call (201) 917-8510 in North Jersey or (732) 766-6975 for Central, Shore and South Jersey.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/contact.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact",
+              "item": "https://djpowerwashing.net/contact.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

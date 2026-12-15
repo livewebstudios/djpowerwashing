@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/elmwood-park-nj.html",
+  "type": "town",
+  "title": "Power Washing in Elmwood Park, NJ | D&J Power Washing",
+  "description": "Elmwood Park house washing, duplex siding, driveways and River Drive storefronts. Family-owned crew next door in Saddle Brook. Free estimates: (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Elmwood Park, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Elmwood Park house washing, duplex siding, driveways and River Drive storefronts. Family-owned crew next door in Saddle Brook. Free estimates: (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html",
+          "name": "Power Washing in Elmwood Park, NJ | D&J Power Washing",
+          "description": "Elmwood Park house washing, duplex siding, driveways and River Drive storefronts. Family-owned crew next door in Saddle Brook. Free estimates: (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#service",
+          "name": "Power washing in Elmwood Park, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Elmwood Park, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html",
+          "description": "Elmwood Park house washing, duplex siding, driveways and River Drive storefronts. Family-owned crew next door in Saddle Brook. Free estimates: (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "We turned our house into a duplex. Can you match the old and new siding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We can clean both so the color looks even. Each material gets its own cleaner at low pressure."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my old stone house safe to wash?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, done gently. Stone and mortar get low pressure and a masonry-safe cleaner, never a high-pressure tip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you wash a storefront on River Drive?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Facade, windows, awning and sidewalk, timed around your business hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean up after a minor flood?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. After the water is gone we wash silt off siding, foundations, driveways and walks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number is for Elmwood Park?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510, our North Jersey crew in Saddle Brook. You can also reach us at (732) 766-6975."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Elmwood Park, NJ",
+              "item": "https://djpowerwashing.net/service-areas/elmwood-park-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

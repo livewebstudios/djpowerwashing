@@ -1,4 +1,4 @@
-// Renders the 1200x630 share cards in images/og/ from scripts/og/card.html.
+// Renders the 1200x630 share cards in public/images/og/ from scripts/og/card.html.
 // Dev-time only. Needs Playwright: `npm i --no-save playwright@1.65` (any version whose
 // Chromium build is installed), then from the repo root: node scripts/og/render.cjs
 // Render only some cards by naming them: node scripts/og/render.cjs og-christmas-light-installation
@@ -37,7 +37,7 @@ const CARDS = [
     if (c.lights) q.set('lights', '1');
     await page.goto(`${TEMPLATE}?${q}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    const out = path.join(ROOT, 'images', 'og', `${c.file}.jpg`);
+    const out = path.join(ROOT, 'public', 'images', 'og', `${c.file}.jpg`);
     await page.screenshot({ path: out, type: 'jpeg', quality: 82 });
     console.log('wrote', path.relative(ROOT, out));
   }

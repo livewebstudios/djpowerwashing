@@ -1,0 +1,36 @@
+---
+// Netlify serves this for any missing URL, at that URL's own folder depth, so relative paths
+// cannot know where they are. <base href="/"> anchors this one page's links and assets to the
+// site root. It is the only page with a base element (see Session 1 OPEN_QUESTIONS).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { PageRecord } from '../lib/pages';
+const rec: PageRecord = {
+  path: '404.html', type: '404', title: 'Page Not Found | D&J Power Washing',
+  description: 'That page is not on the D&J Power Washing site. Head to the home page, our services, the service areas or the contact page.',
+  robots: 'noindex, follow', canonical: null, meta: [], jsonld: [], preload: [],
+  headExtra: [{ meta: 'base' }], bodyClass: null, phone: 'north', scripts: [],
+};
+---
+<BaseLayout rec={rec}>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> <span class="sep">/</span> <span>Page Not Found</span></div>
+    <h1>We Couldn't Find That Page</h1>
+    <p class="lead">The link may be old, or the address may have a typo. These will get you where you're going.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="hero-cta">
+      <a href="index.html" class="btn btn-primary">Go to the Home Page <span class="arrow">&rarr;</span></a>
+      <a href="services.html" class="btn btn-secondary">See All 12 Services</a>
+      <a href="service-areas.html" class="btn btn-secondary">See Our Service Areas</a>
+      <a href="contact.html" class="btn btn-secondary">Get a Free Estimate</a>
+    </div>
+    <p>Or call us. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
+  </div>
+</section>
+
+</BaseLayout>

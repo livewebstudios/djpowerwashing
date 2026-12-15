@@ -1,0 +1,14 @@
+---
+// Christmas page: the booking callout under the hero lead, in season only.
+import { SEASON, seasonOn } from '../lib/season';
+import { rel } from '../lib/paths';
+interface Props { page: string }
+const { page } = Astro.props;
+---
+{seasonOn() && (
+    <div class="season-callout" data-until={SEASON.until} data-link-location="season_callout">
+      <p class="season-callout-h"><span class="season-callout-dot" aria-hidden="true"></span><strong>Booking now.</strong> Call for open December dates.</p>
+      <p>Reading this in December? Call anyway and ask which install dates are still open in your part of the state. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
+      <a href={rel(page, 'contact.html') + '?service=christmas'} class="btn btn-primary">Get a Free Christmas Light Quote <span class="arrow">&rarr;</span></a>
+    </div>
+)}

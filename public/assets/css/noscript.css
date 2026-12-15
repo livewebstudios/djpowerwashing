@@ -1,0 +1,4 @@
+/* D&J Power Washing: loaded only inside <noscript> (Session 1). Without JavaScript nothing adds
+   the .in class that fades sections in, so show them as they are. Mirrors the reduced-motion
+   rule in main.css. */
+.reveal-up, .blog-card, .post-article { opacity: 1 !important; transform: none !important; }

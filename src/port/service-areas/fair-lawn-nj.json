@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/fair-lawn-nj.html",
+  "type": "town",
+  "title": "Power Washing in Fair Lawn, NJ | D&J Power Washing",
+  "description": "Fair Lawn soft house washing, gutter cleaning, decks and driveways, with care for Radburn homes. Family crew from nearby Saddle Brook. Call (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Fair Lawn, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Fair Lawn soft house washing, gutter cleaning, decks and driveways, with care for Radburn homes. Family crew from nearby Saddle Brook. Call (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html",
+          "name": "Power Washing in Fair Lawn, NJ | D&J Power Washing",
+          "description": "Fair Lawn soft house washing, gutter cleaning, decks and driveways, with care for Radburn homes. Family crew from nearby Saddle Brook. Call (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#service",
+          "name": "Power washing in Fair Lawn, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Fair Lawn, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html",
+          "description": "Fair Lawn soft house washing, gutter cleaning, decks and driveways, with care for Radburn homes. Family crew from nearby Saddle Brook. Call (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you work in Radburn?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Radburn homes get the same soft wash as the rest of Fair Lawn: low pressure, a gentle cleaner and careful rinsing around gardens and walkways."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house was built in the 1950s. What do you recommend?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually a soft house wash, gutter cleaning and a look at the downspouts. We walk the house and write up what it needs, free."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean up after the Passaic or the Saddle River floods?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once the water is gone we wash silt off siding, foundations, driveways and walks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will your cleaner hurt my trees and plants?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We use biodegradable solutions and rinse plants before and after, so landscaping stays protected."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number covers Fair Lawn?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510, the North Jersey crew in Saddle Brook. The 732 number reaches us as well."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Fair Lawn, NJ",
+              "item": "https://djpowerwashing.net/service-areas/fair-lawn-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/sussex-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Sussex County, NJ | D&J Power Washing",
+  "description": "Power washing in Sussex County, NJ: Newton, Sparta, Vernon, Hopatcong, Hampton and more. Lake-area decks, log homes and soft house washes. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/sussex-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Sussex County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Sussex County, NJ: Newton, Sparta, Vernon, Hopatcong, Hampton and more. Lake-area decks, log homes and soft house washes. Free estimates."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/sussex-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/sussex-county-nj.html",
+          "name": "Power Washing in Sussex County, NJ | D&J Power Washing",
+          "description": "Power washing in Sussex County, NJ: Newton, Sparta, Vernon, Hopatcong, Hampton and more. Lake-area decks, log homes and soft house washes. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#service",
+          "name": "Power washing in Sussex County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Sussex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/sussex-county-nj.html",
+          "description": "Power washing in Sussex County, NJ: Newton, Sparta, Vernon, Hopatcong, Hampton and more. Lake-area decks, log homes and soft house washes. Free estimates."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/sussex-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you really come out to Sussex County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It's a longer drive than our home county, and we plan the route for it. Call (201) 917-8510 and tell us where the property is."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a log home or a wood deck without damaging the wood?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Wood gets low pressure and the right cleaning solution, so the surface comes clean without the grain getting torn up."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean lake houses?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We clean siding, decks, patios and walkways at lake homes. Tell us what the property has when you call and we'll cover it in the estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My gutters fill up every fall. Can you help?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean gutters by hand and flush the downspouts. If a buried drain line is clogged, perimeter downspout jetting clears it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the estimate free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, always. You get the price in writing before we start."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/sussex-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Sussex County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/sussex-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

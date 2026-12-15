@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/red-bank-nj.html",
+  "type": "town",
+  "title": "Power Washing in Red Bank, NJ | D&J Power Washing",
+  "description": "Power washing in Red Bank, NJ, on the Navesink River in Monmouth County. House washes, storefronts, condo buildings, decks and gutters. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/red-bank-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Red Bank, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Red Bank, NJ, on the Navesink River in Monmouth County. House washes, storefronts, condo buildings, decks and gutters. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/red-bank-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/red-bank-nj.html",
+          "name": "Power Washing in Red Bank, NJ | D&J Power Washing",
+          "description": "Power washing in Red Bank, NJ, on the Navesink River in Monmouth County. House washes, storefronts, condo buildings, decks and gutters. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#service",
+          "name": "Power washing in Red Bank, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Red Bank, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monmouth County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/red-bank-nj.html",
+          "description": "Power washing in Red Bank, NJ, on the Navesink River in Monmouth County. House washes, storefronts, condo buildings, decks and gutters. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/red-bank-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you clean storefronts downtown?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Building fronts, sidewalks, exterior glass and awnings are all part of our commercial work. Call and we will come see the front."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you wash a condo or apartment building?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Boards and managers get a free written estimate, and we set the schedule around residents."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house is near the water and the siding keeps turning green. Why?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Moist air and shade let mildew and algae grow. A soft wash with a biodegradable solution clears it at low pressure. Cleaning once a year keeps it from taking hold."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean up after high water?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Once the water is gone and things dry out, we can wash silt off siding, foundations, walks and driveways. Describe what you see when you call."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number covers Red Bank?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975 goes to our crew for Central Jersey, the Shore and South Jersey. (201) 917-8510 works as well."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/red-bank-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Monmouth County",
+              "item": "https://djpowerwashing.net/service-areas/monmouth-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Red Bank, NJ",
+              "item": "https://djpowerwashing.net/service-areas/red-bank-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

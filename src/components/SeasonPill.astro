@@ -1,0 +1,5 @@
+---
+// Home services grid: the Booking Now pill on the Christmas card, in season only.
+import { SEASON, seasonOn } from '../lib/season';
+---
+{seasonOn() && <span class="season-pill" data-until={SEASON.until}>Booking Now</span>}

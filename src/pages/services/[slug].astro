@@ -1,0 +1,10 @@
+---
+// The 12 service pages.
+import PortedPage from '../../components/PortedPage.astro';
+import { pathsIn } from '../../lib/pages';
+export function getStaticPaths() {
+  return pathsIn('services', ['service']).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+---
+<PortedPage page={`services/${slug}.html`} />

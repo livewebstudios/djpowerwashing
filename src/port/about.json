@@ -1,0 +1,97 @@
+{
+  "path": "about.html",
+  "type": "about",
+  "title": "About D&J Power Washing | Family-Owned in Saddle Brook NJ",
+  "description": "Meet John and Danielle, owners of D&J Power Washing. Family-owned and based in Saddle Brook, NJ, with crews serving homes and businesses across New Jersey.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/about.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "About D&J Power Washing | Based in Saddle Brook, Serving All of NJ"
+    },
+    {
+      "property": "og:description",
+      "content": "Family-owned exterior cleaning run by John and Danielle. Based in Saddle Brook. Serving all of New Jersey."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/about.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://djpowerwashing.net/about.html#webpage",
+          "url": "https://djpowerwashing.net/about.html",
+          "name": "About D&J Power Washing | Family-Owned in Saddle Brook NJ",
+          "description": "Meet John and Danielle, owners of D&J Power Washing. Family-owned and based in Saddle Brook, NJ, with crews serving homes and businesses across New Jersey.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/about.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About",
+              "item": "https://djpowerwashing.net/about.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": "page-about",
+  "phone": "north",
+  "scripts": []
+}

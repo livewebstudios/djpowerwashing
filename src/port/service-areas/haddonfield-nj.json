@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/haddonfield-nj.html",
+  "type": "town",
+  "title": "Power Washing in Haddonfield, NJ | D&J Power Washing",
+  "description": "Power washing in Haddonfield Borough, Camden County. Gentle soft washes for pre-1940 homes, porches, brick walks and downtown fronts. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/haddonfield-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Haddonfield, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Haddonfield Borough, Camden County. Gentle soft washes for pre-1940 homes, porches, brick walks and downtown fronts. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/haddonfield-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/haddonfield-nj.html",
+          "name": "Power Washing in Haddonfield, NJ | D&J Power Washing",
+          "description": "Power washing in Haddonfield Borough, Camden County. Gentle soft washes for pre-1940 homes, porches, brick walks and downtown fronts. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#service",
+          "name": "Power washing in Haddonfield, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Haddonfield, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Camden County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/haddonfield-nj.html",
+          "description": "Power washing in Haddonfield Borough, Camden County. Gentle soft washes for pre-1940 homes, porches, brick walks and downtown fronts. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/haddonfield-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you clean a house in the historic district?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We soft wash siding at low pressure and save high pressure for concrete and pavers. Tell us your house is in the district when you call, and we'll plan with that in mind."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house was built before 1940. Is power washing safe for it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not the high-pressure kind. Older siding gets our soft wash, which uses low pressure and a biodegradable cleaning solution."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean storefronts downtown?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We work for businesses as well as homeowners: building fronts, awnings, windows and walks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Haddonfield?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975 reaches our crew for Central Jersey, the Shore and South Jersey. (201) 917-8510 gets John and Danielle too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you charge for estimates?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every estimate is free and written."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/haddonfield-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Camden County",
+              "item": "https://djpowerwashing.net/service-areas/camden-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Haddonfield, NJ",
+              "item": "https://djpowerwashing.net/service-areas/haddonfield-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

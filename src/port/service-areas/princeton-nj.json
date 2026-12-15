@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/princeton-nj.html",
+  "type": "town",
+  "title": "Power Washing in Princeton, NJ | D&J Power Washing",
+  "description": "Power washing in Princeton, NJ, Mercer County. Soft washes for older homes in historic districts, townhouses, walks and decks. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/princeton-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Princeton, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Princeton, NJ, Mercer County. Soft washes for older homes in historic districts, townhouses, walks and decks. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/princeton-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/princeton-nj.html",
+          "name": "Power Washing in Princeton, NJ | D&J Power Washing",
+          "description": "Power washing in Princeton, NJ, Mercer County. Soft washes for older homes in historic districts, townhouses, walks and decks. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#service",
+          "name": "Power washing in Princeton, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Princeton, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Mercer County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/princeton-nj.html",
+          "description": "Power washing in Princeton, NJ, Mercer County. Soft washes for older homes in historic districts, townhouses, walks and decks. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/princeton-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you cover both the old borough and the old township?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It has all been one Princeton since 2013, and one crew and one number, (732) 766-6975, cover every part of it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house is in a historic district. Can you still wash it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Siding gets a soft wash at low pressure, and high pressure is saved for concrete and pavers. Mention the district when you call so the plan fits your house."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work on townhouse rows and apartment buildings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean for homeowners and for businesses, which includes associations and building managers. It starts with a free written estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the cleaning solution hurt my garden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We use biodegradable solutions, and we rinse and protect your plants while we work."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who am I dealing with?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "John and Danielle own D&J and run it themselves. Both (732) 766-6975 and (201) 917-8510 reach them."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/princeton-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mercer County",
+              "item": "https://djpowerwashing.net/service-areas/mercer-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Princeton, NJ",
+              "item": "https://djpowerwashing.net/service-areas/princeton-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

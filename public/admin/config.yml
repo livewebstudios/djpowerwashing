@@ -1,0 +1,41 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/blog"   # repo path (the Astro site serves public/ at the root)
+public_folder: "images/blog"         # value stored in posts.json; the build uses the file name
+
+collections:
+  # A file collection (one JSON file), the LWS CMS pattern. Session 1 fix: the collection-level
+  # `file:` this used before is not valid Decap config (3.1.2 refused to load: "must have
+  # required property 'files'"). Same file, same fields, same values in posts.json.
+  - name: "blog"
+    label: "Blog"
+    format: "json"
+    files:
+      - name: "posts"
+        label: "Blog Posts"
+        file: "_content/posts.json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            fields:
+              - { label: "Title",       name: "title",       widget: "string" }
+              - { label: "Slug",        name: "slug",        widget: "string" }
+              - { label: "Date",        name: "date",        widget: "datetime" }
+              - { label: "Category",    name: "category",    widget: "select",
+                  options: ["Tips & Maintenance", "Seasonal Services",
+                            "Before & After", "Commercial Services", "Company News",
+                            "North Jersey", "Central Jersey", "Jersey Shore", "South Jersey",
+                            "Bergen County NJ"] }
+              - { label: "Excerpt",     name: "excerpt",     widget: "text" }
+              - { label: "Body",        name: "body",        widget: "markdown" }
+              - { label: "Featured Image", name: "image",   widget: "image",
+                  required: false }
+              - { label: "Image Description (alt text)", name: "image_alt", widget: "string", required: false,
+                  hint: "Describe what the photo shows. Leave blank to use the post title." }
+              - { label: "SEO Title", name: "seo_title", widget: "string", required: false,
+                  hint: "Optional. Shown in Google. Keep it under 40 characters so the business name fits." }
+              - { label: "SEO Description", name: "seo_description", widget: "text", required: false,
+                  hint: "Optional. Shown under the title in Google. 120 to 160 characters. Leave blank to use the excerpt." }

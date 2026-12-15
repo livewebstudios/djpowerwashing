@@ -1,0 +1,183 @@
+{
+  "path": "services/christmas-light-installation.html",
+  "type": "service",
+  "title": "Christmas Light Installation in NJ | D&J Power Washing",
+  "description": "Christmas light installation in NJ for homes and businesses. Design, commercial-grade LEDs, repairs and takedown included. Call for open December dates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/services/christmas-light-installation.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Christmas Light Installation in NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Christmas light installation in NJ for homes and businesses. Design, commercial-grade LEDs, repairs and takedown included. Call for open December dates."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-christmas-light-installation.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/services/christmas-light-installation.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-christmas-light-installation.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#webpage",
+          "url": "https://djpowerwashing.net/services/christmas-light-installation.html",
+          "name": "Christmas Light Installation in NJ | D&J Power Washing",
+          "description": "Christmas light installation in NJ for homes and businesses. Design, commercial-grade LEDs, repairs and takedown included. Call for open December dates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#service",
+          "name": "Christmas Light Installation",
+          "serviceType": "Christmas Light Installation",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "State",
+            "name": "New Jersey"
+          },
+          "url": "https://djpowerwashing.net/services/christmas-light-installation.html",
+          "description": "Christmas light installation in NJ for homes and businesses: design, commercial-grade LEDs, in-season repairs, takedown and storage. Free estimates."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://djpowerwashing.net/services.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Christmas Light Installation",
+              "item": "https://djpowerwashing.net/services/christmas-light-installation.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#faq",
+          "url": "https://djpowerwashing.net/services/christmas-light-installation.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/services/christmas-light-installation.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is it too late to book Christmas lights in December?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Call. We'll tell you which install dates are still open in your part of the state."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is takedown included?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. After the holidays we remove every clip and strand and store your lights for next year."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if a strand goes out?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We come back and fix it. That is included with the install."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you light businesses?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Storefronts, corporate properties and multi-building campuses get the same full-service package."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What can you light?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rooflines, eaves, trees, columns, walkways and signage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you come to my town?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We work across New Jersey. North Jersey calls (201) 917-8510. Central Jersey, the Shore and South Jersey call (732) 766-6975."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": [
+    {
+      "src": "assets/js/hero-banner-animation.js"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/montclair-nj.html",
+  "type": "town",
+  "title": "Power Washing in Montclair, NJ | D&J Power Washing",
+  "description": "Power washing in Montclair, NJ, where most homes were built before 1940. Gentle soft washes, historic storefronts, decks and gutters. (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/montclair-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Montclair, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Montclair, NJ, where most homes were built before 1940. Gentle soft washes, historic storefronts, decks and gutters. (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/montclair-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/montclair-nj.html",
+          "name": "Power Washing in Montclair, NJ | D&J Power Washing",
+          "description": "Power washing in Montclair, NJ, where most homes were built before 1940. Gentle soft washes, historic storefronts, decks and gutters. (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#service",
+          "name": "Power washing in Montclair, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Montclair, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Essex County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/montclair-nj.html",
+          "description": "Power washing in Montclair, NJ, where most homes were built before 1940. Gentle soft washes, historic storefronts, decks and gutters. (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/montclair-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "My house is over 80 years old. Is power washing safe for it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not the high-pressure kind. On old siding we soft wash: a biodegradable solution loosens the dirt and mildew, and the rinse stays at low pressure. High pressure is only for concrete and pavers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "I am in a local historic district. Does that change anything?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Montclair requires a Certificate of Appropriateness for certain modifications in its four historic districts. Our part is cleaning, and we pick a method that leaves the surface as it was. If repairs or replacement are on your list too, ask the Historic Preservation Commission what applies."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a shop on Bloomfield Avenue or in Upper Montclair?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We wash storefronts, exterior glass and awnings for businesses. Call and we will look at the front and give you a price."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you protect gardens?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We rinse plants and beds before and after, cover what needs covering, and use biodegradable cleaning solutions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number covers Montclair?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510 reaches our North Jersey crew in Saddle Brook. (732) 766-6975 works too."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/montclair-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Essex County",
+              "item": "https://djpowerwashing.net/service-areas/essex-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Montclair, NJ",
+              "item": "https://djpowerwashing.net/service-areas/montclair-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

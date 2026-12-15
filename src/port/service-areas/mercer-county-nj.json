@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/mercer-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Mercer County, NJ | D&J Power Washing",
+  "description": "Power washing in Mercer County, NJ: Trenton, Princeton, Hamilton, Ewing, Lawrence and Hopewell. Older homes, offices, storefronts. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/mercer-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Mercer County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Mercer County, NJ: Trenton, Princeton, Hamilton, Ewing, Lawrence and Hopewell. Older homes, offices, storefronts. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/mercer-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/mercer-county-nj.html",
+          "name": "Power Washing in Mercer County, NJ | D&J Power Washing",
+          "description": "Power washing in Mercer County, NJ: Trenton, Princeton, Hamilton, Ewing, Lawrence and Hopewell. Older homes, offices, storefronts. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#service",
+          "name": "Power washing in Mercer County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Mercer County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/mercer-county-nj.html",
+          "description": "Power washing in Mercer County, NJ: Trenton, Princeton, Hamilton, Ewing, Lawrence and Hopewell. Older homes, offices, storefronts. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/mercer-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you cover all of Mercer County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, all 12 municipalities, from Trenton and Princeton to East Windsor and Hopewell. Call (732) 766-6975."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house is in a historic district. Can you clean it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Older materials get a soft wash at low pressure. If your district has rules about exterior work, tell us and we'll plan the job around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean an attached home or a row house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Let us know how we get to the back and side walls and where we can park, and we'll plan for it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean office buildings and storefronts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Commercial building washes, sidewalks, entrances and awnings, scheduled around your business hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number should I call?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975 reaches the crew for Central Jersey. Our (201) 917-8510 line in Saddle Brook works too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the estimate cost anything?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It's free, and you get the price in writing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the cleaning solution hurt my plants?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. We use biodegradable cleaning solutions, and we rinse and protect plants and beds before and during the job."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/mercer-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mercer County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/mercer-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

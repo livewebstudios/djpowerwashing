@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/hasbrouck-heights-nj.html",
+  "type": "town",
+  "title": "Power Washing in Hasbrouck Heights, NJ | D&J Power Washing",
+  "description": "Soft house washing, gutters and driveways in Hasbrouck Heights, from a family crew based in Saddle Brook. Call (201) 917-8510 for a free written estimate.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Hasbrouck Heights, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Soft house washing, gutters and driveways in Hasbrouck Heights, from a family crew based in Saddle Brook. Call (201) 917-8510 for a free written estimate."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html",
+          "name": "Power Washing in Hasbrouck Heights, NJ | D&J Power Washing",
+          "description": "Soft house washing, gutters and driveways in Hasbrouck Heights, from a family crew based in Saddle Brook. Call (201) 917-8510 for a free written estimate.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#service",
+          "name": "Power washing in Hasbrouck Heights, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Hasbrouck Heights, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html",
+          "description": "Soft house washing, gutters and driveways in Hasbrouck Heights, from a family crew based in Saddle Brook. Call (201) 917-8510 for a free written estimate."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "We live near Teterboro Airport. Can you get the dark film off our siding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually, yes. That film is oily, so we use a cleaning solution that loosens it before a low-pressure rinse. We will look at it during the free estimate and tell you what to expect."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Our driveway is steep and turns green in the shade. What do you do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We clean it at the pressure concrete can take and treat the growth, which helps the surface stop being slick in wet weather."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work on businesses along Route 17 and Route 46?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Building fronts, sidewalks, parking areas, awnings and windows. Tell us your hours and we will plan around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the soap safe for my plants?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our cleaning solutions are biodegradable. We soak and rinse plants around the house before and after we wash."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number should I call from Hasbrouck Heights?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510, the North Jersey line. Our other number, (732) 766-6975, also reaches us."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Hasbrouck Heights, NJ",
+              "item": "https://djpowerwashing.net/service-areas/hasbrouck-heights-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

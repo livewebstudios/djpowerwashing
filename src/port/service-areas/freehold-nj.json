@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/freehold-nj.html",
+  "type": "town",
+  "title": "Power Washing in Freehold, NJ | D&J Power Washing",
+  "description": "Power washing in Freehold, NJ, the Monmouth County seat, and in Freehold Township around it. House washes, brick walks, storefronts. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/freehold-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Freehold, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Freehold, NJ, the Monmouth County seat, and in Freehold Township around it. House washes, brick walks, storefronts. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/freehold-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/freehold-nj.html",
+          "name": "Power Washing in Freehold, NJ | D&J Power Washing",
+          "description": "Power washing in Freehold, NJ, the Monmouth County seat, and in Freehold Township around it. House washes, brick walks, storefronts. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#service",
+          "name": "Power washing in Freehold, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Freehold, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monmouth County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/freehold-nj.html",
+          "description": "Power washing in Freehold, NJ, the Monmouth County seat, and in Freehold Township around it. House washes, brick walks, storefronts. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/freehold-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you work in Freehold Township as well as the borough?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. They are separate municipalities, and we cover both. The township surrounds the borough completely."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my Victorian house too delicate to power wash?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not with a soft wash. We use a biodegradable cleaning solution and low pressure, so trim and paint are not blasted. High pressure is only for concrete and pavers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean the brick sidewalk in front of my shop?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean brick and paver walks and can wash the storefront, glass and awning on the same visit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much is an estimate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Free. We see the property and give you the price in writing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number is for Freehold?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975, our crew for Central Jersey, the Shore and South Jersey. (201) 917-8510 also works."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/freehold-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Monmouth County",
+              "item": "https://djpowerwashing.net/service-areas/monmouth-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Freehold, NJ",
+              "item": "https://djpowerwashing.net/service-areas/freehold-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

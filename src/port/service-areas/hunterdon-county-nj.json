@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/hunterdon-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Hunterdon County, NJ | D&J Power Washing",
+  "description": "Power washing in Hunterdon County, NJ: Flemington, Clinton, Lambertville, Readington and farm country. Siding, decks, long driveways. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Hunterdon County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Hunterdon County, NJ: Flemington, Clinton, Lambertville, Readington and farm country. Siding, decks, long driveways. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html",
+          "name": "Power Washing in Hunterdon County, NJ | D&J Power Washing",
+          "description": "Power washing in Hunterdon County, NJ: Flemington, Clinton, Lambertville, Readington and farm country. Siding, decks, long driveways. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#service",
+          "name": "Power washing in Hunterdon County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Hunterdon County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html",
+          "description": "Power washing in Hunterdon County, NJ: Flemington, Clinton, Lambertville, Readington and farm country. Siding, decks, long driveways. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you come out to Hunterdon County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All 26 municipalities, from Lambertville to Tewksbury. Call (732) 766-6975 for the Central Jersey crew."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean an old farmhouse without stripping the paint?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Old painted wood gets a soft wash at low pressure. We save high pressure for concrete."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My driveway is really long. Is that a problem?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Tell us roughly how long it is and what it's made of when you call, and it goes into the estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean decks and porches?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean wood and composite decks and porches at the right pressure, so the surface comes clean without getting chewed up."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the estimate free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Free and in writing, before any work starts."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number do I call from Hunterdon County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975. That line reaches the crew for Central Jersey, the Shore and South Jersey. Our (201) 917-8510 number in Saddle Brook reaches us too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the solution hurt my garden or lawn?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The cleaning solutions are biodegradable, and we rinse and protect plants before and during the work. Point out anything delicate and we'll take extra care."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Hunterdon County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/hunterdon-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

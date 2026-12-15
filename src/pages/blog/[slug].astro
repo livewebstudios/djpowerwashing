@@ -1,0 +1,10 @@
+---
+// One page per post in _content/posts.json, markdown rendered at build time.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { posts, postPage } from '../../lib/blog';
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+const { rec, html } = postPage(Astro.props.post);
+---
+<BaseLayout rec={rec}><Fragment set:html={html} /></BaseLayout>

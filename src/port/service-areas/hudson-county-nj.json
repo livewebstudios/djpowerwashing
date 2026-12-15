@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/hudson-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Hudson County, NJ | D&J Power Washing",
+  "description": "Power washing in Hudson County, NJ: Jersey City, Hoboken, Bayonne, Union City, Secaucus and more. Homes and businesses. Family-owned. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/hudson-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Hudson County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Hudson County, NJ: Jersey City, Hoboken, Bayonne, Union City, Secaucus and more. Homes and businesses. Family-owned. Free estimates."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/hudson-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/hudson-county-nj.html",
+          "name": "Power Washing in Hudson County, NJ | D&J Power Washing",
+          "description": "Power washing in Hudson County, NJ: Jersey City, Hoboken, Bayonne, Union City, Secaucus and more. Homes and businesses. Family-owned. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#service",
+          "name": "Power washing in Hudson County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Hudson County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/hudson-county-nj.html",
+          "description": "Power washing in Hudson County, NJ: Jersey City, Hoboken, Bayonne, Union City, Secaucus and more. Homes and businesses. Family-owned. Free estimates."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/hudson-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you work on a narrow city lot with no driveway?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually, yes. Tell us about parking, access to the back of the building and any shared walls when you call, and we'll plan the job around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work with property managers and condo boards?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We can coordinate the schedule with your manager or board and give them a written estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean brick and brownstone fronts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with care. Older masonry gets a gentle wash at the right pressure. We don't blast soft brick or stone."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean storefronts and sidewalks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Storefronts, entrances, sidewalks and awnings, scheduled around your business hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number do I call from Hudson County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510, our North Jersey line. Estimates are free."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/hudson-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Hudson County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/hudson-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

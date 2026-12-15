@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/passaic-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Passaic County, NJ | D&J Power Washing",
+  "description": "Power washing in Passaic County, NJ: Paterson, Clifton, Wayne, Hawthorne, Pompton Lakes and more. Homes and businesses. Family-owned. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/passaic-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Passaic County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Passaic County, NJ: Paterson, Clifton, Wayne, Hawthorne, Pompton Lakes and more. Homes and businesses. Family-owned. Free estimates."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/passaic-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/passaic-county-nj.html",
+          "name": "Power Washing in Passaic County, NJ | D&J Power Washing",
+          "description": "Power washing in Passaic County, NJ: Paterson, Clifton, Wayne, Hawthorne, Pompton Lakes and more. Homes and businesses. Family-owned. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#service",
+          "name": "Power washing in Passaic County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Passaic County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/passaic-county-nj.html",
+          "description": "Power washing in Passaic County, NJ: Paterson, Clifton, Wayne, Hawthorne, Pompton Lakes and more. Homes and businesses. Family-owned. Free estimates."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/passaic-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you go all the way up to West Milford and Ringwood?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We cover all 16 Passaic County municipalities, from Passaic and Paterson up to the lake towns in the north end of the county."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My house is under big trees and the siding is streaked. What do you recommend?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A soft wash. It kills the mildew and algae that cause the streaks and rinses them off at low pressure, so water isn't forced behind the siding."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a multi-family house or a mixed-use building?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean two-families, apartment buildings and storefronts with apartments above. Tell us about access and parking when you call."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number do I call?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510 for Passaic County. It reaches our North Jersey crew."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the estimate free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Free, in writing, before any work starts."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/passaic-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Passaic County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/passaic-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

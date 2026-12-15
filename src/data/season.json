@@ -1,0 +1,11 @@
+{
+  "campaign": "christmas-lights",
+  "from": "2026-12-15",
+  "until": "2026-12-23",
+  "offSeason": {
+    "services/christmas-light-installation.html": {
+      "inSeasonDescription": "Christmas light installation in NJ for homes and businesses. Design, commercial-grade LEDs, repairs and takedown included. Call for open December dates.",
+      "description": "Christmas light installation in NJ for homes and businesses. Design, commercial-grade LEDs, repairs and takedown included. Book early each fall."
+    }
+  }
+}

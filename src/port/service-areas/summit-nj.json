@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/summit-nj.html",
+  "type": "town",
+  "title": "Power Washing in Summit, NJ | D&J Power Washing",
+  "description": "Power washing in Summit, NJ, a Union County city with over 1,200 properties on its historic list. Soft house washes, downtown fronts, decks. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/summit-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Summit, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Summit, NJ, a Union County city with over 1,200 properties on its historic list. Soft house washes, downtown fronts, decks. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/summit-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/summit-nj.html",
+          "name": "Power Washing in Summit, NJ | D&J Power Washing",
+          "description": "Power washing in Summit, NJ, a Union County city with over 1,200 properties on its historic list. Soft house washes, downtown fronts, decks. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#service",
+          "name": "Power washing in Summit, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Summit, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Union County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/summit-nj.html",
+          "description": "Power washing in Summit, NJ, a Union County city with over 1,200 properties on its historic list. Soft house washes, downtown fronts, decks. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/summit-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "My house is on the City's historic list. Can you still wash it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We use a soft wash on older homes, with a biodegradable cleaning solution and low pressure, so the paint and wood are not stressed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a building near the train station?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We do commercial building washes, exterior windows and awnings. Call and we will look at it with you."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work in the towns next to Summit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do. Our service area is all 21 New Jersey counties, including Union, Essex and Morris."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the estimate really free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is. We visit, look the property over and give you a written number."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who answers (732) 766-6975?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our crew for Central Jersey, the Shore and South Jersey, which covers Summit. (201) 917-8510, our North Jersey line, reaches us too."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/summit-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Union County",
+              "item": "https://djpowerwashing.net/service-areas/union-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Summit, NJ",
+              "item": "https://djpowerwashing.net/service-areas/summit-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/lodi-nj.html",
+  "type": "town",
+  "title": "Power Washing in Lodi, NJ | D&J Power Washing",
+  "description": "Soft washing for Lodi two-family homes, flood mud cleanup, gutters and commercial buildings. Family owned, a few minutes away in Saddle Brook. (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/lodi-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Lodi, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Soft washing for Lodi two-family homes, flood mud cleanup, gutters and commercial buildings. Family owned, a few minutes away in Saddle Brook. (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/lodi-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/lodi-nj.html",
+          "name": "Power Washing in Lodi, NJ | D&J Power Washing",
+          "description": "Soft washing for Lodi two-family homes, flood mud cleanup, gutters and commercial buildings. Family owned, a few minutes away in Saddle Brook. (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#service",
+          "name": "Power washing in Lodi, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Lodi, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/lodi-nj.html",
+          "description": "Soft washing for Lodi two-family homes, flood mud cleanup, gutters and commercial buildings. Family owned, a few minutes away in Saddle Brook. (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/lodi-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "I own a two-family. Can I get one price for the whole house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We look at the entire building and give you one free written estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you wash off the mud after Main Street floods?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. When the water is down we clean silt off siding, stoops, driveways and walks. Call and describe it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is soft washing strong enough for city grime?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is. The cleaning solution breaks down mildew and dirt, so we do not need high pressure on siding. Concrete and pavers get the high pressure."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you wash industrial buildings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Walls, doors, loading areas and sidewalks, scheduled around your operation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who do I call in Lodi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The North Jersey crew at (201) 917-8510. It is based next door in Saddle Brook. The 732 number works too."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/lodi-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Lodi, NJ",
+              "item": "https://djpowerwashing.net/service-areas/lodi-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/westfield-nj.html",
+  "type": "town",
+  "title": "Power Washing in Westfield, NJ | D&J Power Washing",
+  "description": "Power washing in Westfield, NJ, a Union County town of single-family homes and new trees. House washes, decks, gutters, driveways. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/westfield-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Westfield, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Westfield, NJ, a Union County town of single-family homes and new trees. House washes, decks, gutters, driveways. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/westfield-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/westfield-nj.html",
+          "name": "Power Washing in Westfield, NJ | D&J Power Washing",
+          "description": "Power washing in Westfield, NJ, a Union County town of single-family homes and new trees. House washes, decks, gutters, driveways. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#service",
+          "name": "Power washing in Westfield, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Westfield, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Union County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/westfield-nj.html",
+          "description": "Power washing in Westfield, NJ, a Union County town of single-family homes and new trees. House washes, decks, gutters, driveways. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/westfield-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How often should a Westfield house be washed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Once a year suits most houses. Shaded walls under big trees may need it sooner, since green growth comes back faster where the sun does not reach."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean my older house without hurting the paint?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Older siding gets our soft wash, which uses a biodegradable solution and low pressure. We only use high pressure on concrete and pavers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean storefronts in downtown Westfield?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do. We handle commercial building washes, exterior windows and awnings for businesses. Call and we will come price it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the cleaning solution hurt my lawn or shrubs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our cleaning solutions are biodegradable, and we rinse and protect plants before and after we wash."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Westfield?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975, our crew for Central Jersey, the Shore and South Jersey. (201) 917-8510 also reaches us."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/westfield-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Union County",
+              "item": "https://djpowerwashing.net/service-areas/union-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Westfield, NJ",
+              "item": "https://djpowerwashing.net/service-areas/westfield-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}
