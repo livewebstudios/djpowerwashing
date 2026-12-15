@@ -1,0 +1,9 @@
+---
+// One of the 12 service icons (media and motion pass): 24px grid, 2px stroke, round caps and joins,
+// currentColor, aria-hidden. The paths live in src/lib/media.ts so the build-time transform for the
+// ported pages (src/lib/inner.ts) draws the same icons.
+import { serviceIcon } from '../lib/media';
+interface Props { slug: string; class?: string }
+const { slug, class: cls = 'svc-ic' } = Astro.props;
+---
+<Fragment set:html={serviceIcon(slug, cls)} />

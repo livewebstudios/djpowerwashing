@@ -68,9 +68,29 @@
   /* String of lights for the season pieces (url() cannot read custom properties:
      #FFD27A amber, #6FE3F4 teal-soft, #FF9A6B warm orange) */
   --lights-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12' viewBox='0 0 64 12'%3E%3Cpath d='M0 2c8 3 24 3 32 0s24-3 32 0' fill='none' stroke='%23ffffff' stroke-opacity='.32'/%3E%3Cellipse cx='8' cy='6.6' rx='2' ry='2.7' fill='%23FFD27A'/%3E%3Cellipse cx='24' cy='6.6' rx='2' ry='2.7' fill='%236FE3F4'/%3E%3Cellipse cx='40' cy='6.6' rx='2' ry='2.7' fill='%23FFFFFF'/%3E%3Cellipse cx='56' cy='6.6' rx='2' ry='2.7' fill='%23FF9A6B'/%3E%3C/svg%3E");
+
+  /* Media and motion pass: the blues (concept 4 Twilight navy and cobalt, concept 5 Open Sky) */
+  --blue-deep:   #0B1F44;   /* deep bands */
+  --blue-royal:  #0F2A5C;   /* deep band gradient end, panels on deep */
+  --cobalt:      #0E5AA7;   /* statement bands, locator fill */
+  --cobalt-dark: #0B4A8A;   /* cobalt gradient end, links on sky */
+  --sky:         #A9C6E4;   /* strong sky accents, edges, map regions */
+  --sky-soft:    #C9DDF1;   /* sky band gradient end */
+  --sky-pale:    #D3E7F8;   /* sky bands (matches the illustration backgrounds) */
+  --sky-wash:    #EEF5FB;   /* the lightest band (replaces --band on inner pages) */
+  --on-cobalt:   #E3EEFA;   /* body text on cobalt (5.9:1) */
+  --on-deep:     #C7D3E6;   /* body text on deep (10.7:1) */
+  --deep-line:   rgba(169, 198, 228, .25);   /* 1px border of panels on deep (--sky at 25%) */
+  /* Motion tokens (section 8) */
+  --mo-rise: 28px;          /* surface: rise distance */
+  --mo-settle: 1.06;        /* surface: images settle from this scale */
+  --mo-drift: 24px;         /* drift: cards (backdrops travel 8% of their height, panoramas 3% sideways) */
+  --mo-stagger: 70ms;       /* surface groups, capped at 6 items */
+  --mo-draw: 1.1s;          /* draw, with --ease-draw */
+  --wl-h: 64px;             /* waterline edge height */
 }
 @media (max-width: 1023px) { :root { --header-h: 76px; } }
-@media (max-width: 767px)  { :root { --hb-gutter: 20px; --header-h: 68px; } }
+@media (max-width: 767px)  { :root { --hb-gutter: 20px; --header-h: 68px; --wl-h: 32px; --mo-drift: 12px; } }
 @media (max-width: 380px)  { :root { --hb-gutter: 16px; } }
 
 /* ---------- BASE ---------- */
@@ -82,7 +102,7 @@ main { padding-top: 0; }
 [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 /* ---------- FOCUS ---------- */
-:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--sf-ring, var(--teal-dark)); outline-offset: 3px; border-radius: 4px; }
 .site-footer :focus-visible,
 .season-bar :focus-visible,
 .hb-dark :focus-visible { outline-color: var(--teal-soft); }
@@ -580,4 +600,151 @@ main { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .site-header, .site-header::after, .nav-dropdown, .mobile-drawer, .hb-btn, .hb-btn .arrow, .hb-chip, .sb-btn, .header-phone, .site-header .header-btn { transition: none !important; }
   .hb-btn:hover, .sb-btn:hover, .site-header .header-btn:hover { transform: none; }
+}
+
+
+/* =====================================================================
+   MEDIA AND MOTION PASS (Dec 15): surfaces, the waterline, media frames,
+   the NJ locator, and the three motion patterns: drift, draw, surface.
+   Every page loads this; inner.css lays out the chapters, home.css Home.
+   ===================================================================== */
+
+/* ---------- FIVE SURFACES, one class each, set on the band ----------
+   Text colours ride custom properties so white cards on any surface
+   keep their own colours (.on-card resets them). */
+.sf-white, .sf-wash, .sf-sky, .sf-cobalt, .sf-deep { position: relative; isolation: isolate; }
+.sf-white  { background: var(--white); }
+.sf-wash   { background: var(--sky-wash); }
+.sf-sky    { background: linear-gradient(180deg, var(--sky-pale), var(--sky-soft));
+             --sf-soft: var(--hb-text); --sf-ey: var(--teal-deep); --sf-a: var(--teal-deep); --wl-stroke: var(--white); }
+.sf-cobalt { background: linear-gradient(135deg, var(--cobalt), var(--cobalt-dark));
+             --sf-h: var(--white); --sf-t: var(--on-cobalt); --sf-soft: var(--on-cobalt); --sf-ey: var(--on-cta-label); --sf-a: var(--white); --sf-ring: var(--teal-soft); --wl-stroke: var(--sky); }
+.sf-deep   { background: linear-gradient(180deg, var(--blue-deep), var(--blue-royal));
+             --sf-h: var(--white); --sf-t: var(--on-deep); --sf-soft: var(--on-deep); --sf-ey: var(--teal-soft); --sf-a: var(--teal-soft); --sf-ring: var(--teal-soft); --wl-stroke: var(--sky); }
+.sf-wash { --wl-stroke: var(--white); }
+.sf-white { --wl-stroke: var(--sky-soft); }
+/* Anything white on a surface keeps today's card colours */
+.on-card { --sf-h: initial; --sf-t: initial; --sf-soft: initial; --sf-ey: initial; --sf-a: initial; --sf-ring: initial; }
+
+/* ---------- THE WATERLINE ----------
+   The lower band is pulled up over the band above by --wl-h and its top is masked to a curve,
+   so its own colour (gradient included) runs into the curve with no seam. Variants 1 to 3,
+   wl-m mirrors. A 2px lighter line rides the curve and draws once. */
+.wl {
+  margin-top: calc(-1 * var(--wl-h));
+  -webkit-mask: var(--wl-mask) left top / 100% var(--wl-h) no-repeat, linear-gradient(#000 0 0) left var(--wl-h) / 100% 100% no-repeat;
+          mask: var(--wl-mask) left top / 100% var(--wl-h) no-repeat, linear-gradient(#000 0 0) left var(--wl-h) / 100% 100% no-repeat;
+}
+.wl-1 { --wl-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34C240 6 520 4 760 26S1200 62 1440 30L1440 64H0Z'/%3E%3C/svg%3E"); }
+.wl-1.wl-m { --wl-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 1 1440 0)' d='M0 34C240 6 520 4 760 26S1200 62 1440 30L1440 64H0Z'/%3E%3C/svg%3E"); }
+.wl-2 { --wl-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 22C300 58 620 60 900 34S1260 4 1440 20L1440 64H0Z'/%3E%3C/svg%3E"); }
+.wl-2.wl-m { --wl-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 1 1440 0)' d='M0 22C300 58 620 60 900 34S1260 4 1440 20L1440 64H0Z'/%3E%3C/svg%3E"); }
+.wl-3, .wl-3.wl-m { --wl-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 46C360 8 1080 8 1440 46L1440 64H0Z'/%3E%3C/svg%3E"); }
+.wl-line {
+  position: absolute; left: 0; top: 1px; z-index: 0; display: block; width: 100%; height: var(--wl-h);
+  fill: none; stroke: var(--wl-stroke, var(--white)); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+}
+@media (max-width: 767px) { .wl-line { stroke-width: 4; } }   /* the 64-unit box is drawn 32px tall on phones: still 2px */
+.wl-line-m { scale: -1 1; }
+.sf-deep > .wl-line { stroke-opacity: .5; }
+
+/* ---------- MEDIA: illustration cards, panoramas, backdrops ---------- */
+.ill-card { margin: 0; }
+.ill-frame {
+  overflow: hidden; border-radius: 26px; border: 1px solid var(--sky); background: var(--sky-pale);
+  box-shadow: var(--card-shadow);
+}
+.ill-frame img { display: block; width: 100%; height: auto; }
+/* Panorama: docked on the band's bottom edge, the top third melts into the band */
+.has-pano { padding-bottom: calc(var(--pano-h, 220px) + clamp(28px, 4vw, 56px)) !important; }
+.pano {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: var(--pano-h, 220px); overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 34%); mask: linear-gradient(180deg, transparent 0, #000 34%);
+}
+.pano-img { position: absolute; left: -2%; bottom: 0; width: 104%; max-width: none; height: 100%; object-fit: cover; object-position: center bottom; }
+.pano-m .pano-img { scale: -1 1; }
+@media (max-width: 767px) { :root { --pano-h: 110px; } }
+/* Backdrop: a water texture behind the band at the opacity the page asks for. Light bands blend
+   with screen (never darker than the band), dark bands with multiply (never lighter), so text
+   keeps at least the contrast it has on the plain band. */
+.has-bd { isolation: isolate; }
+.bd { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.bd-img { position: absolute; left: 0; top: -6%; width: 100%; max-width: none; height: 112%; object-fit: cover; }
+.bd-o25 .bd-img { opacity: .25; } .bd-o30 .bd-img { opacity: .30; } .bd-o35 .bd-img { opacity: .35; }
+.bd-o40 .bd-img { opacity: .40; } .bd-o45 .bd-img { opacity: .45; } .bd-o55 .bd-img { opacity: .55; }
+.bd-screen .bd-img { mix-blend-mode: screen; }
+.bd-multiply .bd-img { mix-blend-mode: multiply; }
+
+/* ---------- THE NJ LOCATOR ---------- */
+.loc-card {
+  margin: 0; display: grid; place-items: center; height: 340px; padding: 20px;
+  border-radius: 26px; background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow);
+}
+.loc { display: block; height: 100%; width: auto; max-width: 100%; overflow: visible; }
+.loc path { stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
+.loc-out { fill: var(--sky-wash); }
+.loc-reg, .loc-me-base { fill: var(--sky); }
+.loc-me { fill: var(--cobalt); }
+.loc .loc-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 0; }
+.loc-star circle { fill: var(--rust); stroke: var(--white); stroke-width: 2.5; }
+.loc-star path { fill: var(--white); stroke: none; }
+.loc-pin circle { fill: var(--white); stroke: var(--ink); stroke-width: 3; }
+.loc-pin .loc-pin-dot { fill: var(--ink); stroke: none; }
+.loc-regions .loc-base path { fill: var(--sky-wash); }
+.loc-r-north path { fill: var(--r-north); } .loc-r-central path { fill: var(--r-central); }
+.loc-r-shore path { fill: var(--r-shore); } .loc-r-south path { fill: var(--r-south); }
+
+/* ---------- PROGRESS LINE (chapter rail, blog posts): pure CSS, tied to the page scroll ---------- */
+.mo-progress { display: none; }
+
+/* =====================================================================
+   MOTION. drift and the progress line: CSS scroll-driven animations.
+   surface and draw: one-shot, motion.js adds .in; their start
+   states exist only under html.mo (set in the head when motion is allowed).
+   Without html.mo, with reduced motion or with JavaScript off, every
+   element renders in its final state at once.
+   ===================================================================== */
+@keyframes mo-rise { from { opacity: 0; transform: translateY(var(--mo-rise)); } }
+@keyframes mo-settle { from { transform: scale(var(--mo-settle)); } }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-drift-y { from { transform: translateY(var(--mo-drift)); } to { transform: translateY(calc(-1 * var(--mo-drift))); } }
+@keyframes mo-drift-bd { from { transform: translateY(4%); } to { transform: translateY(-4%); } }
+@keyframes mo-drift-x { from { transform: translateX(1.5%); } to { transform: translateX(-1.5%); } }
+@keyframes mo-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mo-pin { from { opacity: 0; transform: translateY(-14px); } }
+
+/* surface: rise 28px and fade, once. fill-mode backwards: after the entrance the element is
+   back to its own styles (hover lifts keep working). */
+html.mo [data-surface]:not(.in), html.mo [data-surface-group] > :not(.in) { opacity: 0; }
+html.mo .mo-now, html.mo .mo-now * { animation: none !important; transition: none !important; }
+html.mo [data-surface].in { animation: mo-rise var(--dur-rise) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * var(--mo-stagger)); }
+html.mo [data-surface].in .ill-frame img,
+html.mo [data-surface].in.ph-photo img { animation: mo-settle var(--dur-zoom) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * var(--mo-stagger)); }
+/* draw: lines carry pathLength="1" */
+html.mo [data-draw] { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--mo-draw) var(--ease-draw); }
+html.mo [data-draw].in { stroke-dashoffset: 0; }
+/* The locator, once its card is in: the county fills, the route draws from Saddle Brook, the pin lands;
+   in regions mode the four regions fill in order north, central, shore, south. */
+html.mo .loc-card:not(.in) :is(.loc-me, .loc-pin, .loc-r) { opacity: 0; }
+html.mo .loc-card.in .loc-me { animation: mo-fade .7s var(--ease) .35s backwards; }
+html.mo .loc-card .loc-route { transition-delay: .8s; }
+html.mo .loc-card.in .loc-pin { animation: mo-pin .6s var(--ease-out) 1.7s backwards; }
+html.mo .loc-card.in .loc-r { animation: mo-fade .6s var(--ease) backwards; }
+html.mo .loc-card.in .loc-r-north { animation-delay: .3s; } html.mo .loc-card.in .loc-r-central { animation-delay: .65s; }
+html.mo .loc-card.in .loc-r-shore { animation-delay: 1s; } html.mo .loc-card.in .loc-r-south { animation-delay: 1.35s; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-drift="card"] { animation: mo-drift-y linear both; animation-timeline: view(); }
+    .bd-img { animation: mo-drift-bd linear both; animation-timeline: view(); }
+    .pano-img { animation: mo-drift-x linear both; animation-timeline: view(); }
+    .mo-progress {
+      display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--teal);
+      transform-origin: 0 50%; animation: mo-grow-x linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.mo [data-surface]:not(.in), html.mo [data-surface-group] > :not(.in) { opacity: 1; }
+  [data-draw] { stroke-dashoffset: 0 !important; }
 }
