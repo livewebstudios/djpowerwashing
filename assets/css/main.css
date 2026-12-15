@@ -2044,3 +2044,19 @@ main .answer a:hover { color: var(--navy); }
   .footer-region-h { margin-bottom: 0; }
   .site-footer a.footer-region-phone { margin-bottom: 4px; }
 }
+
+/* Session 3 (T5): home "Serving All 21 New Jersey Counties" band */
+.county-band { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.county-band > h3 { font-size: 26px; margin: 0 0 8px; }
+.county-band > p { color: var(--text-soft); margin: 0 0 28px; max-width: 640px; }
+.county-band-grid { display: grid; gap: 28px; grid-template-columns: 1fr; margin-bottom: 32px; }
+@media (min-width: 700px) { .county-band-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .county-band-grid { grid-template-columns: repeat(4, 1fr); } }
+.county-band-col h4 { display: flex; align-items: center; gap: 10px; font-size: 17px; margin: 0 0 4px; }
+.county-band-col h4 a { color: var(--navy); text-decoration: none; }
+.county-band-col h4 a:hover { color: var(--teal-dark); text-decoration: underline; }
+.county-band-phone { display: inline-block; margin-bottom: 12px; font-weight: 700; color: var(--teal-dark); text-decoration: none; }
+.county-band-phone:hover { color: var(--orange-ink); text-decoration: underline; }
+@media (max-width: 767px) {
+  .county-band-col h4 a, .county-band-phone, .county-band .chip { min-height: 44px; display: inline-flex; align-items: center; }
+}
