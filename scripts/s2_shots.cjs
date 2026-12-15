@@ -10,7 +10,8 @@ const fs = require('fs');
 const { chromium, devices } = require('playwright');
 
 const [mode, base, outDir] = process.argv.slice(2);
-const SHOTS = [
+// SHOTS env var (JSON [[url, name], ...]) overrides the default list (Session 3).
+const SHOTS = process.env.SHOTS ? JSON.parse(process.env.SHOTS) : [
   ['service-areas.html', 'hub-map'],
   ['service-areas/monmouth-county-nj.html', 'monmouth-county'],
   ['service-areas/union-beach-nj.html', 'union-beach'],
