@@ -4,7 +4,7 @@ Adds, never replaces: URL, title, H1 and every existing section stay.
 - Booking callout under the hero lead (data-until: hides after the season). The existing
   "Reading this in December?" paragraph moves up into it, so it is on the page once.
 - New meta description (120-160), mirrored in og:description and the WebPage schema node.
-- The Christmas photo, larger, under the opening section (Illustrative caption: truth rule).
+- The Christmas photo, larger, under the opening section (no caption: photo notes were removed sitewide).
 - H2 "Christmas Light Installers Near You in New Jersey" with the four regions linked.
 - Visible FAQ plus a FAQPage node in the existing @graph.
 Run from the repo root: python3 scripts/s0_t3_christmas_page.py
@@ -37,7 +37,6 @@ PHOTO = '''<!-- S0:PHOTO:START -->
         <!-- PHOTO NEEDED: real D&J install photo. This image is AI-generated (C2PA). Do not present it as D&J work. -->
         <figure class="season-photo">
           <img loading="lazy" width="1408" height="768" src="../images/blog/blog-christmas-lights.jpg" alt="Two-story house at dusk with white Christmas lights along the roofline and on the shrubs">
-          <figcaption class="photo-note">Illustrative image</figcaption>
         </figure>
         <!-- S0:PHOTO:END -->'''
 

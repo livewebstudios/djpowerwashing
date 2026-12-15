@@ -3,7 +3,7 @@ Best") and a Booking Now pill on the services-grid Christmas card. Safe to re-ru
 
 Both carry data-until from sitelib.SEASON and hide themselves after that day.
 Photo: images/christmas/*.jpg if Danielle has supplied real install photos, else the blog
-image with an "Illustrative image" caption (truth rule: it is AI-generated).
+image, with no caption (photo notes were removed sitewide in 0385f44; Session 1 T1).
 Run from the repo root: python3 scripts/s0_t2_home.py
 """
 import glob
@@ -23,7 +23,7 @@ def christmas_photo():
         raise SystemExit('images/christmas/ has photos: wire the real photo in here (see the handoff, Photos)')
     return ('images/blog/blog-christmas-lights.jpg', 1408, 768,
             'Two-story house at dusk with white Christmas lights along the roofline and on the shrubs',
-            'Illustrative image')
+            None)  # no photo note: Jon removed them sitewide (0385f44); Session 1 T1 dropped this one
 
 
 def band():
