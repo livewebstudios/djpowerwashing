@@ -143,3 +143,40 @@ PHONE_732_FIRST = {
     'service-areas/ocean-county-nj.html',
     'service-areas/union-county-nj.html',
 }
+
+
+def _attr(text):
+    return text.replace('"', '&quot;')
+
+
+def set_head(h, rel, title=None, desc=None, og_title=None, og_desc=None):
+    """Replace title / meta description / og:title / og:description. Values are HTML-escaped text
+    (use &amp; for &). Checks the audit's length rules on the decoded strings."""
+    import html as _html
+    if title is not None:
+        t = _html.unescape(title)
+        assert len(t) <= 60, f'{rel}: title {len(t)} chars: {t}'
+        h = sub_once(r'<title>.*?</title>', lambda m: f'<title>{title}</title>', h, re.S, label=rel + ' title')
+    if desc is not None:
+        d = _html.unescape(desc)
+        assert 120 <= len(d) <= 160, f'{rel}: description {len(d)} chars: {d}'
+        h = sub_once(r'<meta name="description" content="[^"]*">',
+                     lambda m: f'<meta name="description" content="{_attr(desc)}">', h, label=rel + ' desc')
+    if og_title is not None:
+        h = sub_once(r'<meta property="og:title" content="[^"]*">',
+                     lambda m: f'<meta property="og:title" content="{_attr(og_title)}">', h, label=rel + ' og:title')
+    if og_desc is not None:
+        h = sub_once(r'<meta property="og:description" content="[^"]*">',
+                     lambda m: f'<meta property="og:description" content="{_attr(og_desc)}">', h, label=rel + ' og:desc')
+    return h
+
+
+def replace_all(h, rel, pairs):
+    """Apply exact (old, new) replacements; every old string must be present."""
+    for old, new in pairs:
+        if old not in h and new in h:
+            continue  # already applied (scripts are safe to re-run)
+        if old not in h:
+            raise SystemExit(f'{rel}: text not found:\n  {old[:160]}')
+        h = h.replace(old, new)
+    return h

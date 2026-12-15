@@ -461,6 +461,7 @@ p  { color: var(--text); }
   border-radius: var(--r);
 }
 .mobile-drawer .phone-block a { padding: 6px 0; border: 0; font-size: 16px; text-transform: none; letter-spacing: 0; }
+.mobile-drawer .phone-block a + .lbl { margin-top: 8px; }
 .mobile-drawer .phone-block .lbl { font-size: 11px; color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* spacer below fixed header */
@@ -530,14 +531,25 @@ main { padding-top: var(--header-h); }
   100% { box-shadow: 0 0 0 0 rgba(11,188,212,0); }
 }
 
-.hero h1 {
+/* Home hero: keyword H1 on top, the "Spotless Results. Every Time." tagline keeps the display size */
+.hero .hero-title {
+  color: #fff;
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin-bottom: 14px;
+}
+.hero .hero-tagline {
+  font-family: var(--font-display);
+  font-weight: 700;
   color: #fff;
   font-size: clamp(40px, 6vw, 72px);
   line-height: 1.05;
   letter-spacing: -0.025em;
   margin-bottom: 24px;
 }
-.hero h1 .accent { color: var(--teal); }
+.hero .hero-tagline .accent { color: var(--teal); }
 .hero-sub { font-size: clamp(17px, 1.5vw, 21px); color: rgba(255,255,255,0.7); max-width: 56ch; margin-bottom: 18px; line-height: 1.55; }
 .hero-body { color: rgba(255,255,255,0.6); max-width: 58ch; margin-bottom: 36px; line-height: 1.7; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -1578,3 +1590,7 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
 
 /* ---------- FORM HONEYPOT (Formspree _gotcha) ---------- */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- PHOTO NOTE (illustrative images until real job photos arrive) ---------- */
+.photo-note { font-size: 13px; color: var(--text-soft); margin-top: 10px; font-style: italic; }
+.page-hero .photo-note { color: rgba(255,255,255,0.75); }
