@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>D&amp;J share card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* 1200x630 Open Graph card. Rendered to JPG by render.cjs. No photos of work: brand graphic only. */
+  :root { --navy:#0A1628; --navy-mid:#142238; --teal:#0BBCD4; --teal-soft:#6FE3F4; --white:#fff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--white);
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(11,188,212,0.28), transparent 60%),
+      radial-gradient(700px 420px at 0% 100%, rgba(11,188,212,0.16), transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    position: relative;
+  }
+  .texture { position: absolute; inset: 0; background: url('../../images/waterbg.jpg') center/cover no-repeat; opacity: 0.08; mix-blend-mode: screen; }
+  .wrap { position: relative; height: 100%; padding: 56px 64px 0; display: flex; flex-direction: column; }
+  .logo { background: var(--white); border-radius: 14px; padding: 14px 20px; align-self: flex-start; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .logo img { display: block; width: 300px; height: auto; }
+  .eyebrow { margin-top: 40px; font-size: 20px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal-soft); }
+  h1 { margin-top: 12px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 66px; line-height: 1.04; letter-spacing: -0.02em; max-width: 1000px; }
+  h1 .accent { color: var(--teal); }
+  .phones { margin-top: auto; margin-bottom: 26px; display: flex; gap: 18px; }
+  .phone { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 12px 18px; }
+  .phone .r { font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-soft); }
+  .phone .n { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; margin-top: 2px; }
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--teal), #0996AB); }
+</style>
+</head>
+<body>
+  <div class="texture"></div>
+  <div class="wrap">
+    <div class="logo"><img src="../../images/logo.png" alt="D&amp;J Power Washing LLC &amp; More" width="400" height="124"></div>
+    <div class="eyebrow" id="eyebrow">Based in Saddle Brook. Serving all of NJ.</div>
+    <h1 id="title">Power Washing Across <span class="accent">All of New Jersey</span></h1>
+    <div class="phones">
+      <div class="phone"><div class="r">North Jersey</div><div class="n">(201) 917-8510</div></div>
+      <div class="phone"><div class="r">Central, Shore &amp; South</div><div class="n">(732) 766-6975</div></div>
+    </div>
+  </div>
+  <div class="strip"></div>
+  <script>
+    // ?title=...&accent=...&eyebrow=... lets one template render every card.
+    const q = new URLSearchParams(location.search);
+    if (q.get('title')) {
+      const t = document.getElementById('title');
+      t.textContent = q.get('title') + ' ';
+      if (q.get('accent')) { const s = document.createElement('span'); s.className = 'accent'; s.textContent = q.get('accent'); t.appendChild(s); }
+    }
+    if (q.get('eyebrow')) document.getElementById('eyebrow').textContent = q.get('eyebrow');
+  </script>
+</body>
+</html>

@@ -15,10 +15,14 @@
 
   <meta property="og:title" content="Power Washing Tips &amp; Advice | D&amp;J Power Washing Blog">
   <meta property="og:description" content="Seasonal exterior cleaning advice from a family-owned crew. Based in Saddle Brook. Serving all of New Jersey.">
-  <meta property="og:image" content="https://djpowerwashing.net/images/logo.png">
+  <meta property="og:image" content="https://djpowerwashing.net/images/og/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="D&amp;J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975.">
   <meta property="og:url" content="https://djpowerwashing.net/blog/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://djpowerwashing.net/images/og/og-default.jpg">
 
   <script type="application/ld+json">
   {
@@ -75,8 +79,8 @@
 
 <header class="site-header">
   <div class="container">
-    <a href="../index.html" class="site-logo" aria-label="D&J Power Washing — Saddle Brook NJ home">
-      <img src="../images/logo.png" alt="D&J Power Washing LLC & More — Saddle Brook NJ">
+    <a href="../index.html" class="site-logo" aria-label="D&J Power Washing, Saddle Brook NJ home">
+      <img width="480" height="273" src="../images/logoblack.png" alt="D&amp;J Power Washing LLC &amp; More">
     </a>
 
     <nav class="primary-nav" aria-label="Primary">
@@ -234,7 +238,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="../images/logowhite.png" alt="D&amp;J Power Washing LLC &amp; More" width="500" height="284" loading="lazy">
+        <img loading="lazy" width="500" height="284" src="../images/logowhite.png" alt="D&amp;J Power Washing LLC &amp; More">
         <p>Family-owned exterior cleaning since 2009. Based in Saddle Brook. Serving all of New Jersey.</p>
       </div>
 
@@ -278,7 +282,7 @@
 
     <div class="footer-bottom">
       <div>&copy; <span data-year>2026</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
-      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src="../images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a></div>
+      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img loading="lazy" width="150" height="37" src="../images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios"></a></div>
     </div>
   </div>
 </footer>
@@ -318,7 +322,7 @@
     var href = 'post.html?slug=' + slug;
     var imgName = post.image ? String(post.image).split('/').pop() : '';
     var thumb = imgName
-      ? '<a href="' + href + '" class="blog-thumb"><img src="../images/blog/' + escapeHtml(imgName) + '" alt="' + escapeHtml(post.title) + '" loading="lazy"></a>'
+      ? '<a href="' + href + '" class="blog-thumb"><img src="../images/blog/' + escapeHtml(imgName) + '" width="1408" height="768" alt="' + escapeHtml(post.title) + '" loading="lazy"></a>'
       : '<a href="' + href + '" class="blog-thumb placeholder" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' +
         '<path d="M12 2C7 8 4 12 4 16a8 8 0 0 0 16 0c0-4-3-8-8-14z"/>' +
@@ -340,7 +344,7 @@
     .then(function (data) {
       var posts = (data && Array.isArray(data.posts)) ? data.posts.slice() : [];
       if (!posts.length) {
-        list.innerHTML = '<div class="blog-empty">No posts yet — check back soon.</div>';
+        list.innerHTML = '<div class="blog-empty">No posts yet. Check back soon.</div>';
         return;
       }
       posts.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
@@ -353,7 +357,7 @@
       }
     })
     .catch(function (err) {
-      list.innerHTML = '<div class="blog-error">Sorry — we couldn\'t load posts right now. Please try again shortly.</div>';
+      list.innerHTML = '<div class="blog-error">Sorry, we couldn\'t load posts right now. Please try again shortly.</div>';
       if (window.console) console.error('Blog load failed:', err);
     });
 })();

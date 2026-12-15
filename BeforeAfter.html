@@ -15,174 +15,16 @@
 
   <meta property="og:title" content="Before &amp; After Power Washing | D&amp;J Power Washing">
   <meta property="og:description" content="Drag the sliders and see what a proper wash does. Based in Saddle Brook. Serving all of New Jersey.">
-  <meta property="og:image" content="https://djpowerwashing.net/images/after-driveway.jpg">
+  <meta property="og:image" content="https://djpowerwashing.net/images/og/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="D&amp;J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975.">
   <meta property="og:url" content="https://djpowerwashing.net/BeforeAfter.html">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://djpowerwashing.net/images/og/og-default.jpg">
 
 
-  <style>
-    /* ─── BEFORE/AFTER COMPARISON SLIDER (page-specific) ─── */
-    .ba-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-    .ba-grid .grid-wide { grid-column: 1 / -1; }
-    @media (max-width: 860px) {
-      .ba-grid { grid-template-columns: 1fr; gap: 20px; }
-      .ba-grid .grid-wide { grid-column: 1; }
-    }
-
-    .ba-tile {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-card), 0 -4px 24px rgba(11,188,212,0.10);
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow .3s var(--ease), transform .3s var(--ease);
-    }
-    .ba-tile:hover {
-      box-shadow: var(--shadow-hover), 0 -6px 32px rgba(11,188,212,0.22);
-      transform: translateY(-3px);
-    }
-    .ba-tile .ba-head {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .ba-tile .svc-badge {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal-dark);
-      background: var(--teal-light);
-      border: 1px solid rgba(11,188,212,0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .ba-tile .loc-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-soft);
-    }
-
-    .comparison {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      cursor: col-resize;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
-      background: #0A1628;
-    }
-    .grid-wide .comparison { aspect-ratio: 21 / 8; }
-    @media (max-width: 860px) {
-      .grid-wide .comparison { aspect-ratio: 16 / 10; }
-    }
-
-    .comparison img.ba-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-    .comparison img.ba-img-after { clip-path: inset(0 50% 0 0); }
-
-    .lbl {
-      position: absolute;
-      bottom: 14px;
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 6px 13px;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 10;
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.14);
-    }
-    .lbl-b {
-      left: 14px;
-      background: rgba(15,25,45,0.78);
-      color: rgba(255,255,255,0.88);
-    }
-    .lbl-a {
-      right: 14px;
-      background: rgba(11,188,212,0.92);
-      color: #fff;
-      border-color: rgba(255,255,255,0.3);
-    }
-
-    .handle {
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 50%;
-      width: 48px;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 20;
-      pointer-events: none;
-    }
-    .handle-track {
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      background: rgba(255,255,255,0.92);
-      box-shadow: 0 0 12px rgba(11,188,212,0.55);
-    }
-    .handle-knob {
-      position: relative;
-      z-index: 2;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 0 4px rgba(11,188,212,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid rgba(255,255,255,0.85);
-    }
-    .handle-icon {
-      font-size: 14px;
-      letter-spacing: -3px;
-      color: var(--navy);
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .ba-foot {
-      padding: 14px 22px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--text-soft);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .ba-foot-icon { color: var(--teal); flex-shrink: 0; font-size: 16px; }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -239,8 +81,8 @@
 <!-- ========== HEADER ========== -->
 <header class="site-header">
   <div class="container">
-    <a href="index.html" class="site-logo" aria-label="D&J Power Washing — Saddle Brook NJ home">
-      <img src="images/logoblack.png" alt="D&J Power Washing LLC & More — Saddle Brook NJ">
+    <a href="index.html" class="site-logo" aria-label="D&J Power Washing, Saddle Brook NJ home">
+      <img width="480" height="273" src="images/logoblack.png" alt="D&amp;J Power Washing LLC &amp; More">
     </a>
     <nav class="primary-nav" aria-label="Primary">
       <div class="nav-item">
@@ -351,7 +193,7 @@
 </section>
 
 <section class="container">
-  <div class="stats reveal-up" style="margin-top:-60px">
+  <div class="stats reveal-up u-mt-neg60">
     <div class="stat"><div class="num">800+</div><div class="lbl">Jobs Completed</div></div>
     <div class="stat"><div class="num">15+</div><div class="lbl">Years in Business</div></div>
     <div class="stat"><div class="num">5.0★</div><div class="lbl">Google Rated</div></div>
@@ -376,8 +218,8 @@
           <span class="svc-badge">Soft House Wash</span>
         </div>
         <div class="comparison" data-slider>
-          <img class="ba-img ba-img-before" src="images/before-vinyl-siding.jpg" alt="Dirty vinyl siding with algae and mold streaks before a soft house wash" loading="lazy">
-          <img class="ba-img ba-img-after" src="images/after-vinyl-siding.jpg" alt="Clean white vinyl siding after a soft house wash" loading="lazy">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-before" src="images/before-vinyl-siding.jpg" alt="Dirty vinyl siding with algae and mold streaks before a soft house wash">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-after" src="images/after-vinyl-siding.jpg" alt="Clean white vinyl siding after a soft house wash">
           <span class="lbl lbl-b">Before</span>
           <span class="lbl lbl-a">After</span>
           <div class="handle" data-handle>
@@ -397,8 +239,8 @@
           <span class="svc-badge">Driveway &amp; Patio Cleaning</span>
         </div>
         <div class="comparison" data-slider>
-          <img class="ba-img ba-img-before" src="images/before-driveway.jpg" alt="Stained concrete driveway with oil spots before pressure washing" loading="lazy">
-          <img class="ba-img ba-img-after" src="images/after-driveway.jpg" alt="Clean concrete driveway after pressure washing" loading="lazy">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-before" src="images/before-driveway.jpg" alt="Stained concrete driveway with oil spots before pressure washing">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-after" src="images/after-driveway.jpg" alt="Clean concrete driveway after pressure washing">
           <span class="lbl lbl-b">Before</span>
           <span class="lbl lbl-a">After</span>
           <div class="handle" data-handle>
@@ -418,8 +260,8 @@
           <span class="svc-badge">Deck &amp; Wood Cleaning</span>
         </div>
         <div class="comparison" data-slider>
-          <img class="ba-img ba-img-before" src="images/before-deck.jpg" alt="Weathered gray wood deck with algae before cleaning" loading="lazy">
-          <img class="ba-img ba-img-after" src="images/after-deck.jpg" alt="Wood deck after cleaning" loading="lazy">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-before" src="images/before-deck.jpg" alt="Weathered gray wood deck with algae before cleaning">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-after" src="images/after-deck.jpg" alt="Wood deck after cleaning">
           <span class="lbl lbl-b">Before</span>
           <span class="lbl lbl-a">After</span>
           <div class="handle" data-handle>
@@ -429,7 +271,7 @@
         </div>
         <div class="ba-foot">
           <span class="ba-foot-icon">↔</span>
-          Gray UV-oxidized deck restored — algae, mold &amp; weathering removed
+          Gray UV-oxidized deck restored: algae, mold &amp; weathering removed
         </div>
       </div>
 
@@ -439,8 +281,8 @@
           <span class="svc-badge">Gutter Cleaning</span>
         </div>
         <div class="comparison" data-slider>
-          <img class="ba-img ba-img-before" src="images/before-gutters.jpg" alt="Clogged gutter full of debris before cleaning" loading="lazy">
-          <img class="ba-img ba-img-after" src="images/after-gutters.jpg" alt="Clean gutter after service" loading="lazy">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-before" src="images/before-gutters.jpg" alt="Clogged gutter full of debris before cleaning">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-after" src="images/after-gutters.jpg" alt="Clean gutter after service">
           <span class="lbl lbl-b">Before</span>
           <span class="lbl lbl-a">After</span>
           <div class="handle" data-handle>
@@ -450,7 +292,7 @@
         </div>
         <div class="ba-foot">
           <span class="ba-foot-icon">↔</span>
-          Leaves, debris &amp; buildup removed — proper drainage restored
+          Leaves, debris &amp; buildup removed. Proper drainage restored
         </div>
       </div>
 
@@ -460,8 +302,8 @@
           <span class="svc-badge">Commercial Building Wash</span>
         </div>
         <div class="comparison" data-slider>
-          <img class="ba-img ba-img-before" src="images/before-commercial.jpg" alt="Dirty commercial building facade before power washing" loading="lazy">
-          <img class="ba-img ba-img-after" src="images/after-commercial.jpg" alt="Clean commercial building after power washing" loading="lazy">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-before" src="images/before-commercial.jpg" alt="Dirty commercial building facade before power washing">
+          <img loading="lazy" width="1376" height="768" class="ba-img ba-img-after" src="images/after-commercial.jpg" alt="Clean commercial building after power washing">
           <span class="lbl lbl-b">Before</span>
           <span class="lbl lbl-a">After</span>
           <div class="handle" data-handle>
@@ -471,7 +313,7 @@
         </div>
         <div class="ba-foot">
           <span class="ba-foot-icon">↔</span>
-          Commercial facade, entry surround &amp; signage base — roof runoff streaks &amp; algae fully eliminated
+          Commercial facade, entry surround &amp; signage base. Roof runoff streaks &amp; algae fully eliminated
         </div>
       </div>
 
@@ -499,7 +341,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="images/logowhite.png" alt="D&amp;J Power Washing LLC &amp; More" width="500" height="284" loading="lazy">
+        <img loading="lazy" width="500" height="284" src="images/logowhite.png" alt="D&amp;J Power Washing LLC &amp; More">
         <p>Family-owned exterior cleaning since 2009. Based in Saddle Brook. Serving all of New Jersey.</p>
       </div>
 
@@ -543,7 +385,7 @@
 
     <div class="footer-bottom">
       <div>&copy; <span data-year>2026</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
-      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src="images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a></div>
+      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img loading="lazy" width="150" height="37" src="images/verifiedsecured.png" alt="Verified &amp; Secured by Live Web Studios"></a></div>
     </div>
   </div>
 </footer>
