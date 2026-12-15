@@ -1,3 +1,4 @@
+import { derivedSet } from './images';
 // Blog posts from _content/posts.json (Decap CMS writes this file). Ported from the static
 // site's scripts/build.mjs so titles, descriptions, schema and markup stay the same.
 import fs from 'node:fs';
@@ -80,12 +81,16 @@ marked.use({ walkTokens(t) { if (t.type === 'heading' && (t as { depth: number }
 
 // Blog card (index list and "More From the Blog"); `from` is the page folder depth: posts and the
 // index both live in blog/, so links are bare file names.
+// Session 3: srcset from public/images/derived/ (the original stays the src).
+const POST_SIZES = '(min-width: 780px) 720px, calc(100vw - 40px)';
+const cardSet = (name: string, w: number) => { const set = derivedSet(`../images/blog/${name}`, w); return set ? ` srcset="${set}" sizes="(min-width: 1360px) 395px, (min-width: 981px) 29vw, (min-width: 641px) 46vw, calc(100vw - 64px)"` : ''; };
+
 export function card(p: Post, h = 'h3') {
   const href = `${p.slug}.html`;
   const name = imgName(p);
   const size = name && blogImg(name);
   const thumb = name && size
-    ? `<a href="${href}" class="blog-thumb" tabindex="-1" aria-hidden="true"><img src="../images/blog/${esc(name)}" width="${size.w}" height="${size.h}" alt="${esc(p.image_alt || p.title)}" loading="lazy"></a>`
+    ? `<a href="${href}" class="blog-thumb" tabindex="-1" aria-hidden="true"><img src="../images/blog/${esc(name)}"${cardSet(name, size.w)} width="${size.w}" height="${size.h}" alt="${esc(p.image_alt || p.title)}" loading="lazy"></a>`
     : `<a href="${href}" class="blog-thumb placeholder" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C7 8 4 12 4 16a8 8 0 0 0 16 0c0-4-3-8-8-14z"/></svg></a>`;
   return `      <article class="blog-card">
         ${thumb}
@@ -113,7 +118,7 @@ export function postPage(p: Post): { rec: PageRecord; html: string } {
   const name = imgName(p);
   const size = name && blogImg(name);
   if (name && !size) warn(`${p.slug}: image ${name} not found in public/images/blog`);
-  const img = name && size ? { src: `../images/blog/${name}`, abs: `${SITE}images/blog/${encodeURI(name)}`, ...size } : null;
+  const img = name && size ? { src: `../images/blog/${name}`, abs: `${SITE}images/blog/${encodeURI(name)}`, ...size, set: derivedSet(`../images/blog/${name}`, size.w) } : null;
   const ogImg = img || { abs: `${SITE}images/og/og-default.jpg`, w: 1200, h: 630 };
   const alt = p.image_alt || p.title;
   const published = new Date(p.date);
@@ -169,7 +174,9 @@ export function postPage(p: Post): { rec: PageRecord; html: string } {
         },
       ],
     }],
-    preload: img ? [`images/blog/${name}`] : [],
+    // Session 3: with derived copies the hero is preloaded responsively (imagesrcset), else as before.
+    preload: img && !img.set ? [`images/blog/${name}`] : [],
+    preloadSets: img && img.set ? [{ href: img.src, srcset: img.set, sizes: POST_SIZES }] : [],
     headExtra: [], bodyClass: null, phone: 'north', scripts: [],
   };
 
@@ -181,7 +188,7 @@ export function postPage(p: Post): { rec: PageRecord; html: string } {
       <nav class="crumbs crumbs-light" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Blog</a> <span class="sep">/</span> <span aria-current="page">${esc(p.title)}</span></nav>
       <article class="post-article">
         ${img
-          ? `<div class="post-hero"><img src="${img.src}" width="${img.w}" height="${img.h}" alt="${esc(alt)}" fetchpriority="high"></div>`
+          ? `<div class="post-hero"><img src="${img.src}"${img.set ? ` srcset="${img.set}" sizes="${POST_SIZES}"` : ''} width="${img.w}" height="${img.h}" alt="${esc(alt)}" fetchpriority="high"></div>`
           : '<div class="post-hero placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C7 8 4 12 4 16a8 8 0 0 0 16 0c0-4-3-8-8-14z"/></svg></div>'}
         <div class="post-meta">
           ${p.category ? `<span class="blog-cat">${esc(p.category)}</span>` : ''}

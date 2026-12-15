@@ -10,6 +10,7 @@ export interface PageRecord {
   meta: Array<{ property?: string; name?: string; content: string }>;
   jsonld: unknown[];
   preload: string[];
+  preloadSets?: Array<{ href: string; srcset: string; sizes: string }>;   // responsive preloads, page-relative (Session 3)
   headExtra: Array<{ meta?: string; script?: string; content?: string }>;
   bodyClass: string | null;
   phone: 'north' | 'south';
@@ -42,5 +43,5 @@ export function pathsIn(folder: string, types?: string[]) {
 
 // Split a fragment at its <!--ASTRO:Name--> placeholders: [html, 'Name', html, 'Name', html, ...]
 export function splitFragment(html: string): string[] {
-  return html.split(/<!--ASTRO:([A-Za-z]+)-->/);
+  return html.split(/<!--ASTRO:([A-Za-z0-9]+)-->/);
 }

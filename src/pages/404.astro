@@ -13,23 +13,28 @@ const rec: PageRecord = {
 ---
 <BaseLayout rec={rec}>
 
-<section class="page-hero">
-  <div class="container">
-    <div class="crumbs"><a href="index.html">Home</a> <span class="sep">/</span> <span>Page Not Found</span></div>
-    <h1>We Couldn't Find That Page</h1>
-    <p class="lead">The link may be old, or the address may have a typo. These will get you where you're going.</p>
+<section class="page-hero ph">
+  <span class="ph-circle" aria-hidden="true"></span>
+  <div class="container ph-grid">
+    <div class="ph-text">
+      <div class="crumbs"><a href="index.html">Home</a> <span class="sep">/</span> <span>Page Not Found</span></div>
+      <h1>We Couldn't Find That Page</h1>
+      <p class="lead">The link may be old, or the address may have a typo. These will get you where you're going.</p>
+    </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section nf">
   <div class="container">
-    <div class="hero-cta">
-      <a href="index.html" class="btn btn-primary">Go to the Home Page <span class="arrow">&rarr;</span></a>
-      <a href="services.html" class="btn btn-secondary">See All 12 Services</a>
-      <a href="service-areas.html" class="btn btn-secondary">See Our Service Areas</a>
-      <a href="contact.html" class="btn btn-secondary">Get a Free Estimate</a>
+    <div class="nf-card">
+      <div class="nf-links">
+        <a href="index.html" class="btn btn-primary">Go to the Home Page <span class="arrow">&rarr;</span></a>
+        <a href="services.html" class="btn btn-secondary">See All 12 Services</a>
+        <a href="service-areas.html" class="btn btn-secondary">See Our Service Areas</a>
+        <a href="contact.html" class="btn btn-secondary">Get a Free Estimate</a>
+      </div>
+      <p>Or call us. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
     </div>
-    <p>Or call us. North Jersey: <a href="tel:2019178510">(201) 917-8510</a>. Central Jersey, the Shore and South Jersey: <a href="tel:7327666975">(732) 766-6975</a>.</p>
   </div>
 </section>
 
