@@ -74,7 +74,8 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 90;
+      const offset = (header ? header.offsetHeight : 90) + 16; // clear the fixed header
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
