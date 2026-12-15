@@ -33,7 +33,7 @@ REFRESH = {
        "That's when siding, decks, outdoor showers and walkways need a wash. Tell us your rental dates and we'll "
        'set the job before your first guests.'])],
     'towns_full_intro': ('That\'s the short list. Ocean County has 33 municipalities in all, and we cover every one. '
-                         'This is the full list from the U.S. Census Bureau.'),
+                         'This is the full list from the U.S. Census Bureau. Toms River and Point Pleasant Beach have their own pages.'),
     'faq_h2': 'Questions We Hear in Ocean County',
     'faq': [
         ('Which number should I call from Ocean County?',

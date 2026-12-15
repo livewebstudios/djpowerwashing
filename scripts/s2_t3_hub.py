@@ -13,7 +13,7 @@ the region phone. Re-run after new county pages ship (Session 3) and they become
 import json
 import os
 import re
-from sitelib import (ROOT, REGIONS, PHONES, read, write, county_exists, county_page, sub_once)
+from sitelib import (ROOT, REGIONS, PHONES, OTHER_TOWNS, read, write, county_exists, county_page, region_of, sub_once)
 
 REL = 'service-areas.html'
 MAP = json.load(open(os.path.join(ROOT, 'scripts/data/nj-counties.json'), encoding='utf-8'))
@@ -150,6 +150,38 @@ def county_card(c, rid, phone):
       </div>'''
 
 
+def other_towns_section():
+    """Session 4: every town page outside Bergen, grouped by region, each card naming its county and crew."""
+    order = {c: i for i, r in enumerate(REGIONS) for c in r[3]}
+    towns = sorted(OTHER_TOWNS, key=lambda t: (order[t[2]], t[2], t[1]))
+    cards = []
+    for slug, town, county in towns:
+        rid, rname, phone = region_of(county)
+        num = PHONES[phone][1]
+        crew = 'North Jersey crew' if phone == '201' else f'{rname} on the 732 line'
+        cards.append(f'''      <a href="service-areas/{slug}.html" class="area-card">
+        <div class="pin">{PIN}</div>
+        <h3>{town}, NJ</h3>
+        <p>{county} County. {crew}, {num}.</p>
+        <span class="more">See {town} &rarr;</span>
+      </a>''')
+    return f'''<section class="section alt" id="town-pages">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Town Pages &middot; Beyond Bergen</span>
+      <h2>More New Jersey Towns With Their Own Page</h2>
+      <p class="lead">These towns have a page of their own, with local conditions and the crew that covers them. Every other town is on its county page.</p>
+    </div>
+
+    <div class="area-card-grid">
+
+{chr(10).join(cards)}
+
+    </div>
+  </div>
+</section>'''
+
+
 def region_section(i, rid, name, phone, counties):
     tel, num, label = PHONES[phone]
     other = PHONES['201' if phone == '732' else '732']
@@ -217,7 +249,9 @@ def main():
 
 {towns}
 
-<section class="section alt">
+{other_towns_section()}
+
+<section class="section">
   <div class="container">
     <div class="cta-banner">
       <div>

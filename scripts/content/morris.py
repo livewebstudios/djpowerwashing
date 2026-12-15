@@ -81,7 +81,7 @@ PAGE = {
 
     'towns_h2': 'Towns We Serve in Morris County',
     'towns_intro': ('Morris County has 39 municipalities, and we cover all of them. This is the full list from the '
-                    'U.S. Census Bureau, which matches the county\'s own count.'),
+                    'U.S. Census Bureau, which matches the county\'s own count. Morristown has its own page.'),
     'municipalities': [
         'Boonton Town', 'Boonton Township', 'Butler Borough', 'Chatham Borough', 'Chatham Township',
         'Chester Borough', 'Chester Township', 'Denville Township', 'Dover Town', 'East Hanover Township',
@@ -93,7 +93,7 @@ PAGE = {
         'Rockaway Borough', 'Rockaway Township', 'Roxbury Township', 'Victory Gardens Borough',
         'Washington Township', 'Wharton Borough',
     ],
-    'town_links': {},
+    'town_links': {'Morristown Town': 'service-areas/morristown-nj.html'},
 
     'aside': ('Free Morris County Estimate',
               'Tell us your town and what needs cleaning. Our North Jersey crew will set up a free on-site estimate.'),

@@ -86,7 +86,7 @@ PAGE = {
 
     'towns_h2': 'Towns We Serve in Monmouth County',
     'towns_intro': ('Monmouth County has 53 municipalities, and we cover every one of them. This is the full list '
-                    'from the U.S. Census Bureau, which matches the county\'s own count. Union Beach has its own page.'),
+                    'from the U.S. Census Bureau, which matches the county\'s own count. Union Beach, Red Bank and Freehold Borough have their own pages.'),
     'municipalities': [
         'Aberdeen Township', 'Allenhurst Borough', 'Allentown Borough', 'Asbury Park City', 'Atlantic Highlands Borough',
         'Avon-by-the-Sea Borough', 'Belmar Borough', 'Bradley Beach Borough', 'Brielle Borough', 'Colts Neck Township',
@@ -100,7 +100,7 @@ PAGE = {
         'Shrewsbury Township', 'Spring Lake Borough', 'Spring Lake Heights Borough', 'Tinton Falls Borough',
         'Union Beach Borough', 'Upper Freehold Township', 'Wall Township', 'West Long Branch Borough',
     ],
-    'town_links': {'Union Beach Borough': 'service-areas/union-beach-nj.html'},
+    'town_links': {'Union Beach Borough': 'service-areas/union-beach-nj.html', 'Red Bank Borough': 'service-areas/red-bank-nj.html', 'Freehold Borough': 'service-areas/freehold-nj.html'},
 
     'aside': ('Free Monmouth County Estimate',
               'Tell us your town and what needs cleaning. The Shore crew will set up a free on-site estimate.'),

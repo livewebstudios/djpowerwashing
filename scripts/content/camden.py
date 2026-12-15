@@ -85,8 +85,8 @@ PAGE = {
 
     'towns_h2': 'Towns We Serve in Camden County',
     'towns_intro': ('Camden County has 36 municipalities, and we cover all 36. This is the full list from the U.S. '
-                    'Census Bureau.'),
-    'town_links': {},
+                    'Census Bureau. Cherry Hill and Haddonfield have their own pages.'),
+    'town_links': {'Cherry Hill Township': 'service-areas/cherry-hill-nj.html', 'Haddonfield Borough': 'service-areas/haddonfield-nj.html'},
 
     'aside': ('Free Camden County Estimate',
               'House, rowhome or storefront. Tell us the town and we\'ll set up a free on-site estimate.'),

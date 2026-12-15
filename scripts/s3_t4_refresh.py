@@ -26,7 +26,7 @@ import os
 import re
 import subprocess
 import sys
-from sitelib import ROOT, PHONES, BERGEN_TOWNS, write, county_href, link, phone_732_first
+from sitelib import ROOT, PHONES, BERGEN_TOWNS, OTHER_TOWNS, write, county_href, link, phone_732_first
 
 BASE = '8792903'  # Session 2's last commit: the pages exactly as they ranked going into Session 3
 CONTENT = os.path.join(ROOT, 'scripts', 'content', 'refresh')
@@ -81,7 +81,9 @@ def refresh(name):
     h = once(r'([ \t]*<h2>Our Power Washing Services Across)', lambda m: cond + m.group(1), h, 'conditions')
 
     # 3. full municipality list (Census 2024 Gazetteer), in columns
+    # Session 4: link every town that has its own page (Bergen's 13, plus the new towns in this county)
     towns_by_name = {n: slug for slug, n in BERGEN_TOWNS} if name == 'bergen' else {}
+    towns_by_name.update({n: slug for slug, n, c in OTHER_TOWNS if c == county})
     items = []
     for m in MUNIS[county]:
         short = re.sub(r' (Borough|Township|City|Town|Village)$', '', m)

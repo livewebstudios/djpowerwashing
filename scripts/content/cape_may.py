@@ -75,8 +75,8 @@ PAGE = {
 
     'towns_h2': 'Towns We Serve in Cape May County',
     'towns_intro': ('Cape May County has 16 municipalities, and we cover all of them. This is the full list from the '
-                    'U.S. Census Bureau.'),
-    'town_links': {},
+                    'U.S. Census Bureau. Ocean City has its own page.'),
+    'town_links': {'Ocean City': 'service-areas/ocean-city-nj.html'},
     'towns_after': [
         'Cape May Court House has been the county seat since 1745. The crew comes to you, wherever you are in the county.',
     ],

@@ -33,7 +33,7 @@ REFRESH = {
        '2,000 acres of woods. Houses near the parks live under big trees, with the green siding and full gutters '
        'that come with them.'])],
     'towns_full_intro': ('Union County has 21 municipalities, and we cover all of them. Here is the full list from the '
-                         'U.S. Census Bureau.'),
+                         'U.S. Census Bureau. Westfield and Summit have their own pages.'),
     'faq_h2': 'Questions We Hear in Union County',
     'faq': [
         ('Is Union Beach in Union County?',

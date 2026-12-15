@@ -80,8 +80,8 @@ PAGE = {
 
     'towns_h2': 'Towns We Serve in Mercer County',
     'towns_intro': ('Mercer County has 12 municipalities, and we cover all of them. This is the full list from the '
-                    'U.S. Census Bureau.'),
-    'town_links': {},
+                    'U.S. Census Bureau. Princeton has its own page.'),
+    'town_links': {'Princeton': 'service-areas/princeton-nj.html'},
     'towns_after': ["Trenton is the county seat and the state capital. Washington's army crossed the Delaware and beat the Hessians at Trenton on December 26, 1776, the city notes. A lot of history, and a lot of old walls."],
 
     'aside': ('Free Mercer County Estimate',

@@ -32,7 +32,7 @@ REFRESH = {
        'Road film settles on facades and awnings. <a href="../services/awning-cleaning.html">Awning cleaning</a> '
        'and a sidewalk wash keep the entrance looking open for business.'])],
     'towns_full_intro': ('Essex County has 22 municipalities, and we cover every one. Here is the full list from the '
-                         'U.S. Census Bureau, with each name the way the Census writes it.'),
+                         'U.S. Census Bureau, with each name the way the Census writes it. Montclair has its own page.'),
     'faq_h2': 'Questions We Hear in Essex County',
     'faq': [
         ('Can you clean an older house with wood trim and original details?',
