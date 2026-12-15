@@ -324,9 +324,5 @@
   ],
   "bodyClass": "page-home",
   "phone": "north",
-  "scripts": [
-    {
-      "src": "assets/js/hero-animation.js"
-    }
-  ]
+  "scripts": []
 }

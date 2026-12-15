@@ -190,172 +190,7 @@ p  { color: var(--text); }
 
 /* ---------- HEADER / NAV / MOBILE MENU: moved to home-base.css (Session 2) ---------- */
 
-/* ---------- HERO ---------- */
-.hero {
-  position: relative;
-  background:
-    linear-gradient(135deg, rgba(6,14,28,0.92) 0%, rgba(10,22,40,0.93) 65%, rgba(14,32,58,0.91) 100%),
-    url('../../images/bluebg.jpg') center/cover no-repeat;
-  color: var(--white);
-  padding: 72px 0 100px;
-  overflow: hidden;
-  isolation: isolate;
-}
-@media (max-width: 767px) { .hero { padding: 40px 0 60px; } }
-.hero::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle at 18% 22%, rgba(11,188,212,0.18), transparent 45%),
-    radial-gradient(circle at 82% 78%, rgba(255,107,43,0.12), transparent 50%);
-  z-index: -1;
-}
-.hero::after {
-  content: "";
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  z-index: -1;
-}
-.hero .container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 56px;
-  align-items: center;
-}
-@media (min-width: 1024px) {
-  .hero .container { grid-template-columns: 1.15fr 1fr; gap: 72px; }
-}
-
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 16px;
-  background: rgba(11,188,212,0.12);
-  border: 1px solid rgba(11,188,212,0.28);
-  color: var(--teal-soft);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  margin-bottom: 28px;
-}
-.hero-eyebrow .pulse {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
-  box-shadow: 0 0 0 0 rgba(11,188,212,0.6);
-  animation: pulse 1.8s infinite;
-}
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(11,188,212,0.55); }
-  70%  { box-shadow: 0 0 0 12px rgba(11,188,212,0); }
-  100% { box-shadow: 0 0 0 0 rgba(11,188,212,0); }
-}
-
-/* Home hero: keyword H1 on top, the "Spotless Results. Every Time." tagline keeps the display size */
-.hero .hero-title {
-  color: var(--white);
-  font-size: clamp(20px, 2.1vw, 26px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  margin-bottom: 14px;
-}
-.hero .hero-tagline {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--white);
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin-bottom: 24px;
-}
-.hero .hero-tagline .accent { color: var(--teal); }
-.hero-sub { font-size: clamp(17px, 1.5vw, 21px); color: rgba(255,255,255,0.7); max-width: 56ch; margin-bottom: 18px; line-height: 1.55; }
-.hero-body { color: rgba(255,255,255,0.6); max-width: 58ch; margin-bottom: 36px; line-height: 1.7; }
-.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
-.hero-reviews {
-  display: inline-block;
-  margin-bottom: 36px;
-  transition: transform .3s var(--ease), filter .3s var(--ease);
-}
-.hero-reviews img {
-  display: block;
-  width: 190px;
-  height: auto;
-  filter: drop-shadow(0 8px 22px rgba(0,0,0,0.4));
-}
-.hero-reviews:hover { transform: translateY(-3px); }
-.hero-reviews:hover img { filter: drop-shadow(0 14px 28px rgba(0,0,0,0.5)) brightness(1.05); }
-.hero-trust {
-  display: flex; flex-wrap: wrap; gap: 22px 28px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-}
-.hero-trust li {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 13px; color: rgba(255,255,255,0.7);
-  font-weight: 500;
-}
-.hero-trust svg { color: var(--teal); width: 18px; height: 18px; flex-shrink: 0; }
-
-/* hero visual */
-.hero-visual {
-  position: relative;
-  border-radius: var(--r-lg);
-  aspect-ratio: 4/5;
-  background: linear-gradient(155deg, var(--navy-soft) 0%, var(--navy) 100%);
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
-}
-@media (min-width: 1024px) { .hero-visual { aspect-ratio: 5/6; } }
-.hero-visual .reveal {
-  position: absolute; inset: 0;
-  background-size: cover; background-position: center;
-}
-.hero-visual .layer-before {
-  background-image: url('../../images/before-vinyl-siding.jpg');
-  filter: brightness(0.85);
-}
-.hero-visual .layer-after {
-  background-image: url('../../images/after-vinyl-siding.jpg');
-  clip-path: inset(0 0 0 var(--reveal, 50%));
-  animation: revealSweep 6s var(--ease) infinite alternate;
-}
-@keyframes revealSweep {
-  0%   { clip-path: inset(0 0 0 90%); }
-  100% { clip-path: inset(0 0 0 12%); }
-}
-.hero-visual .label {
-  position: absolute;
-  top: 18px;
-  padding: 8px 14px;
-  background: rgba(10,22,40,0.7);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 999px;
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.hero-visual .label.before { left: 18px; color: rgba(255,255,255,0.7); }
-.hero-visual .label.after { right: 18px; color: var(--teal-soft); border-color: rgba(11,188,212,0.5); }
-.hero-visual .meta {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 24px;
-  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
-  color: var(--white);
-}
-.hero-visual .meta .where {
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--teal-soft); margin-bottom: 6px;
-}
-.hero-visual .meta .what { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+/* ---------- HERO: the Session 1 dark hero, its canvas and its sweeping before/after visual were retired (Sessions 2 and 4) ---------- */
 
 /* ---------- STATS BAR ---------- */
 .stats {
@@ -611,8 +446,7 @@ p  { color: var(--text); }
 .cta-banner {
   position: relative;
   background:
-    linear-gradient(135deg, rgba(6,14,28,0.92) 0%, rgba(14,30,58,0.93) 100%),
-    url('../../images/bluebg.jpg') center/cover no-repeat;
+    linear-gradient(135deg, rgba(6,14,28,0.92) 0%, rgba(14,30,58,0.93) 100%);
   border-radius: var(--r-lg);
   padding: 64px 48px;
   color: var(--white);
@@ -860,8 +694,7 @@ p  { color: var(--text); }
 /* ---------- INNER PAGE HEADER (page hero, light) ---------- */
 .page-hero {
   background:
-    linear-gradient(160deg, rgba(6,14,28,0.92) 0%, rgba(14,32,62,0.93) 100%),
-    url('../../images/bluebg.jpg') center/cover no-repeat;
+    linear-gradient(160deg, rgba(6,14,28,0.92) 0%, rgba(14,32,62,0.93) 100%);
   color: var(--white);
   padding: 96px 0 80px;
   position: relative;
@@ -1025,7 +858,6 @@ a[href^="tel:"], a[href^="mailto:"] {
 /* ---------- AMBIENT TEAL GLOW ---------- */
 
 /* Dark sections — subtle radial teal glow at top-center */
-.hero,
 .page-hero,
 .cta-banner,
 .section.navy,
@@ -1033,10 +865,9 @@ a[href^="tel:"], a[href^="mailto:"] {
   position: relative;
   isolation: isolate;
 }
-.hero::before, .page-hero::before, .cta-banner::before {
+.page-hero::before, .cta-banner::before {
   /* keep existing decorative ::before — handled per component above */
 }
-.hero .glow-top,
 .page-hero .glow-top,
 .cta-banner .glow-top,
 .section.navy .glow-top,
@@ -1118,27 +949,6 @@ a[href^="tel:"], a[href^="mailto:"] {
     transition-delay: 0s !important;
   }
   .reveal-up, .blog-card, .post-article { opacity: 1 !important; transform: none !important; }
-}
-
-/* ---------- WATER BACKGROUND (Home + About) ---------- */
-body.page-home,
-body.page-about {
-  background:
-    linear-gradient(rgba(247, 249, 252, 0.78), rgba(247, 249, 252, 0.78)),
-    url('../../images/waterbg.jpg') center center / cover no-repeat fixed;
-}
-body.page-home .section:not(.alt):not(.navy):not(.white),
-body.page-about .section:not(.alt):not(.navy):not(.white) {
-  background: transparent;
-}
-@media (max-width: 767px) {
-  /* iOS does not support background-attachment: fixed reliably */
-  body.page-home,
-  body.page-about {
-    background:
-      linear-gradient(rgba(247, 249, 252, 0.78), rgba(247, 249, 252, 0.78)),
-      url('../../images/waterbg.jpg') center center / cover no-repeat scroll;
-  }
 }
 
 /* ---------- BLOG ---------- */
@@ -1461,7 +1271,6 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
 
 /* Focus rings on dark sections use the bright teal (7.9:1 on navy) */
 .site-footer :focus-visible,
-.hero :focus-visible,
 .page-hero :focus-visible,
 .cta-banner :focus-visible,
 .mobile-drawer :focus-visible { outline-color: var(--teal); }
@@ -1507,7 +1316,7 @@ main .answer a {
 main p a:not(.btn):not(.btn-link):hover,
 main .feature-list li a:hover,
 main .answer a:hover { color: var(--navy); }
-.hero p a, .page-hero p a, .cta-banner p a, .section.navy p a { color: var(--teal) !important; }
+.page-hero p a, .cta-banner p a, .section.navy p a { color: var(--teal) !important; }
 
 /* ---------- UI/UX PRO MAX FOLLOW-UPS (Session 1 QA) ---------- */
 .skip-link {

@@ -4,6 +4,8 @@
 // site root. It is the only page with a base element (see Session 1 OPEN_QUESTIONS).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { PageRecord } from '../lib/pages';
+import Waterline from '../components/Waterline.astro';
+import { illCard } from '../lib/media';
 const rec: PageRecord = {
   path: '404.html', type: '404', title: 'Page Not Found | D&J Power Washing',
   description: 'That page is not on the D&J Power Washing site. Head to the home page, our services, the service areas or the contact page.',
@@ -13,7 +15,7 @@ const rec: PageRecord = {
 ---
 <BaseLayout rec={rec}>
 
-<section class="page-hero ph">
+<section class="band page-hero ph sf-sky ph-has-ill">
   <span class="ph-circle" aria-hidden="true"></span>
   <div class="container ph-grid">
     <div class="ph-text">
@@ -21,10 +23,11 @@ const rec: PageRecord = {
       <h1>We Couldn't Find That Page</h1>
       <p class="lead">The link may be old, or the address may have a typo. These will get you where you're going.</p>
     </div>
+    <div class="ph-ill"><Fragment set:html={illCard('', 'ill-equipment', { sizes: '(min-width: 900px) 440px, 1px' })} /></div>
   </div>
 </section>
 
-<section class="section nf">
+<section class="band section nf nf-band sf-white wl wl-1"><Waterline variant={0} />
   <div class="container">
     <div class="nf-card">
       <div class="nf-links">

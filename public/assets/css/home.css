@@ -3,7 +3,7 @@
    Loaded on Home only, after main.css and home-base.css.
    ===================================================================== */
 
-body.page-home { background: var(--page-sky) no-repeat, var(--white); }
+body.page-home { background: linear-gradient(180deg, var(--sky-pale) 0, var(--white) 900px) no-repeat, var(--white); }   /* media and motion pass: stronger sky at the top */
 body.page-home main { position: relative; z-index: 0; }
 body.page-home .site-footer { margin-top: 0; }
 
@@ -362,10 +362,7 @@ html.season-over .svc-card .tag-after { display: inline-flex; }
 .cta-phones a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
 .cta-phones .phone-region { font: 700 10.5px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--on-cta-label); }
 .cta-btn { flex: none; border-radius: 14px; }
-@media (prefers-reduced-motion: no-preference) {
-  .hb-cta::after { animation: hb-float 14s ease-in-out infinite alternate; }
-}
-@keyframes hb-float { from { transform: translate(0, 0); } to { transform: translate(-46px, 34px); } }
+/* The circle in the CTA card no longer floats: nothing loops (media and motion pass). */
 
 /* =====================================================================
    DOCKED QUOTE BAR (desktop) and BOTTOM BAR (phones)
@@ -428,6 +425,50 @@ html.season-over .svc-card .tag-after { display: inline-flex; }
 .call-sheet small { display: block; font: 700 11px/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); }
 @media (min-width: 1024px) { .hb-mbar { display: none; } }
 html:not(.js) .hb-dock, html:not(.js) .hb-mbar { display: none; }
+
+/* =====================================================================
+   MEDIA AND MOTION PASS: Home on the five surfaces (section 7)
+   Why white, stats cobalt, services wash, How It Works sky, Before &
+   After deep, service areas sky, reviews white, CTA wash. A waterline
+   between every two. Markup and words as built.
+   ===================================================================== */
+:root { --sec-pad: 100px; }
+@media (max-width: 767px) { :root { --sec-pad: 64px; } }
+.hb-sec.band, .hb-stats-sec.band, .hb-cta-sec.band { padding: var(--sec-pad) 0; }
+main > .band.wl { padding-top: calc(var(--sec-pad) + var(--wl-h)); }
+main > .band:has(+ .band.wl) { padding-bottom: calc(var(--sec-pad) + var(--wl-h)); }
+/* Why: the first band. It is not pulled up over the hero (its curve shows the page behind it). */
+.hb-why.wl { margin-top: 0; padding-top: calc(var(--sec-pad) * .8 + var(--wl-h)); }
+.season-band-section + .hb-why { padding-top: calc(70px + var(--wl-h)); }
+.hb-how { background: linear-gradient(180deg, var(--sky-pale), var(--sky-soft)); }
+.hb-how.has-pano { padding-bottom: calc(var(--pano-h, 220px) + 40px) !important; }
+.hb-how .how-card { --sf-h: initial; }
+/* Stats: out of the white card, a full-width cobalt statement band. Numbers white, 64px. Count up as before. */
+.hb-stats-sec.band { padding-top: calc(72px + var(--wl-h)); padding-bottom: calc(72px + var(--wl-h)); }
+.hb-stats { padding: 0; background: none; border: 0; box-shadow: none; }
+.hb-stats .stat + .stat { border-left-color: var(--deep-line); }
+.hb-stats .num { font-size: clamp(44px, 4.6vw, 64px); color: var(--white); }
+.hb-stats .sym { color: var(--on-cta-label); }
+.hb-stats .lbl { color: var(--on-cobalt); font-size: 15px; }
+/* Before & After on deep: heading and lead in white and --on-deep, the slider cards stay white */
+.hb-ba .hd-link { color: var(--white); }
+.hb-ba .hd-link:hover { color: var(--teal-soft); }
+.hb-ba .hb-link span.u { border-bottom-color: var(--teal-soft); }
+/* Service areas: the card on sky, the regions locator between the lead and the chips */
+.hb-areas { padding-top: var(--sec-pad); }
+.areas-loc { height: 300px; margin: 22px 0 4px; box-shadow: none; background: var(--sky-wash); border-color: var(--hb-line); }
+@media (max-width: 767px) { .areas-loc { height: 200px; } }
+/* Reviews: the droplets behind the heading, fading out before the cards */
+.hb-reviews { padding-top: var(--sec-pad); }
+.bd-top .bd { -webkit-mask: linear-gradient(180deg, #000 0, #000 22%, transparent 55%); mask: linear-gradient(180deg, #000 0, #000 22%, transparent 55%); }
+.hb-reviews .bd-img { mix-blend-mode: multiply; }
+/* CTA: the card keeps its shape on wash, deep water inside */
+.hb-cta-sec.band { padding-bottom: 80px; }
+.hb-cta > :not(.bd) { position: relative; z-index: 1; }
+@media (max-width: 767px) {
+  .hb-stats .stat + .stat { border-left: 0; }
+  .hb-stats-sec.band { padding-top: calc(48px + var(--wl-h)); padding-bottom: calc(48px + var(--wl-h)); }
+}
 
 /* =====================================================================
    SCROLL MOTION: start states (only with html.mo, set when motion is allowed)

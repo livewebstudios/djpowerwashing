@@ -117,9 +117,5 @@
   "headExtra": [],
   "bodyClass": null,
   "phone": "north",
-  "scripts": [
-    {
-      "src": "assets/js/hero-banner-animation.js"
-    }
-  ]
+  "scripts": []
 }

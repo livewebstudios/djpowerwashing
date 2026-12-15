@@ -1,0 +1,9 @@
+---
+// The waterline edge (media and motion pass): the 2px lighter line on a band's curved top edge.
+// The band itself carries the curve: class "wl wl-<1|2|3>" (plus "wl-m" to mirror) pulls it up
+// over the band above and masks its top to the curve (home-base.css). This line draws once.
+import { waterline } from '../lib/media';
+interface Props { variant?: number; mirror?: boolean }
+const { variant = 0, mirror = false } = Astro.props;
+---
+<Fragment set:html={waterline(variant, mirror)} />

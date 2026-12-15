@@ -1,0 +1,10 @@
+---
+// The NJ locator (media and motion pass): rendered at build time from the 21 county paths of the
+// hub map (src/port/service-areas.html), no JavaScript, no text, aria-hidden. Modes: county (this
+// county in cobalt, its region in sky, a route from the Saddle Brook star), town (the same plus a
+// pin at the county centre), regions (the four regions in their colours). Shown in a white card.
+import { locatorCard } from '../lib/media';
+interface Props { mode: 'county' | 'town' | 'regions'; county?: string; class?: string }
+const { mode, county, class: cls = '' } = Astro.props;
+---
+<Fragment set:html={locatorCard(mode, county, cls)} />

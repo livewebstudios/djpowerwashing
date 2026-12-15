@@ -1,9 +1,11 @@
 ---
 // One layout for every page: head (Seo), season bar, header, mobile menu, <main>, footer, scripts.
-// Session 2: Home Base chrome (home-base.css after main.css) on every page. The two hero canvas
-// scripts (hero-animation.js, hero-banner-animation.js) are retired; records that still list them
-// are skipped here. Pages add head extras through the "head" slot and end-of-body extras through
-// the "end" slot.
+// Session 2: Home Base chrome (home-base.css after main.css) on every page. Pages add head extras
+// through the "head" slot and end-of-body extras through the "end" slot.
+// Media and motion pass: the html.mo head script (moved here from Home) runs on every page, and
+// motion.js (surface, draw, the chapter rail) loads on every page. html.mo is dropped again after
+// 4 seconds if motion.js never ran (and, on Home, if the Home script never ran), so nothing can
+// stay in a start state.
 import site from '../data/site.json';
 import Seo from '../components/Seo.astro';
 import SeasonBar from '../components/SeasonBar.astro';
@@ -18,11 +20,11 @@ const { rec } = Astro.props;
 const p = rec.headExtra.some((x) => x.meta === 'base') ? '' : prefix(rec.path);
 const verify = rec.headExtra.find((x) => x.meta === 'google-site-verification');
 const identity = rec.headExtra.find((x) => x.script);
-const RETIRED = ['assets/js/hero-animation.js', 'assets/js/hero-banner-animation.js'];
-// Session 3: every page but Home gets the inner-page kit (inner.css); county and town pages also get
-// inner.js (the jump list).
+// Session 3: every page but Home gets the inner-page kit (inner.css).
 const inner = rec.type !== 'home';
-const scripts = rec.scripts.filter((s) => !(s.src && RETIRED.includes(s.src)));
+const scripts = rec.scripts;
+const moReady = rec.type === 'home' ? '!window.__mo||!window.__hbMotion' : '!window.__mo';
+const moHead = `(function(h){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('mo');setTimeout(function(){if(${moReady})h.classList.remove('mo')},4000)}}catch(e){}})(document.documentElement)`;
 // fonts.css inlined (one render-blocking request fewer); its url(../fonts/...) become page-relative.
 const fontFaces = fontsCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/url\(\.\.\/fonts\//g, `url(${p}assets/fonts/`).trim();
 // The Netlify Identity widget (Home only, for Decap invite and password links) loads only when the
@@ -38,7 +40,7 @@ const gtag = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><script is:inline>document.documentElement.classList.add('js')</script>{rec.headExtra.some((x) => x.meta === 'base') && <Fragment set:html={'\n  <base href="/">'} />}{verify && <Fragment set:html={`\n  <meta name="google-site-verification" content="${verify.content}">`} />}
+  <meta charset="UTF-8"><script is:inline>document.documentElement.classList.add('js')</script><script is:inline set:html={moHead}></script>{rec.headExtra.some((x) => x.meta === 'base') && <Fragment set:html={'\n  <base href="/">'} />}{verify && <Fragment set:html={`\n  <meta name="google-site-verification" content="${verify.content}">`} />}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <Seo rec={rec} slot="top" />
   <link rel="icon" href={`${p}images/favicon.png`}>
@@ -66,7 +68,8 @@ const gtag = `
 
 <Footer page={rec.path} phone={rec.phone} />
 
-<script is:inline src={`${p}assets/js/main.js`}></script>{(rec.type === 'county' || rec.type === 'town') && <Fragment set:html={`\n<script src="${p}assets/js/inner.js" defer></script>`} />}
+<script is:inline src={`${p}assets/js/main.js`}></script>
+<script is:inline src={`${p}assets/js/motion.js`} defer></script>
 <slot name="end" />
 {scripts.map((s) => (s.src ? <script is:inline src={p + s.src}></script> : <script is:inline set:html={s.inline}></script>))}
 </body>
