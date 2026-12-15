@@ -1,7 +1,7 @@
 /* =====================================================================
    D&J POWER WASHING — main.js
    Season bar, sticky header, mobile drawer, active state, reveal-on-scroll,
-   form (with ?service= prefill), GA4 events (generate_lead, click_call, click_email)
+   form (with ?service=, ?county=, ?type= prefill), GA4 events (generate_lead, click_call, click_email)
    ===================================================================== */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   let lastScroll = 0;
   function onScroll() {
     const y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle('scrolled', y > 60);
+    if (header) header.classList.toggle('scrolled', y > 40);
     if (seasonBar && !seasonBar.hidden) document.body.classList.toggle('bar-passed', y > 4);
     lastScroll = y;
   }
@@ -49,6 +49,9 @@
   /* ---------- Mobile drawer ---------- */
   function setDrawer(open) {
     if (!toggle || !drawer) return;
+    // The header is sticky in the page flow (below the season bar at the top of the page),
+    // so the menu opens from wherever the header's bottom edge is right now.
+    if (open && header) drawer.style.setProperty('--drawer-top', Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + 'px');
     toggle.classList.toggle('open', open);
     drawer.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -194,7 +197,9 @@
       })
       .then(function (r) {
         if (r.ok) {
-          track('generate_lead', { form_id: form.getAttribute('id') || form.className || 'formspree', page_path: window.location.pathname, service: service });
+          const lead = { form_id: form.getAttribute('id') || form.className || 'formspree', page_path: window.location.pathname, service: service };
+          if (form.getAttribute('data-source')) lead.source = form.getAttribute('data-source');
+          track('generate_lead', lead);
           form.reset();
           if (msgEl) {
             msgEl.className = 'form-msg success';
@@ -217,21 +222,33 @@
     });
   });
 
-  /* ---------- Contact: ?service=christmas preselects the service and scrolls to the form ----------
-     Matches the start of an option's slug, so ?service=christmas, ?service=snow-removal
-     and ?service=gutter all work. Unknown values are ignored. */
+  /* ---------- Contact: prefill from the URL, then scroll to the form ----------
+     ?service= preselects the service (Session 0: matches the start of an option's slug, so
+     ?service=christmas, ?service=snow-removal and ?service=gutter all work).
+     The Home quote bar (Session 2) also sends ?county=<one of the 21 counties> (written into the
+     town field as "<County> County"), ?type=Home|Business (the message starts with "Property
+     type: Home.") and ?source=quote_bar (generate_lead then carries source: quote_bar).
+     Only known values are used; anything else is ignored. */
   (function () {
     const sel = document.querySelector('form[action*="formspree.io"] select[name="service"]');
     if (!sel) return;
-    let want = '';
-    try { want = new URLSearchParams(window.location.search).get('service') || ''; } catch (e) { return; }
-    const slug = function (s) { return String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
-    const key = slug(want);
-    if (!key) return;
-    const opt = Array.prototype.find.call(sel.options, function (o) { return o.value && slug(o.value).indexOf(key) === 0; });
-    if (!opt) return;
-    sel.value = opt.value;
+    let q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
     const form = sel.form;
+    const slug = function (s) { return String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+    let filled = false;
+    const key = slug(q.get('service') || '');
+    const opt = key ? Array.prototype.find.call(sel.options, function (o) { return o.value && slug(o.value).indexOf(key) === 0; }) : null;
+    if (opt) { sel.value = opt.value; filled = true; }
+    const COUNTIES = ['Atlantic', 'Bergen', 'Burlington', 'Camden', 'Cape May', 'Cumberland', 'Essex', 'Gloucester', 'Hudson', 'Hunterdon', 'Mercer', 'Middlesex', 'Monmouth', 'Morris', 'Ocean', 'Passaic', 'Salem', 'Somerset', 'Sussex', 'Union', 'Warren'];
+    const county = COUNTIES.find(function (c) { return slug(c) === slug(q.get('county') || ''); });
+    const town = form.querySelector('input[name="city"]');
+    if (county && town && !town.value) { town.value = county + ' County'; filled = true; }
+    const type = { home: 'Home', business: 'Business' }[slug(q.get('type') || '')];
+    const msg = form.querySelector('textarea[name="message"]');
+    if (type && msg && !msg.value) { msg.value = 'Property type: ' + type + '. '; filled = true; }
+    if (q.get('source') === 'quote_bar') form.setAttribute('data-source', 'quote_bar');
+    if (!filled) return;
     let landed = -1;
     function go() {
       const offset = (header ? header.offsetHeight : 90) + 16;

@@ -10,11 +10,17 @@
 // title, description, robots, canonical, og:title/description/image/url/type, twitter:card/image;
 // one H1 with the same text; the ordered H2/H3 list (a set on Home); JSON-LD deep-equal ignoring
 // key order; every baseline link inside <main> (target + anchor text); header and footer link sets;
-// every baseline image inside <main> (src + alt); the visible word sequence inside <main>; the GA4
-// ID on every page; the Formspree action on Contact; and a kill-list scan of all visible text.
+// every baseline image inside <main> (src + alt); the visible word sequence inside <main> (on Home,
+// where sections move: the same words plus every baseline text block unbroken); the GA4 ID on
+// every page; the Formspree action on Contact; and a kill-list scan of all visible text.
 //
-// parity-allow.json: [{ "page": "index.html" | "*", "check": "text", "match": "substring of the
-// difference" (optional), "reason": "why" }]. Every entry needs a reason. Unused entries are listed.
+// Intended additions are marked in the build with data-parity-add="<key>". Each key is reported
+// as an "added" difference that parity-allow.json must list; marked elements are then left out of
+// every other comparison.
+//
+// parity-allow.json: [{ "page": "index.html" | "*", "check": "text" | "added" | ..., "match":
+// "substring of the difference" (optional), "reason": "why" }]. Every entry needs a reason.
+// Unused entries are listed.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,6 +73,21 @@ function visibleText(node) {
   const clone = parse(node.toString(), { comment: false, blockTextElements: { script: true, style: true, noscript: true, pre: true } });
   clone.querySelectorAll('script, style, noscript, template').forEach((n) => n.remove());
   return clone.textContent;
+}
+// Visible text with a space at every block boundary, so "<div>800+</div><div>Jobs</div>" reads
+// "800+ Jobs" (textContent would glue it into "800+Jobs"). Used by the Home text check.
+const BLOCK = new Set(['address', 'article', 'aside', 'blockquote', 'br', 'dd', 'div', 'dl', 'dt', 'figcaption', 'figure', 'footer',
+  'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav', 'ol', 'option', 'optgroup', 'p', 'section', 'select', 'table', 'td', 'th', 'tr', 'ul']);
+const SKIP = new Set(['script', 'style', 'noscript', 'template']);
+// loose = true puts a space at every element boundary (inline ones too).
+function blockText(node, loose = false) {
+  if (!node) return '';
+  if (node.nodeType === 3) return node.text;
+  if (node.nodeType !== 1) return '';
+  const tag = (node.rawTagName || '').toLowerCase();
+  if (SKIP.has(tag)) return '';
+  const inner = node.childNodes.map((c) => blockText(c, loose)).join('');
+  return loose || BLOCK.has(tag) ? ` ${inner} ` : inner;
 }
 const meta = (doc, key) => {
   const el = doc.querySelector(`meta[name="${key}"]`) || doc.querySelector(`meta[property="${key}"]`);
@@ -156,6 +177,13 @@ for (const p of basePages) {
   if (!dset.has(p) || p.startsWith('admin/')) continue;
   const a = load(path.join(BASE, p)), b = load(path.join(DIST, p));
 
+  // Intended additions (handoff section 7's list) carry data-parity-add="<key>" in the build.
+  // Each key must be in parity-allow.json (check "added"); the marked elements are then left out
+  // of every comparison below, so they can never hide a change to the baseline content.
+  const added = b.querySelectorAll('[data-parity-add]');
+  for (const k of new Set(added.map((n) => n.getAttribute('data-parity-add')))) diff(p, 'added', k);
+  for (const n of added) n.remove();
+
   const ta = norm(a.querySelector('title')?.textContent), tb = norm(b.querySelector('title')?.textContent);
   if (ta !== tb) diff(p, 'title', `"${ta}" -> "${tb}"`);
   for (const k of META) {
@@ -206,7 +234,23 @@ for (const p of basePages) {
   for (const m of lostImgs) diff(p, 'image', `main image missing: ${m}`);
 
   const wa = words(visibleText(ma)), wb = words(visibleText(mb));
-  if (wa.join(' ') !== wb.join(' ')) diff(p, 'text', firstDivergence(wa, wb));
+  if (p === 'index.html') {
+    const wa = words(blockText(ma)), wb = words(blockText(mb));
+    // Home (handoff section 5) moves whole sections (Why above Services, the stats under Why, the
+    // hero's body paragraph into Why), so the page-wide word order cannot match. Instead: the same
+    // words, the same number of times; and every baseline text block (each element with text of
+    // its own, e.g. a paragraph, heading, list item, label) appears word for word, unbroken.
+    const { missing, extra } = multisetDiff(wa, wb);
+    for (const m of missing) diff(p, 'text', `word missing: ${m}`);
+    for (const e of extra) diff(p, 'text', `word added: ${e}`);
+    const hay = ` ${wb.join(' ')} `, hayLoose = ` ${words(blockText(mb, true)).join(' ')} `;
+    const blocks = ma.querySelectorAll('*').filter((el) => !['script', 'style', 'noscript', 'template'].includes(el.rawTagName?.toLowerCase())
+      && el.childNodes.some((c) => c.nodeType === 3 && norm(c.rawText) !== ''));
+    for (const el of blocks) {
+      const w = words(blockText(el)), wl = words(blockText(el, true));
+      if (w.length && !hay.includes(` ${w.join(' ')} `) && !hayLoose.includes(` ${wl.join(' ')} `)) diff(p, 'text', `block broken or changed: "${w.join(' ')}"`);
+    }
+  } else if (wa.join(' ') !== wb.join(' ')) diff(p, 'text', firstDivergence(wa, wb));
 
   if (p === 'contact.html') {
     const fa = a.querySelectorAll('form').map((f) => f.getAttribute('action'));
