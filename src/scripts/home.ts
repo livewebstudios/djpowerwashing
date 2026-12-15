@@ -95,31 +95,37 @@ function countUp(gsap: GSAP, el: HTMLElement) {
 async function startMotion() {
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
   gsap.registerPlugin(ScrollTrigger);
-  const done = (els: Element[]) => gsap.set(els, { clearProps: 'willChange' });
+
+  // Reveal helper. Elements already scrolled past (a jump: anchor link, reload mid-page) appear at
+  // once; only the ones on screen animate, and their stagger is capped so nothing waits long.
+  const FINAL = { autoAlpha: 1, y: 0, scale: 1 };
+  const reveal = (els: Element[], vars: Record<string, unknown>, each: number) => {
+    const passed = els.filter((e) => e.getBoundingClientRect().bottom < 0);
+    if (passed.length) gsap.set(passed, FINAL);
+    const live = els.filter((e) => !passed.includes(e));
+    if (live.length) gsap.to(live, { ...FINAL, ...vars, stagger: Math.min(each, 0.6 / live.length) });
+  };
+  const play = (tl: gsap.core.Timeline, trigger: Element, start: string) => ScrollTrigger.create({
+    trigger, start, once: true,
+    onEnter: () => (trigger.getBoundingClientRect().bottom < 0 ? tl.progress(1) : tl.play()),
+  });
 
   // Rises: section heads, paragraphs, buttons, cards (one after another inside each batch)
-  ScrollTrigger.batch('[data-rise]', {
-    start: 'top 88%', once: true,
-    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, onComplete: () => done(els) }),
-  });
+  ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => reveal(els, { duration: 0.8, ease: 'power3.out' }, 0.08) });
   // Trust tiles pop in one after another
-  ScrollTrigger.batch('[data-pop]', {
-    start: 'top 95%', once: true,
-    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.4)', stagger: 0.12 }),
-  });
+  ScrollTrigger.batch('[data-pop]', { start: 'top 95%', once: true, onEnter: (els) => reveal(els, { duration: 0.6, ease: 'back.out(1.4)' }, 0.12) });
   // Service cards rise in by row
-  ScrollTrigger.batch('[data-card]', {
-    start: 'top 90%', once: true,
-    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }),
-  });
+  ScrollTrigger.batch('[data-card]', { start: 'top 90%', once: true, onEnter: (els) => reveal(els, { duration: 0.8, ease: 'power3.out' }, 0.1) });
   // Why: the checks tick in one at a time
   const ticks = $$('[data-tick]');
-  if (ticks.length) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.why-checks', start: 'top 82%', once: true } });
+  const checks = $('.why-checks');
+  if (ticks.length && checks) {
+    const tl = gsap.timeline({ paused: true });
     ticks.forEach((li, i) => {
       tl.to(li, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' }, i * 0.22)
         .fromTo(li.querySelector('.ck'), { scale: 0 }, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, i * 0.22 + 0.12);
     });
+    play(tl, checks, 'top 82%');
   }
   // Why: the photo card moves a little slower than the text
   const drift = $('[data-drift]');
@@ -129,14 +135,15 @@ async function startMotion() {
   // How It Works: the dashed line draws across (down, on phones) as the three cards appear
   const how = $('.how-wrap');
   if (how) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: how, start: 'top 80%', once: true } });
+    const tl = gsap.timeline({ paused: true });
     tl.to('.how-line', { '--draw': 1, duration: 1.4, ease: 'power2.inOut' }, 0.15)
       .to('[data-step]', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.35 }, 0);
+    play(tl, how, 'top 80%');
   }
   // Service areas: region tiles fade up in order
   ScrollTrigger.batch('[data-tile]', {
     start: 'top 92%', once: true,
-    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.12 }),
+    onEnter: (els) => reveal(els, { duration: 0.6, ease: 'power3.out' }, 0.12),
   });
   // Reviews: stars fill left to right
   $$('.rev .stars').forEach((s, i) => ScrollTrigger.create({
@@ -149,7 +156,9 @@ async function startMotion() {
   // Pale teal circles behind the page move at their own speed
   $$('.hb-orbs .orb').forEach((o, i) => gsap.to(o, { y: [-260, -420, -180][i] ?? -200, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 } }));
 
-  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  // Positions are measured now; measure again once late images and fonts have settled.
+  if (document.readyState === 'complete') ScrollTrigger.refresh();
+  else window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
 if (motion) {
