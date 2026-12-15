@@ -3,10 +3,11 @@
 // Source: us-atlas 3 counties-10m.json (Census Bureau cartographic boundary files, 2017),
 // state FIPS 34. Projected with d3-geo (transverse Mercator on NJ's state-plane meridian,
 // 74.5 W) and written as plain SVG path data to scripts/data/nj-counties.json.
-// scripts/s2_t3_hub.py turns that into the inline SVG on service-areas.html. Nothing here
+// The static site turned that into the inline SVG on service-areas.html (now in the ported
+// fragment src/port/service-areas.html; Session 3 builds the map island from it). Nothing here
 // runs on the live site.
 //
-//   npm i --no-save d3-geo@3 topojson-client@3 us-atlas@3
+//   npm install   (d3-geo, topojson-client and us-atlas are devDependencies)
 //   node scripts/s2_t3_map.mjs
 
 import fs from 'node:fs';

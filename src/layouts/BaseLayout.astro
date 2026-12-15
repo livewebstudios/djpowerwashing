@@ -32,6 +32,7 @@ const gtag = `
   <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/montserrat-latin-700-normal.woff2`} crossorigin>
   <link rel="stylesheet" href={`${p}assets/css/fonts.css`}>
   <link rel="stylesheet" href={`${p}assets/css/main.css`}>
+  <noscript><link rel="stylesheet" href={`${p}assets/css/noscript.css`}></noscript>
 <Fragment set:html={identity ? `  <script src="${identity.script}"></script>\n` : ''} />
 <Seo rec={rec} slot="social" />
   <!-- Google tag (gtag.js) -->
