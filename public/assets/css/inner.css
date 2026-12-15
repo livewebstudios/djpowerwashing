@@ -8,7 +8,11 @@
    ===================================================================== */
 
 /* ---------- TOKENS (inner pages) ---------- */
-:root { --num-gradient: linear-gradient(135deg, var(--teal-dark), var(--teal-deep)); }
+:root {
+  --num-gradient: linear-gradient(135deg, var(--teal-dark), var(--teal-deep));   /* step numbers (white 5.9:1 at the light end) */
+  --p-green-line: #BFE6CC;   /* success message border */
+  --p-rose-line:  #F5C2CC;   /* error message border */
+}
 
 /* ---------- LAYOUT AND RHYTHM ---------- */
 main .container { max-width: calc(var(--hb-max) + 2 * var(--hb-gutter)); padding-left: var(--hb-gutter); padding-right: var(--hb-gutter); }
@@ -243,6 +247,7 @@ main .chip-list { gap: 8px; }
 main .chip { min-height: 38px; padding: 7px 14px; border-color: var(--hb-line-strong); color: var(--ink); }
 main .chip:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 main .chip.teal { background: var(--teal-tint); border-color: var(--teal-border); color: var(--teal-dark); }
+@media (max-width: 767px) { main .chip { min-height: 44px; } }   /* phone tap targets */
 main .chip.teal:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: var(--white); }
 
 /* Related services as listing cards (service pages) */
@@ -348,6 +353,7 @@ main .hub-map-grid {
 .nj-county.is-active path { fill: var(--region-hover); }
 .nj-county.r-central.is-active path { fill: var(--teal-dark); }
 .nj-county:focus-visible path { stroke: var(--teal-soft); stroke-width: 3; }
+.nj-island.has-active .nj-label:not(.is-active):not(.outside) { fill: var(--ink); stroke: rgba(255, 255, 255, .5); }   /* dimmed counties: ink labels stay readable */
 .nj-label.is-active { fill: var(--white); stroke: rgba(10, 22, 40, .35); }
 .nj-hq circle { fill: var(--rust); }
 .nj-readout {
@@ -429,8 +435,8 @@ main .field input:user-invalid, main .field select:user-invalid, main .field tex
 main .field:has(:user-invalid) label { color: var(--p-rose); }
 main .contact-form .submit-row .btn { min-width: 220px; justify-content: center; }
 main .form-msg { border-radius: 14px; padding: 14px 18px; font-weight: 600; }
-main .form-msg.success { background: var(--p-green-bg); color: var(--p-green); border: 1px solid #BFE6CC; }
-main .form-msg.error { background: var(--p-rose-bg); color: var(--p-rose); border: 1px solid #F5C2CC; }
+main .form-msg.success { background: var(--p-green-bg); color: var(--p-green); border: 1px solid var(--p-green-line); }
+main .form-msg.error { background: var(--p-rose-bg); color: var(--p-rose); border: 1px solid var(--p-rose-line); }
 main .contact-info { background: var(--ink); border-radius: var(--rad-card); box-shadow: 0 24px 50px rgba(15, 35, 64, .18); }
 main .contact-info .lead { color: var(--on-dark); }
 main .info-item { border-bottom-color: rgba(255, 255, 255, .1); }

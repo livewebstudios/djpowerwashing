@@ -93,7 +93,9 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
   if (type === 'county' || type === 'town') {
     const used = new Set<string>([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     html = html.replace(/<h2(\s+class="[^"]*")?>([\s\S]*?)<\/h2>/g, (_m, cls = '', text) => {
-      let id = slugify(text).slice(0, 60).replace(/-+$/, '');
+      // Town pages link to "<county>.html#towns"; on counties without that id (Essex, Ocean, Union:
+      // pre-existing broken anchors) the towns H2 takes it.
+      let id = !used.has('towns') && /Towns We Serve/.test(text) ? 'towns' : slugify(text).slice(0, 60).replace(/-+$/, '');
       let n = 2;
       while (used.has(id)) id = `${slugify(text).slice(0, 56)}-${n++}`;
       used.add(id);
