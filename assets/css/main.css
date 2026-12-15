@@ -1698,7 +1698,7 @@ body.page-about .section:not(.alt):not(.navy):not(.white) {
 .area-card-hq { background: var(--navy) !important; color: var(--white) !important; border-color: var(--navy) !important; }
 .reviews-badge-sm { width: 160px !important; height: auto !important; border: 0 !important; }
 
-/* ---------- BeforeAfter.html (moved from a page <style> block, Session 1) ---------- */
+/* ---------- beforeafter.html (moved from a page <style> block, Session 1) ---------- */
 /* ─── BEFORE/AFTER COMPARISON SLIDER (page-specific) ─── */
 .ba-grid {
   display: grid;

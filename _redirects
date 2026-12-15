@@ -8,6 +8,12 @@
 /blog/post.html   slug=:slug   /blog/:slug.html   301
 /blog/post.html                /blog/             301
 
+# ── MIXED-CASE PAGE RENAMED (Session 2) ──
+# Live, Netlify answered /BeforeAfter.html with a 301 to /beforeafter (its own case handling).
+# The page is now beforeafter.html; this sends the old mixed-case URL straight there.
+
+/BeforeAfter.html               /beforeafter.html  301
+
 # ── CORE PAGES ──────────────────────────────────────────────────
 
 /about/                             /about.html                                         301

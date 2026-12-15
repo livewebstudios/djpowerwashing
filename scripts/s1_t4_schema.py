@@ -52,7 +52,7 @@ BUSINESS = {
 
 PAGE_TYPES = {
     'index.html': 'WebPage', 'about.html': 'AboutPage', 'contact.html': 'ContactPage', 'faq.html': 'FAQPage',
-    'gallery.html': 'CollectionPage', 'BeforeAfter.html': 'CollectionPage', 'services.html': 'CollectionPage',
+    'gallery.html': 'CollectionPage', 'beforeafter.html': 'CollectionPage', 'services.html': 'CollectionPage',
     'service-areas.html': 'CollectionPage', 'blog/index.html': 'CollectionPage',
 }
 SECTIONS = {'services/': ('Services', 'services.html'), 'service-areas/': ('Service Areas', 'service-areas.html'),

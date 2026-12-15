@@ -34,8 +34,8 @@ def gallery():
 
 
 def before_after():
-    rel = 'BeforeAfter.html'
-    towns = re.findall(r'<span class="loc-tag">📍 ([^<]+)</span>', old(rel))
+    rel = 'beforeafter.html'  # renamed from BeforeAfter.html in Session 2; the old commit has the old name
+    towns = re.findall(r'<span class="loc-tag">📍 ([^<]+)</span>', old('BeforeAfter.html'))
     assert len(towns) == 5, towns
     h = read(rel)
     h = re.sub(r'\n[ \t]*<span class="loc-tag">[^<]*</span>', '', h)  # idempotent

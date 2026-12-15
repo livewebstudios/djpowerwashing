@@ -302,7 +302,7 @@ def header_html(rel):
         <a class="nav-link" href="{L("gallery.html")}">Gallery</a>{_caret_btn("menu-gallery", "Gallery")}
         <div class="nav-dropdown" id="menu-gallery">
           <a href="{L("gallery.html")}">Photo Gallery</a>
-          <a href="{L("BeforeAfter.html")}">Before &amp; After</a>
+          <a href="{L("beforeafter.html")}">Before &amp; After</a>
         </div>
       </div>
       <div class="nav-item has-dropdown">
@@ -350,7 +350,7 @@ def drawer_html(rel):
   <a href="{L("services.html")}">All Services</a>
   <a href="{L("service-areas.html")}">Service Areas</a>
   <a href="{L("gallery.html")}">Gallery</a>
-  <a href="{L("BeforeAfter.html")}">Before &amp; After</a>
+  <a href="{L("beforeafter.html")}">Before &amp; After</a>
   <a href="{L("about.html")}">About</a>
   <a href="{L("faq.html")}">FAQ</a>
   <a href="{L("blog/index.html")}">Blog</a>

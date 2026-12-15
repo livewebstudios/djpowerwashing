@@ -193,7 +193,7 @@ EDITS['gallery.html'] = dict(
 )
 
 # ---------------------------------------------------------------- BEFORE / AFTER
-EDITS['BeforeAfter.html'] = dict(
+EDITS['beforeafter.html'] = dict(
     head=dict(
         title='Before &amp; After Power Washing | D&amp;J Power Washing NJ',
         desc='Drag the sliders to compare surfaces before and after power washing: siding, driveways, decks, gutters and storefronts. D&J serves all of New Jersey.',
