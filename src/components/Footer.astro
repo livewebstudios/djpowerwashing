@@ -1,0 +1,69 @@
+---
+// Footer: brand line, services, contact, the four-region areas block, copyright, LWS credit.
+import site from '../data/site.json';
+import { rel } from '../lib/paths';
+interface Props { page: string; phone: 'north' | 'south' }
+const { page, phone } = Astro.props;
+const r = (to: string) => rel(page, to);
+const svc = Object.fromEntries(site.services.map((s) => [s.slug, s]));
+const phones = phone === 'south' ? [site.phones.south, site.phones.north] : [site.phones.north, site.phones.south];
+const icon = {
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.36 1.88.68 2.78a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.11-.45c.9.32 1.83.55 2.78.68A2 2 0 0 1 22 16.92z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+};
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-3">
+      <div class="footer-brand">
+        <img src={r('images/logowhite.png')} alt="D&amp;J Power Washing LLC &amp; More" width="500" height="284" loading="lazy">
+        <p>{site.since}</p>
+      </div>
+
+      <div>
+        <h2 class="footer-h">Services</h2>
+        <ul>
+{site.footerServices.map((s) => (<Fragment>
+          <li><a href={r(`services/${s}.html`)}>{svc[s].short}</a></li>
+</Fragment>))}
+          <li><a href={r('services.html')}>All 12 Services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h2 class="footer-h">Get In Touch</h2>
+        <div class="row"><Fragment set:html={icon.phone} /><div><a href={`tel:${phones[0].tel}`}>{phones[0].display}</a><br><a href={`tel:${phones[1].tel}`}>{phones[1].display}</a></div></div>
+        <div class="row"><Fragment set:html={icon.mail} /><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div class="row"><Fragment set:html={icon.fb} /><a href={site.facebook} target="_blank" rel="noopener" aria-label="D&amp;J Power Washing on Facebook (opens in a new tab)">Facebook</a></div>
+        <div class="row"><Fragment set:html={icon.pin} /><span>Based in Saddle Brook, NJ<br>Serving all of New Jersey</span></div>
+        <div class="row"><Fragment set:html={icon.clock} /><span>{site.hours}</span></div>
+      </div>
+    </div>
+
+    <div class="footer-areas">
+      <h2 class="footer-h">Areas We Serve</h2>
+      <div class="footer-areas-grid">
+{site.regions.map((g) => (<Fragment>
+      <div class="footer-region">
+        <h3 class="footer-region-h"><a href={r(`service-areas.html#${g.id}`)}>{g.name}</a></h3>
+        <a class="footer-region-phone" href={`tel:${site.phones[g.phone as 'north' | 'south'].tel}`}>{site.phones[g.phone as 'north' | 'south'].display}</a>
+        <ul>
+{g.counties.map((c) => (<Fragment>
+          <li><a href={r(`service-areas/${c.slug}.html`)}>{c.name}</a></li>
+</Fragment>))}
+        </ul>
+      </div>
+</Fragment>))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; <span data-year>{year}</span> D&amp;J Power Washing LLC &amp; More &middot; All Rights Reserved</div>
+      <div>Built by <a href="https://livewebstudios.com" target="_blank" rel="noopener">Live Web Studios</a> <a href="https://livewebstudios.com" class="lws-badge" target="_blank" rel="noopener"><img src={r('images/verifiedsecured.png')} alt="Verified &amp; Secured by Live Web Studios" width="150" height="37" loading="lazy"></a></div>
+    </div>
+  </div>
+</footer>

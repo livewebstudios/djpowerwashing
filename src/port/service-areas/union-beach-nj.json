@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/union-beach-nj.html",
+  "type": "town",
+  "title": "Power Washing in Union Beach, NJ | D&J Power Washing",
+  "description": "Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, driveways and storm cleanup. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/union-beach-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Union Beach, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, driveways and storm cleanup. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/union-beach-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/union-beach-nj.html",
+          "name": "Power Washing in Union Beach, NJ | D&J Power Washing",
+          "description": "Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, driveways and storm cleanup. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#service",
+          "name": "Power washing in Union Beach, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Union Beach, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Monmouth County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/union-beach-nj.html",
+          "description": "Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, driveways and storm cleanup. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/union-beach-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Union Beach in Union County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Union Beach is a borough in Monmouth County, on Raritan Bay. It shares a name with Union County but not a county line. Our Monmouth County page covers the rest of the area."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number covers Union Beach?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975. That is our crew for Central Jersey, the Shore and South Jersey."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you wash a raised house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Raised homes have taller walls and more stairs, so we bring the reach the job needs and soft wash the siding at low pressure."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean up siding and concrete after a flood?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once the water is gone, we can wash silt and grime off siding, foundations, driveways and walkways. Call and describe what you're seeing and we'll come take a look."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does an estimate cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing. We look at the property and give you a free written estimate."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/union-beach-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Monmouth County",
+              "item": "https://djpowerwashing.net/service-areas/monmouth-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Union Beach, NJ",
+              "item": "https://djpowerwashing.net/service-areas/union-beach-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

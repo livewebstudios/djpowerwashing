@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/toms-river-nj.html",
+  "type": "town",
+  "title": "Power Washing in Toms River, NJ | D&J Power Washing",
+  "description": "Power washing in Toms River Township, Ocean County, from Ortley Beach to the mainland. Siding, decks, driveways and shore homes. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/toms-river-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Toms River, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Toms River Township, Ocean County, from Ortley Beach to the mainland. Siding, decks, driveways and shore homes. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/toms-river-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/toms-river-nj.html",
+          "name": "Power Washing in Toms River, NJ | D&J Power Washing",
+          "description": "Power washing in Toms River Township, Ocean County, from Ortley Beach to the mainland. Siding, decks, driveways and shore homes. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#service",
+          "name": "Power washing in Toms River, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Toms River, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Ocean County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/toms-river-nj.html",
+          "description": "Power washing in Toms River Township, Ocean County, from Ortley Beach to the mainland. Siding, decks, driveways and shore homes. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/toms-river-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you work on the barrier island as well as the mainland?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Ortley Beach and the rest of the island section are covered by the same crew as the mainland, on (732) 766-6975."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you open up a shore house before the season?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We can wash the siding, clean the deck, driveway and windows, and clear the gutters. Call for a free written estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is soft washing safe for a house near the bay?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Siding gets low pressure and a biodegradable solution. We rinse and protect plants and keep high pressure for concrete and pavers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean businesses in Toms River?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We do commercial building washes, awnings and windows as well as homes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns D&J?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "John and Danielle. It is a family business, and both of our numbers, (732) 766-6975 and (201) 917-8510, reach them."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/toms-river-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ocean County",
+              "item": "https://djpowerwashing.net/service-areas/ocean-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Toms River, NJ",
+              "item": "https://djpowerwashing.net/service-areas/toms-river-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

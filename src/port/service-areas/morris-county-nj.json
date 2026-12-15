@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/morris-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Morris County, NJ | D&J Power Washing",
+  "description": "Power washing in Morris County, NJ: Morristown, Parsippany, Randolph, Denville and the lake towns. Shaded siding, decks, pavers. Call (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/morris-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Morris County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Morris County, NJ: Morristown, Parsippany, Randolph, Denville and the lake towns. Shaded siding, decks, pavers. Call (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/morris-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/morris-county-nj.html",
+          "name": "Power Washing in Morris County, NJ | D&J Power Washing",
+          "description": "Power washing in Morris County, NJ: Morristown, Parsippany, Randolph, Denville and the lake towns. Shaded siding, decks, pavers. Call (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#service",
+          "name": "Power washing in Morris County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Morris County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/morris-county-nj.html",
+          "description": "Power washing in Morris County, NJ: Morristown, Parsippany, Randolph, Denville and the lake towns. Shaded siding, decks, pavers. Call (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/morris-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Morris County in your regular service area?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Morris County is part of our North Jersey territory, handled by the crew on (201) 917-8510, the same crew that works out of our Saddle Brook base."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My siding is green on the shady side. Can you get that off?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. That green film is usually algae or mildew. A soft wash uses low pressure and a cleaning solution to kill it and rinse it away without forcing water behind the siding."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean lake houses and decks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Siding, decks, patios and walkways at lake homes get the same care as anywhere else. Tell us what the property has when you call and we'll cover it in the estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work for businesses in Morris County too?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We do commercial building washes, storefronts, sidewalks and awnings as well as homes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does an estimate cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing. Estimates are free, and we give you the price in writing before any work starts."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/morris-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Morris County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/morris-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

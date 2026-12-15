@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/somerset-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Somerset County, NJ | D&J Power Washing",
+  "description": "Power washing in Somerset County, NJ: Bridgewater, Franklin, Hillsborough, Somerville and more. Siding, paver driveways, decks and gutters. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/somerset-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Somerset County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Somerset County, NJ: Bridgewater, Franklin, Hillsborough, Somerville and more. Siding, paver driveways, decks and gutters. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/somerset-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/somerset-county-nj.html",
+          "name": "Power Washing in Somerset County, NJ | D&J Power Washing",
+          "description": "Power washing in Somerset County, NJ: Bridgewater, Franklin, Hillsborough, Somerville and more. Siding, paver driveways, decks and gutters. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#service",
+          "name": "Power washing in Somerset County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Somerset County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/somerset-county-nj.html",
+          "description": "Power washing in Somerset County, NJ: Bridgewater, Franklin, Hillsborough, Somerville and more. Siding, paver driveways, decks and gutters. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/somerset-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you cover all of Somerset County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, all 21 municipalities, from Bernardsville to Franklin Township. Call (732) 766-6975 to reach the crew that handles Central Jersey."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean paver driveways without loosening the pavers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We clean pavers at the right pressure for the surface, then put joint sand back where it washed out."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My homeowners association has rules about exterior cleaning. Can you work with that?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tell us what the association requires and when work is allowed, and we'll plan the job around it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number do I call from Somerset County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975. That line reaches the crew for Central Jersey, the Shore and South Jersey. Our (201) 917-8510 number is for North Jersey, and either one gets you to us."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the cleaning solution hurt my lawn or garden beds?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. We use biodegradable cleaning solutions, and we rinse and protect plants before and during the job. Tell us about anything delicate near the house and we'll take extra care around it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean businesses as well as homes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We do residential and commercial work, including building washes, storefronts, sidewalks and awnings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a charge for the estimate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Estimates are free and in writing."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/somerset-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Somerset County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/somerset-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

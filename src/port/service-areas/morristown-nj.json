@@ -1,0 +1,194 @@
+{
+  "path": "service-areas/morristown-nj.html",
+  "type": "town",
+  "title": "Power Washing in Morristown, NJ | D&J Power Washing",
+  "description": "Power washing in Morristown, NJ, home of the Morris County Courthouse. Soft house washes, apartment buildings, storefronts and gutters. Call (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/morristown-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Morristown, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Morristown, NJ, home of the Morris County Courthouse. Soft house washes, apartment buildings, storefronts and gutters. Call (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/morristown-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/morristown-nj.html",
+          "name": "Power Washing in Morristown, NJ | D&J Power Washing",
+          "description": "Power washing in Morristown, NJ, home of the Morris County Courthouse. Soft house washes, apartment buildings, storefronts and gutters. Call (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#service",
+          "name": "Power washing in Morristown, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Morristown, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Morris County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/morristown-nj.html",
+          "description": "Power washing in Morristown, NJ, home of the Morris County Courthouse. Soft house washes, apartment buildings, storefronts and gutters. Call (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/morristown-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you clean an older building without damaging it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Morristown has a seven-member Historic Preservation Commission, and the National Park Service lists local buildings like the Morris County Courthouse and Acorn Hall on the National Register. Older surfaces get our soft wash: a cleaning solution, low pressure and a gentle rinse."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you wash apartment and condo buildings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do. Multi-unit and commercial buildings are part of our regular work. A manager or board gets the same free written estimate as a homeowner, and we plan the timing around residents."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will washing hurt the street trees or my plantings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Morristown has a Shade Tree Commission, and the Town Code requires its approval to remove a Town tree during construction. A wash is not tree work. We rinse and protect shrubs and beds, and our cleaning solutions are biodegradable."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean storefronts downtown?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We wash building fronts, exterior glass and awnings for shops and offices. Call and describe the front and we will come look."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Morristown?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510. That is our North Jersey crew, based in Saddle Brook. (732) 766-6975 also gets you to us."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does an estimate cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing. We look at the property in person and leave you a written price."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/morristown-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Morris County",
+              "item": "https://djpowerwashing.net/service-areas/morris-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Morristown, NJ",
+              "item": "https://djpowerwashing.net/service-areas/morristown-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

@@ -1,0 +1,20 @@
+---
+// Renders one ported page: its record through BaseLayout, its <main> fragment word for word,
+// with the season components and the blog list filled in at their placeholders.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SeasonBand from './SeasonBand.astro';
+import SeasonPill from './SeasonPill.astro';
+import SeasonCallout from './SeasonCallout.astro';
+import { getPage, splitFragment } from '../lib/pages';
+import { listHtml } from '../lib/blog';
+interface Props { page: string }
+const { rec, html } = getPage(Astro.props.page);
+const parts = splitFragment(html);
+---
+<BaseLayout rec={rec}>{parts.map((part, i) => (i % 2 === 0
+  ? <Fragment set:html={part} />
+  : part === 'SeasonBand' ? <SeasonBand page={rec.path} />
+  : part === 'SeasonPill' ? <SeasonPill />
+  : part === 'SeasonCallout' ? <SeasonCallout page={rec.path} />
+  : part === 'BlogList' ? <Fragment set:html={listHtml()} />
+  : null))}</BaseLayout>

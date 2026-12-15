@@ -1,0 +1,37 @@
+---
+// Page SEO head: title, description, robots, canonical (slot "top"), then Open Graph, Twitter and
+// JSON-LD (slot "social"), all from the page record. The canonical and og:url / og:image are the
+// only absolute internal URLs on the site.
+import type { PageRecord } from '../lib/pages';
+import { seasonalDescription } from '../lib/season';
+interface Props { rec: PageRecord; slot?: 'top' | 'social' }
+const { rec, slot = 'top' } = Astro.props;
+
+const a = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Season-aware description (the Christmas page drops "Call for open December dates." out of season).
+const desc = seasonalDescription(rec.path, rec.description);
+const swap = (s: string) => (s === rec.description && desc !== null ? desc : s);
+const ld = rec.jsonld.map((block) => (desc === rec.description ? block
+  // Mirror the swap into any schema node that carried the in-season description.
+  : JSON.parse(JSON.stringify(block), (k, v) => (k === 'description' && v === rec.description ? desc : v))));
+
+const lines: string[] = [];
+if (slot === 'top') {
+  lines.push(`<title>${a(rec.title).replace(/&quot;/g, '"')}</title>`);
+  if (desc !== null) lines.push(`<meta name="description" content="${a(desc)}">`);
+  if (rec.robots !== null) lines.push(`<meta name="robots" content="${a(rec.robots)}">`);
+  if (rec.canonical !== null) lines.push(`<link rel="canonical" href="${a(rec.canonical)}">`);
+} else {
+  for (const m of rec.meta) {
+    const content = m.property === 'og:description' ? swap(m.content) : m.content;
+    lines.push(m.property ? `<meta property="${m.property}" content="${a(content)}">` : `<meta name="${m.name}" content="${a(content)}">`);
+  }
+  if (rec.meta.length) lines.push('');
+  for (const o of ld) {
+    const json = JSON.stringify(o, null, 2).replace(/</g, '\\u003c').split('\n').map((l) => '  ' + l).join('\n');
+    lines.push(`<script type="application/ld+json">\n${json}\n  </script>`);
+  }
+}
+const html = lines.map((l) => (l ? '  ' + l : '')).join('\n');
+---
+<Fragment set:html={html} />

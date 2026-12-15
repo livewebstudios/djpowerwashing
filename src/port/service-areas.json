@@ -1,0 +1,97 @@
+{
+  "path": "service-areas.html",
+  "type": "area-hub",
+  "title": "Power Washing Service Areas Across NJ | D&J Power Washing",
+  "description": "D&J Power Washing serves all 21 New Jersey counties from Saddle Brook. Find your county or town, then call (201) 917-8510 or (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing Service Areas Across New Jersey | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Based in Saddle Brook. Serving all of New Jersey. Find your county or town and get a free estimate."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://djpowerwashing.net/service-areas.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas.html",
+          "name": "Power Washing Service Areas Across NJ | D&J Power Washing",
+          "description": "D&J Power Washing serves all 21 New Jersey counties from Saddle Brook. Find your county or town, then call (201) 917-8510 or (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

@@ -1,0 +1,44 @@
+---
+// Mobile menu: main links, service areas by region (accordions), services, both phones.
+// The page's own region phone is listed first.
+import site from '../data/site.json';
+import { rel } from '../lib/paths';
+interface Props { page: string; phone: 'north' | 'south' }
+const { page, phone } = Astro.props;
+const r = (to: string) => rel(page, to);
+const caret = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const phones = phone === 'south' ? [site.phones.south, site.phones.north] : [site.phones.north, site.phones.south];
+---
+<aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile menu">
+  <div class="group-label">Main</div>
+{site.nav.drawerMain.map(([to, label]) => (<Fragment>
+  <a href={r(to)}>{label}</a>
+</Fragment>))}
+  <div class="group-label">Service Areas by Region</div>
+{site.regions.map((g) => (<Fragment>
+  <div class="drawer-acc">
+    <button class="acc-btn" type="button" aria-expanded="false" aria-controls={`drawer-${g.id}`}>{g.name}<Fragment set:html={caret} /></button>
+    <div class="acc-panel" id={`drawer-${g.id}`} hidden>
+{g.counties.map((c) => (<Fragment>
+      <a href={r(`service-areas/${c.slug}.html`)}>{c.name} County</a>
+</Fragment>))}
+      <a href={r(`service-areas.html#${g.id}`)}>All {g.name}</a>
+    </div>
+  </div>
+</Fragment>))}
+{site.nav.drawerGroups.map((g) => (<Fragment>
+  <div class="group-label">{g.label}</div>
+{g.links.map(([s, label]) => (<Fragment>
+  <a href={r(`services/${s}.html`)}>{label}</a>
+</Fragment>))}
+</Fragment>))}
+
+  <div class="phone-block">
+{phones.map((p) => (<Fragment>
+    <div class="lbl">{p.label}</div>
+    <a href={`tel:${p.tel}`}>{p.display}</a>
+</Fragment>))}
+  </div>
+
+  <a href={r('contact.html')} class="cta">Get Your Free Estimate &rarr;</a>
+</aside>

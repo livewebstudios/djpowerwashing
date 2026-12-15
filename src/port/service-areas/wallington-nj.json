@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/wallington-nj.html",
+  "type": "town",
+  "title": "Power Washing in Wallington, NJ | D&J Power Washing",
+  "description": "Two-family houses, apartments and shops in Wallington, washed by a family-run crew from Saddle Brook. Free written estimates: call (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/wallington-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Wallington, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Two-family houses, apartments and shops in Wallington, washed by a family-run crew from Saddle Brook. Free written estimates: call (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/wallington-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/wallington-nj.html",
+          "name": "Power Washing in Wallington, NJ | D&J Power Washing",
+          "description": "Two-family houses, apartments and shops in Wallington, washed by a family-run crew from Saddle Brook. Free written estimates: call (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#service",
+          "name": "Power washing in Wallington, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Wallington, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/wallington-nj.html",
+          "description": "Two-family houses, apartments and shops in Wallington, washed by a family-run crew from Saddle Brook. Free written estimates: call (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/wallington-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "I own a two-family. Can you clean both sides in one visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We wash the whole house, both units, and can add the driveway, steps and walks. One estimate covers it all."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do my tenants need to be home?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All of our work is on the outside. Give your tenants the date so they keep windows closed and cars out of the driveway."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean up after the river floods?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. After the water goes down, we wash dried silt off foundations, siding, garage doors and concrete. Call and tell us what you are seeing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work on stores on Paterson or Main Avenue?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do. Facades, glass, awnings and sidewalks, scheduled around your business hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What number covers Wallington?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510, our North Jersey line. The (732) 766-6975 number reaches us as well."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/wallington-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Wallington, NJ",
+              "item": "https://djpowerwashing.net/service-areas/wallington-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

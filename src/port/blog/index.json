@@ -1,0 +1,97 @@
+{
+  "path": "blog/index.html",
+  "type": "blog-index",
+  "title": "Power Washing Blog: Tips & Advice | D&J Power Washing",
+  "description": "Power washing tips and seasonal advice from D&J Power Washing, a family-owned company based in Saddle Brook and serving homes and businesses across New Jersey.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/blog/",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing Tips & Advice | D&J Power Washing Blog"
+    },
+    {
+      "property": "og:description",
+      "content": "Seasonal exterior cleaning advice from a family-owned crew. Based in Saddle Brook. Serving all of New Jersey."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/blog/"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://djpowerwashing.net/blog/index.html#webpage",
+          "url": "https://djpowerwashing.net/blog/index.html",
+          "name": "Power Washing Blog: Tips & Advice | D&J Power Washing",
+          "description": "Power washing tips and seasonal advice from D&J Power Washing, a family-owned company based in Saddle Brook and serving homes and businesses across New Jersey.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/blog/index.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://djpowerwashing.net/blog/index.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

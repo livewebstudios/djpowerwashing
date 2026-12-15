@@ -1,0 +1,55 @@
+---
+// One layout for every page: head (Seo), season bar, header, mobile menu, <main>, footer, scripts.
+// Session 1 keeps today's look: main.css and main.js unchanged from the static site.
+import site from '../data/site.json';
+import Seo from '../components/Seo.astro';
+import SeasonBar from '../components/SeasonBar.astro';
+import Header from '../components/Header.astro';
+import MobileDrawer from '../components/MobileDrawer.astro';
+import Footer from '../components/Footer.astro';
+import type { PageRecord } from '../lib/pages';
+import { prefix } from '../lib/paths';
+interface Props { rec: PageRecord }
+const { rec } = Astro.props;
+const p = rec.headExtra.some((x) => x.meta === 'base') ? '' : prefix(rec.path);
+const verify = rec.headExtra.find((x) => x.meta === 'google-site-verification');
+const identity = rec.headExtra.find((x) => x.script);
+const gtag = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${site.ga4}');
+  `;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">{rec.headExtra.some((x) => x.meta === 'base') && <Fragment set:html={'\n  <base href="/">'} />}{verify && <Fragment set:html={`\n  <meta name="google-site-verification" content="${verify.content}">`} />}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<Seo rec={rec} slot="top" />
+  <link rel="icon" href={`${p}images/favicon.png`}>
+<Fragment set:html={rec.preload.map((src) => `  <link rel="preload" as="image" href="${p + src}">\n`).join('')} />  <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/inter-latin-400-normal.woff2`} crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/montserrat-latin-700-normal.woff2`} crossorigin>
+  <link rel="stylesheet" href={`${p}assets/css/fonts.css`}>
+  <link rel="stylesheet" href={`${p}assets/css/main.css`}>
+<Fragment set:html={identity ? `  <script src="${identity.script}"></script>\n` : ''} />
+<Seo rec={rec} slot="social" />
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4}`}></script>
+  <script is:inline set:html={gtag}></script>
+</head>
+<body class={rec.bodyClass ?? undefined}>
+<a class="skip-link" href="#main">Skip to main content</a>
+<SeasonBar page={rec.path} />
+
+<Header page={rec.path} phone={rec.phone} />
+<MobileDrawer page={rec.path} phone={rec.phone} />
+
+<main id="main"><slot /></main>
+
+<Footer page={rec.path} phone={rec.phone} />
+
+<script is:inline src={`${p}assets/js/main.js`}></script>
+{rec.scripts.map((s) => (s.src ? <script is:inline src={p + s.src}></script> : <script is:inline set:html={s.inline}></script>))}
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/middlesex-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Middlesex County, NJ | D&J Power Washing",
+  "description": "Power washing in Middlesex County, NJ: Edison, Woodbridge, New Brunswick, Piscataway and the Turnpike corridor. Homes, rentals, warehouses. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Middlesex County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Middlesex County, NJ: Edison, Woodbridge, New Brunswick, Piscataway and the Turnpike corridor. Homes, rentals, warehouses. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html",
+          "name": "Power Washing in Middlesex County, NJ | D&J Power Washing",
+          "description": "Power washing in Middlesex County, NJ: Edison, Woodbridge, New Brunswick, Piscataway and the Turnpike corridor. Homes, rentals, warehouses. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#service",
+          "name": "Power washing in Middlesex County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Middlesex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html",
+          "description": "Power washing in Middlesex County, NJ: Edison, Woodbridge, New Brunswick, Piscataway and the Turnpike corridor. Homes, rentals, warehouses. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Middlesex County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975. That line reaches our crew for Central Jersey, the Shore and South Jersey. Our (201) 917-8510 number covers North Jersey."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you wash warehouses and commercial buildings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Commercial building washes are one of our 12 services: walls, entrances, loading areas, sidewalks and storefronts. We schedule the work around your hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean an apartment building or a rental house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We work for homeowners, landlords and property managers. Tell us how many units or buildings and we'll price it after we see the property."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is soft washing safe for vinyl siding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Soft washing uses low pressure and a cleaning solution, so it cleans vinyl without forcing water behind the panels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you charge for estimates?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Estimates are free and come in writing before any work is scheduled."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Middlesex County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/middlesex-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

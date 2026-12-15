@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/ocean-city-nj.html",
+  "type": "town",
+  "title": "Power Washing in Ocean City, NJ | D&J Power Washing",
+  "description": "Power washing in Ocean City, NJ, the Cape May County barrier island. Shore rentals, duplexes, decks, salt film and storefronts. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/ocean-city-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Ocean City, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Ocean City, NJ, the Cape May County barrier island. Shore rentals, duplexes, decks, salt film and storefronts. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/ocean-city-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/ocean-city-nj.html",
+          "name": "Power Washing in Ocean City, NJ | D&J Power Washing",
+          "description": "Power washing in Ocean City, NJ, the Cape May County barrier island. Shore rentals, duplexes, decks, salt film and storefronts. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#service",
+          "name": "Power washing in Ocean City, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Ocean City, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Cape May County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/ocean-city-nj.html",
+          "description": "Power washing in Ocean City, NJ, the Cape May County barrier island. Shore rentals, duplexes, decks, salt film and storefronts. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/ocean-city-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Ocean City in Ocean County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Ocean City is in Cape May County. Ocean County is farther north. Our Cape May County page covers the island's county."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a duplex when only one owner calls?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, we can wash one side. Washing both sides together keeps the siding matching, so we can quote it either way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you get a rental ready before the season?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Siding, decks, windows, walks and gutters. We start with a free written estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the soft wash safe near my plantings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We use biodegradable solutions and rinse and protect plants while we work."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number covers Ocean City?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975, our crew for Central Jersey, the Shore and South Jersey. John and Danielle also answer (201) 917-8510."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/ocean-city-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cape May County",
+              "item": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Ocean City, NJ",
+              "item": "https://djpowerwashing.net/service-areas/ocean-city-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

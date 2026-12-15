@@ -1,0 +1,103 @@
+{
+  "name": "D&J Power Washing LLC & More",
+  "short": "D&J Power Washing",
+  "site": "https://djpowerwashing.net/",
+  "email": "djpwllc@gmail.com",
+  "facebook": "https://www.facebook.com/djpwllc/",
+  "ga4": "G-WXBYWX8SWL",
+  "formspree": "https://formspree.io/f/xkoyobad",
+  "hours": "Open 24/7, 7 days a week",
+  "base": "Based in Saddle Brook, NJ",
+  "since": "Family-owned exterior cleaning since 2009. Based in Saddle Brook. Serving all of New Jersey.",
+  "phones": {
+    "north": { "tel": "2019178510", "display": "(201) 917-8510", "label": "North Jersey" },
+    "south": { "tel": "7327666975", "display": "(732) 766-6975", "label": "Central, Shore & South Jersey" }
+  },
+  "services": [
+    { "slug": "soft-house-wash", "name": "Soft House Wash", "mega": "Soft House Wash", "short": "Soft House Wash", "group": "residential" },
+    { "slug": "driveway-patio-cleaning", "name": "Driveway, Patio & Sidewalk Cleaning", "mega": "Driveway, Patio & Sidewalk", "short": "Driveway & Patio", "group": "residential" },
+    { "slug": "deck-paver-cleaning", "name": "Deck & Paver Cleaning", "mega": "Deck & Paver Cleaning", "short": "Deck & Paver", "group": "residential" },
+    { "slug": "gutter-cleaning", "name": "Gutter Cleaning", "mega": "Gutter Cleaning", "short": "Gutter Cleaning", "group": "residential" },
+    { "slug": "window-cleaning", "name": "Window Cleaning", "mega": "Window Cleaning", "short": "Window Cleaning", "group": "residential" },
+    { "slug": "solar-panel-cleaning", "name": "Solar Panel Cleaning", "mega": "Solar Panel Cleaning", "short": "Solar Panel Cleaning", "group": "residential" },
+    { "slug": "commercial-building-wash", "name": "Commercial Building Wash", "mega": "Commercial Building Wash", "short": "Commercial Wash", "group": "specialty" },
+    { "slug": "dryer-vent-cleaning", "name": "Dryer Vent Cleaning", "mega": "Dryer Vent Cleaning", "short": "Dryer Vent Cleaning", "group": "specialty" },
+    { "slug": "awning-cleaning", "name": "Awning Cleaning", "mega": "Awning Cleaning", "short": "Awning Cleaning", "group": "specialty" },
+    { "slug": "downspout-jetting", "name": "Perimeter Downspout Jetting", "mega": "Perimeter Downspout Jetting", "short": "Downspout Jetting", "group": "specialty" },
+    { "slug": "christmas-light-installation", "name": "Christmas Light Installation", "mega": "Christmas Light Installation", "short": "Christmas Lights", "group": "specialty" },
+    { "slug": "snow-removal", "name": "Snow Removal", "mega": "Snow Removal", "short": "Snow Removal", "group": "specialty" }
+  ],
+  "nav": {
+    "megaGroups": [
+      { "label": "Residential", "services": ["soft-house-wash", "driveway-patio-cleaning", "deck-paver-cleaning", "gutter-cleaning", "window-cleaning", "solar-panel-cleaning"] },
+      { "label": "Specialty & Seasonal", "services": ["commercial-building-wash", "dryer-vent-cleaning", "awning-cleaning", "downspout-jetting", "christmas-light-installation", "snow-removal"] }
+    ],
+    "servicesFoot": "12 services · All of New Jersey",
+    "areasFoot": "All 21 counties · Two crews · Based in Saddle Brook",
+    "townsLabel": "Bergen County towns",
+    "megaTowns": ["saddle-brook-nj", "rochelle-park-nj", "lodi-nj", "garfield-nj", "elmwood-park-nj", "paramus-nj", "fair-lawn-nj", "hackensack-nj", "maywood-nj", "hasbrouck-heights-nj", "wood-ridge-nj", "wallington-nj", "lyndhurst-nj"],
+    "drawerMain": [
+      ["index.html", "Home"], ["services.html", "All Services"], ["service-areas.html", "Service Areas"],
+      ["gallery.html", "Gallery"], ["beforeafter.html", "Before & After"], ["about.html", "About"],
+      ["faq.html", "FAQ"], ["blog/index.html", "Blog"], ["contact.html", "Contact"]
+    ],
+    "drawerGroups": [
+      { "label": "Residential", "links": [
+        ["soft-house-wash", "Soft House Wash"], ["driveway-patio-cleaning", "Driveway & Patio"], ["deck-paver-cleaning", "Deck & Paver"],
+        ["gutter-cleaning", "Gutter Cleaning"], ["window-cleaning", "Window Cleaning"], ["solar-panel-cleaning", "Solar Panel Cleaning"],
+        ["dryer-vent-cleaning", "Dryer Vent Cleaning"] ] },
+      { "label": "Commercial & Seasonal", "links": [
+        ["commercial-building-wash", "Commercial Building Wash"], ["christmas-light-installation", "Christmas Lights"], ["snow-removal", "Snow Removal"] ] }
+    ]
+  },
+  "footerServices": ["soft-house-wash", "driveway-patio-cleaning", "deck-paver-cleaning", "gutter-cleaning", "commercial-building-wash", "christmas-light-installation", "snow-removal"],
+  "regions": [
+    { "id": "north-jersey", "name": "North Jersey", "phone": "north", "color": "#067586",
+      "counties": [
+        { "slug": "bergen-county-nj", "name": "Bergen", "star": true }, { "slug": "passaic-county-nj", "name": "Passaic" },
+        { "slug": "hudson-county-nj", "name": "Hudson" }, { "slug": "essex-county-nj", "name": "Essex" },
+        { "slug": "morris-county-nj", "name": "Morris" }, { "slug": "sussex-county-nj", "name": "Sussex" },
+        { "slug": "warren-county-nj", "name": "Warren" } ] },
+    { "id": "central-jersey", "name": "Central Jersey", "phone": "south", "color": "#1F3050",
+      "counties": [
+        { "slug": "union-county-nj", "name": "Union" }, { "slug": "middlesex-county-nj", "name": "Middlesex" },
+        { "slug": "somerset-county-nj", "name": "Somerset" }, { "slug": "hunterdon-county-nj", "name": "Hunterdon" },
+        { "slug": "mercer-county-nj", "name": "Mercer" } ] },
+    { "id": "jersey-shore", "name": "Jersey Shore", "phone": "south", "color": "#0BBCD4",
+      "counties": [ { "slug": "monmouth-county-nj", "name": "Monmouth" }, { "slug": "ocean-county-nj", "name": "Ocean" } ] },
+    { "id": "south-jersey", "name": "South Jersey", "phone": "south", "color": "#9A3412",
+      "counties": [
+        { "slug": "burlington-county-nj", "name": "Burlington" }, { "slug": "camden-county-nj", "name": "Camden" },
+        { "slug": "gloucester-county-nj", "name": "Gloucester" }, { "slug": "atlantic-county-nj", "name": "Atlantic" },
+        { "slug": "cape-may-county-nj", "name": "Cape May" }, { "slug": "cumberland-county-nj", "name": "Cumberland" },
+        { "slug": "salem-county-nj", "name": "Salem" } ] }
+  ],
+  "towns": [
+    { "slug": "saddle-brook-nj", "name": "Saddle Brook", "county": "bergen-county-nj", "star": true },
+    { "slug": "rochelle-park-nj", "name": "Rochelle Park", "county": "bergen-county-nj" },
+    { "slug": "lodi-nj", "name": "Lodi", "county": "bergen-county-nj" },
+    { "slug": "garfield-nj", "name": "Garfield", "county": "bergen-county-nj" },
+    { "slug": "elmwood-park-nj", "name": "Elmwood Park", "county": "bergen-county-nj" },
+    { "slug": "paramus-nj", "name": "Paramus", "county": "bergen-county-nj" },
+    { "slug": "fair-lawn-nj", "name": "Fair Lawn", "county": "bergen-county-nj" },
+    { "slug": "hackensack-nj", "name": "Hackensack", "county": "bergen-county-nj" },
+    { "slug": "maywood-nj", "name": "Maywood", "county": "bergen-county-nj" },
+    { "slug": "hasbrouck-heights-nj", "name": "Hasbrouck Heights", "county": "bergen-county-nj" },
+    { "slug": "wood-ridge-nj", "name": "Wood-Ridge", "county": "bergen-county-nj" },
+    { "slug": "wallington-nj", "name": "Wallington", "county": "bergen-county-nj" },
+    { "slug": "lyndhurst-nj", "name": "Lyndhurst", "county": "bergen-county-nj" },
+    { "slug": "montclair-nj", "name": "Montclair", "county": "essex-county-nj" },
+    { "slug": "morristown-nj", "name": "Morristown", "county": "morris-county-nj" },
+    { "slug": "summit-nj", "name": "Summit", "county": "union-county-nj" },
+    { "slug": "westfield-nj", "name": "Westfield", "county": "union-county-nj" },
+    { "slug": "princeton-nj", "name": "Princeton", "county": "mercer-county-nj" },
+    { "slug": "red-bank-nj", "name": "Red Bank", "county": "monmouth-county-nj" },
+    { "slug": "freehold-nj", "name": "Freehold", "county": "monmouth-county-nj" },
+    { "slug": "union-beach-nj", "name": "Union Beach", "county": "monmouth-county-nj" },
+    { "slug": "toms-river-nj", "name": "Toms River", "county": "ocean-county-nj" },
+    { "slug": "point-pleasant-beach-nj", "name": "Point Pleasant Beach", "county": "ocean-county-nj" },
+    { "slug": "ocean-city-nj", "name": "Ocean City", "county": "cape-may-county-nj" },
+    { "slug": "cherry-hill-nj", "name": "Cherry Hill", "county": "camden-county-nj" },
+    { "slug": "haddonfield-nj", "name": "Haddonfield", "county": "camden-county-nj" }
+  ]
+}

@@ -1,11 +1,12 @@
-# D&J Power Washing: Netlify build settings.
-# The build prerenders the blog (blog/<slug>.html) from _content/posts.json, renders the
-# blog index list, and writes sitemap.xml. Node stdlib only; no npm install needed.
-# Decap CMS saves commit to main, and every commit to main runs this build.
+# D&J Power Washing: Netlify build settings (Astro).
+# `npm run build` renders every page into dist/: the ported pages, the blog posts from
+# _content/posts.json (Decap CMS writes it; each save commits to main and runs this build),
+# and /sitemap.xml. Everything in public/ (images, admin, _redirects, robots.txt, CSS, JS,
+# fonts) is copied to dist/ at the same path.
 
 [build]
-  command = "node scripts/build.mjs"
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"

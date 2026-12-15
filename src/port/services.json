@@ -1,0 +1,97 @@
+{
+  "path": "services.html",
+  "type": "services-hub",
+  "title": "Power Washing Services in New Jersey | D&J Power Washing",
+  "description": "Soft house wash, driveway and paver cleaning, gutters, commercial washing, Christmas lights and snow removal across New Jersey. Family-owned. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/services.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing Services Across New Jersey | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "12 residential and commercial exterior cleaning services. Based in Saddle Brook. Serving all of New Jersey."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/services.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://djpowerwashing.net/services.html#webpage",
+          "url": "https://djpowerwashing.net/services.html",
+          "name": "Power Washing Services in New Jersey | D&J Power Washing",
+          "description": "Soft house wash, driveway and paver cleaning, gutters, commercial washing, Christmas lights and snow removal across New Jersey. Family-owned. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/services.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://djpowerwashing.net/services.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

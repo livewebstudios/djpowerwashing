@@ -1,0 +1,176 @@
+{
+  "path": "service-areas/essex-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Essex County, NJ | D&J Power Washing",
+  "description": "Power washing in Essex County, NJ: Newark, Montclair, Bloomfield, West Orange, Livingston and more. Homes and businesses. Family-owned. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/essex-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Essex County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Essex County, NJ: Newark, Montclair, Bloomfield, West Orange, Livingston and more. Homes and businesses. Family-owned. Free estimates."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/essex-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/essex-county-nj.html",
+          "name": "Power Washing in Essex County, NJ | D&J Power Washing",
+          "description": "Power washing in Essex County, NJ: Newark, Montclair, Bloomfield, West Orange, Livingston and more. Homes and businesses. Family-owned. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#service",
+          "name": "Power washing in Essex County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Essex County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/essex-county-nj.html",
+          "description": "Power washing in Essex County, NJ: Newark, Montclair, Bloomfield, West Orange, Livingston and more. Homes and businesses. Family-owned. Free estimates."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/essex-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you clean an older house with wood trim and original details?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Older wood, painted trim and stucco get a soft wash at low pressure. We match the method to the surface so nothing gets stripped or gouged."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will you protect my landscaping?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We use biodegradable cleaning solutions and rinse and protect plants before and during the job."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean multi-family buildings in Newark and the Oranges?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Two-families, apartment buildings and mixed-use buildings. Let us know about access and parking."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you handle commercial properties on the main avenues?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Storefronts, sidewalks, awnings and building washes, timed around your hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Essex County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510. That's our North Jersey line, and the estimate is free."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/essex-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Essex County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/essex-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

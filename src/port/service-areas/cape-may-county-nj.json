@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/cape-may-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Cape May County, NJ | D&J Power Washing",
+  "description": "Power washing in Cape May County, NJ: Ocean City, the Wildwoods, Avalon, Stone Harbor and Cape May. Siding, decks, rentals. (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Cape May County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Cape May County, NJ: Ocean City, the Wildwoods, Avalon, Stone Harbor and Cape May. Siding, decks, rentals. (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html",
+          "name": "Power Washing in Cape May County, NJ | D&J Power Washing",
+          "description": "Power washing in Cape May County, NJ: Ocean City, the Wildwoods, Avalon, Stone Harbor and Cape May. Siding, decks, rentals. (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#service",
+          "name": "Power washing in Cape May County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Cape May County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html",
+          "description": "Power washing in Cape May County, NJ: Ocean City, the Wildwoods, Avalon, Stone Harbor and Cape May. Siding, decks, rentals. (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you travel to Cape May County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All 16 municipalities, from Ocean City to Cape May Point. Call (732) 766-6975, the line for the Shore and South Jersey."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you wash an old Victorian without hurting the paint?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Painted wood gets a soft wash at low pressure. We don't point a high-pressure tip at old trim."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you get my rental ready before the season starts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tell us your turnover dates and what the house needs, and we'll schedule the work before guests arrive."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean motels, restaurants and shops?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We do commercial building washes, storefronts, sidewalks and awnings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you charge for an estimate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Estimates are free and written, so you know the price before any work starts."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which phone number covers Cape May County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975, the line for the Shore, South Jersey and Central Jersey. Our (201) 917-8510 number reaches us too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the wash hurt the plantings around my house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. We use biodegradable solutions, and we rinse and cover plants before and during the job."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cape May County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/cape-may-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

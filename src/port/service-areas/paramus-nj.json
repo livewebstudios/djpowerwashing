@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/paramus-nj.html",
+  "type": "town",
+  "title": "Power Washing in Paramus, NJ | D&J Power Washing",
+  "description": "Paramus house washing, driveways and retail building cleaning, scheduled around borough work rules. Family run from Saddle Brook. Free estimate: (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/paramus-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Paramus, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Paramus house washing, driveways and retail building cleaning, scheduled around borough work rules. Family run from Saddle Brook. Free estimate: (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/paramus-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/paramus-nj.html",
+          "name": "Power Washing in Paramus, NJ | D&J Power Washing",
+          "description": "Paramus house washing, driveways and retail building cleaning, scheduled around borough work rules. Family run from Saddle Brook. Free estimate: (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#service",
+          "name": "Power washing in Paramus, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Paramus, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/paramus-nj.html",
+          "description": "Paramus house washing, driveways and retail building cleaning, scheduled around borough work rules. Family run from Saddle Brook. Free estimate: (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/paramus-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you work in Paramus on a Sunday?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The borough restricts most business on Sundays, so we plan Paramus jobs for Monday through Saturday."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you start early or stay late at my house?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paramus does not allow contractor work in residential zones between 7:00 p.m. and 7:00 a.m., so residential jobs run during the day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you clean retail buildings on Route 17 or Route 4?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Facades, entrances, glass, awnings and sidewalks. Tell us your hours and we will plan around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will a soft wash work on my siding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Low pressure and a cleaning solution remove mildew and dirt. We keep high pressure for concrete and pavers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call for Paramus?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510 reaches the North Jersey crew in Saddle Brook. The 732 line connects too."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/paramus-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Paramus, NJ",
+              "item": "https://djpowerwashing.net/service-areas/paramus-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

@@ -1,0 +1,192 @@
+{
+  "path": "service-areas/cumberland-county-nj.html",
+  "type": "county",
+  "title": "Power Washing in Cumberland County, NJ | D&J Power Washing",
+  "description": "Power washing in Cumberland County, NJ: Vineland, Millville, Bridgeton and the bayshore. Homes, farms and businesses. Call (732) 766-6975.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Cumberland County, NJ | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Power washing in Cumberland County, NJ: Vineland, Millville, Bridgeton and the bayshore. Homes, farms and businesses. Call (732) 766-6975."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html",
+          "name": "Power Washing in Cumberland County, NJ | D&J Power Washing",
+          "description": "Power washing in Cumberland County, NJ: Vineland, Millville, Bridgeton and the bayshore. Homes, farms and businesses. Call (732) 766-6975.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#service",
+          "name": "Power washing in Cumberland County, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Cumberland County, NJ",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "New Jersey"
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html",
+          "description": "Power washing in Cumberland County, NJ: Vineland, Millville, Bridgeton and the bayshore. Homes, farms and businesses. Call (732) 766-6975."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you come out to Cumberland County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It's part of South Jersey, which our 732 crew covers. Call (732) 766-6975."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean an old house in Bridgeton without stripping the paint?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Older painted wood gets a soft wash at low pressure. High pressure is for concrete, not trim."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work for farms and farm businesses?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We do commercial building washes, so offices, stands and other farm business buildings are covered. Tell us what you have and we'll put it in the estimate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "My siding turns green every summer. Why?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually algae or mildew, which grows where the wall stays damp. A soft wash kills it at the root, so it takes longer to come back than if it's only rinsed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the estimate free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Free and in writing, before any work starts."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Cumberland County?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(732) 766-6975 reaches the crew for South Jersey. The (201) 917-8510 line in Saddle Brook gets you to us too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the cleaning solution safe around gardens?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It's biodegradable, and we rinse and protect plants before and during the job."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cumberland County, NJ",
+              "item": "https://djpowerwashing.net/service-areas/cumberland-county-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "south",
+  "scripts": []
+}

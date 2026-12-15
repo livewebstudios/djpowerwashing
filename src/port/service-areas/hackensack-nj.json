@@ -1,0 +1,186 @@
+{
+  "path": "service-areas/hackensack-nj.html",
+  "type": "town",
+  "title": "Power Washing in Hackensack, NJ | Free Estimates | D&J",
+  "description": "Soft washing for Hackensack houses, apartment buildings and Main Street storefronts. Family-owned, based in Saddle Brook. Free estimates: (201) 917-8510.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Power Washing in Hackensack, NJ | Free Estimates | D&J"
+    },
+    {
+      "property": "og:description",
+      "content": "Soft washing for Hackensack houses, apartment buildings and Main Street storefronts. Family-owned, based in Saddle Brook. Free estimates: (201) 917-8510."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/service-areas/hackensack-nj.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-default.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#webpage",
+          "url": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+          "name": "Power Washing in Hackensack, NJ | Free Estimates | D&J",
+          "description": "Soft washing for Hackensack houses, apartment buildings and Main Street storefronts. Family-owned, based in Saddle Brook. Free estimates: (201) 917-8510.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#service",
+          "name": "Power washing in Hackensack, NJ",
+          "serviceType": "Power washing and exterior cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Hackensack, NJ",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bergen County, NJ",
+              "containedInPlace": {
+                "@type": "State",
+                "name": "New Jersey"
+              }
+            }
+          },
+          "url": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+          "description": "Soft washing for Hackensack houses, apartment buildings and Main Street storefronts. Family-owned, based in Saddle Brook. Free estimates: (201) 917-8510."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#faq",
+          "url": "https://djpowerwashing.net/service-areas/hackensack-nj.html",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you work on apartment and condo buildings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Facades, entrances, sidewalks and garage areas. Property managers can get one written estimate for the whole site."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean a Main Street storefront before we open?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tell us your hours when you call and we will plan the work around them."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will washing damage old brick?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not the way we do it. Masonry and painted trim get low pressure and the right cleaner. We save high pressure for concrete."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you clean up after the brook floods?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once the water is gone we can wash silt off foundations, siding, driveways and walks. Call and describe what you see."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which number do I call from Hackensack?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "(201) 917-8510. That is the North Jersey crew in Saddle Brook. The 732 line reaches us too."
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/service-areas/hackensack-nj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://djpowerwashing.net/service-areas.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bergen County",
+              "item": "https://djpowerwashing.net/service-areas/bergen-county-nj.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Hackensack, NJ",
+              "item": "https://djpowerwashing.net/service-areas/hackensack-nj.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": []
+}

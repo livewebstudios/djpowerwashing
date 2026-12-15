@@ -1,0 +1,10 @@
+---
+// The 21 county pages and 26 town pages.
+import PortedPage from '../../components/PortedPage.astro';
+import { pathsIn } from '../../lib/pages';
+export function getStaticPaths() {
+  return pathsIn('service-areas', ['county', 'town']).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+---
+<PortedPage page={`service-areas/${slug}.html`} />

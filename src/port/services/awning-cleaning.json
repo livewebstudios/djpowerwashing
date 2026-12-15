@@ -1,0 +1,125 @@
+{
+  "path": "services/awning-cleaning.html",
+  "type": "service",
+  "title": "Awning Cleaning in New Jersey | D&J Power Washing",
+  "description": "Professional awning cleaning across New Jersey. D&J Power Washing safely cleans fabric and metal awnings on homes and storefronts. Free estimates.",
+  "robots": "index, follow",
+  "canonical": "https://djpowerwashing.net/services/awning-cleaning.html",
+  "meta": [
+    {
+      "property": "og:title",
+      "content": "Awning Cleaning in New Jersey | D&J Power Washing"
+    },
+    {
+      "property": "og:description",
+      "content": "Fabric and metal awning cleaning for homes and storefronts. Based in Saddle Brook. Serving all of New Jersey."
+    },
+    {
+      "property": "og:image",
+      "content": "https://djpowerwashing.net/images/og/og-awning-cleaning.jpg"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "D&J Power Washing: based in Saddle Brook, serving all of New Jersey. (201) 917-8510 and (732) 766-6975."
+    },
+    {
+      "property": "og:url",
+      "content": "https://djpowerwashing.net/services/awning-cleaning.html"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://djpowerwashing.net/images/og/og-awning-cleaning.jpg"
+    }
+  ],
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://djpowerwashing.net/services/awning-cleaning.html#webpage",
+          "url": "https://djpowerwashing.net/services/awning-cleaning.html",
+          "name": "Awning Cleaning in New Jersey | D&J Power Washing",
+          "description": "Professional awning cleaning across New Jersey. D&J Power Washing safely cleans fabric and metal awnings on homes and storefronts. Free estimates.",
+          "isPartOf": {
+            "@id": "https://djpowerwashing.net/#website"
+          },
+          "about": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "publisher": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@id": "https://djpowerwashing.net/services/awning-cleaning.html#service"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://djpowerwashing.net/services/awning-cleaning.html#service",
+          "name": "Awning Cleaning",
+          "serviceType": "Awning Cleaning",
+          "provider": {
+            "@id": "https://djpowerwashing.net/#business"
+          },
+          "areaServed": {
+            "@type": "State",
+            "name": "New Jersey"
+          },
+          "url": "https://djpowerwashing.net/services/awning-cleaning.html",
+          "description": "Professional awning cleaning across New Jersey. D&J Power Washing safely cleans fabric and metal awnings on homes and storefronts. Free estimates."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://djpowerwashing.net/services/awning-cleaning.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://djpowerwashing.net/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://djpowerwashing.net/services.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Awning Cleaning",
+              "item": "https://djpowerwashing.net/services/awning-cleaning.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preload": [],
+  "headExtra": [],
+  "bodyClass": null,
+  "phone": "north",
+  "scripts": [
+    {
+      "src": "assets/js/hero-banner-animation.js"
+    }
+  ]
+}

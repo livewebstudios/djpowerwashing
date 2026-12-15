@@ -16,6 +16,10 @@ $RECYCLE.BIN/
 .claude/
 node_modules/
 
+# Astro build output and cache
+dist/
+.astro/
+
 # Generated at deploy by scripts/build.mjs (netlify.toml)
 blog/*.html
 !blog/index.html
