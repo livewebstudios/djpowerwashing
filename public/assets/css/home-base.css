@@ -113,10 +113,10 @@ main { padding-top: 0; }
   font: 700 12.5px/1.3 var(--font-body);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--teal-dark);
+  color: var(--sf-ey, var(--teal-dark));
 }
-.hb-h2 { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.02em; }
-.hb-lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: var(--hb-soft); }
+.hb-h2 { font-family: var(--font-display); font-weight: 700; color: var(--sf-h, var(--ink)); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.02em; }
+.hb-lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: var(--sf-soft, var(--hb-soft)); }
 
 /* ---------- BUTTONS ---------- */
 .hb-btn {
@@ -624,7 +624,7 @@ main { padding-top: 0; }
 .sf-wash { --wl-stroke: var(--white); }
 .sf-white { --wl-stroke: var(--sky-soft); }
 /* Anything white on a surface keeps today's card colours */
-.on-card { --sf-h: initial; --sf-t: initial; --sf-soft: initial; --sf-ey: initial; --sf-a: initial; --sf-ring: initial; }
+.on-card, .hb-card { --sf-h: initial; --sf-t: initial; --sf-soft: initial; --sf-ey: initial; --sf-a: initial; --sf-ring: initial; }
 
 /* ---------- THE WATERLINE ----------
    The lower band is pulled up over the band above by --wl-h and its top is masked to a curve,
@@ -676,23 +676,23 @@ main { padding-top: 0; }
 .bd-dark .bd-img { mix-blend-mode: normal; }
 
 /* ---------- THE NJ LOCATOR ---------- */
-.loc-card {
+.lmap-card {
   margin: 0; display: flex; align-items: center; justify-content: center; height: 340px; padding: 20px;
   border-radius: 26px; background: var(--white); border: 1px solid var(--hb-line); box-shadow: var(--card-shadow);
 }
-.loc { display: block; flex: none; height: 100%; width: auto; max-width: 100%; overflow: visible; }
-.loc path { stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
-.loc-out { fill: var(--sky-wash); }
-.loc-reg, .loc-me-base { fill: var(--sky); }
-.loc-me { fill: var(--cobalt); }
-.loc .loc-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 0; }
-.loc-star circle { fill: var(--rust); stroke: var(--white); stroke-width: 2.5; }
-.loc-star path { fill: var(--white); stroke: none; }
-.loc-pin circle { fill: var(--white); stroke: var(--ink); stroke-width: 3; }
-.loc-pin .loc-pin-dot { fill: var(--ink); stroke: none; }
-.loc-regions .loc-base path { fill: var(--sky-wash); }
-.loc-r-north path { fill: var(--r-north); } .loc-r-central path { fill: var(--r-central); }
-.loc-r-shore path { fill: var(--r-shore); } .loc-r-south path { fill: var(--r-south); }
+.lmap { display: block; flex: none; height: 100%; width: auto; max-width: 100%; overflow: visible; }
+.lmap path { stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
+.lmap-out { fill: var(--sky-wash); }
+.lmap-reg, .lmap-me-base { fill: var(--sky); }
+.lmap-me { fill: var(--cobalt); }
+.lmap .lmap-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 0; }
+.lmap-star circle { fill: var(--rust); stroke: var(--white); stroke-width: 2.5; }
+.lmap-star path { fill: var(--white); stroke: none; }
+.lmap-pin circle { fill: var(--white); stroke: var(--ink); stroke-width: 3; }
+.lmap-pin .lmap-pin-dot { fill: var(--ink); stroke: none; }
+.lmap-regions .lmap-base path { fill: var(--sky-wash); }
+.lmap-r-north path { fill: var(--r-north); } .lmap-r-central path { fill: var(--r-central); }
+.lmap-r-shore path { fill: var(--r-shore); } .lmap-r-south path { fill: var(--r-south); }
 
 /* ---------- PROGRESS LINE (chapter rail, blog posts): pure CSS, tied to the page scroll ---------- */
 .mo-progress { display: none; }
@@ -725,13 +725,13 @@ html.mo [data-draw] { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: s
 html.mo [data-draw].in { stroke-dashoffset: 0; }
 /* The locator, once its card is in: the county fills, the route draws from Saddle Brook, the pin lands;
    in regions mode the four regions fill in order north, central, shore, south. */
-html.mo .loc-card:not(.in) :is(.loc-me, .loc-pin, .loc-r) { opacity: 0; }
-html.mo .loc-card.in .loc-me { animation: mo-fade .7s var(--ease) .35s backwards; }
-html.mo .loc-card .loc-route { transition-delay: .8s; }
-html.mo .loc-card.in .loc-pin { animation: mo-pin .6s var(--ease-out) 1.7s backwards; }
-html.mo .loc-card.in .loc-r { animation: mo-fade .6s var(--ease) backwards; }
-html.mo .loc-card.in .loc-r-north { animation-delay: .3s; } html.mo .loc-card.in .loc-r-central { animation-delay: .65s; }
-html.mo .loc-card.in .loc-r-shore { animation-delay: 1s; } html.mo .loc-card.in .loc-r-south { animation-delay: 1.35s; }
+html.mo .lmap-card:not(.in) :is(.lmap-me, .lmap-pin, .lmap-r) { opacity: 0; }
+html.mo .lmap-card.in .lmap-me { animation: mo-fade .7s var(--ease) .35s backwards; }
+html.mo .lmap-card .lmap-route { transition-delay: .8s; }
+html.mo .lmap-card.in .lmap-pin { animation: mo-pin .6s var(--ease-out) 1.7s backwards; }
+html.mo .lmap-card.in .lmap-r { animation: mo-fade .6s var(--ease) backwards; }
+html.mo .lmap-card.in .lmap-r-north { animation-delay: .3s; } html.mo .lmap-card.in .lmap-r-central { animation-delay: .65s; }
+html.mo .lmap-card.in .lmap-r-shore { animation-delay: 1s; } html.mo .lmap-card.in .lmap-r-south { animation-delay: 1.35s; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

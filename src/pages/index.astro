@@ -8,6 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SeasonBand from '../components/SeasonBand.astro';
 import SeasonPill from '../components/SeasonPill.astro';
 import BeforeAfter from '../components/BeforeAfter.tsx';
+import Locator from '../components/Locator.astro';
+import Waterline from '../components/Waterline.astro';
+import { panorama, backdrop } from '../lib/media';
 import site from '../data/site.json';
 import { getPage } from '../lib/pages';
 import { seasonOn } from '../lib/season';
@@ -96,6 +99,9 @@ const img = (src: string) => r(`images/${src}`);
 const set = (name: string) => `${img(`derived/${name}-640.jpg`)} 640w, ${img(`derived/${name}-960.jpg`)} 960w, ${img(`${name}.jpg`)} 1376w`;
 const HERO_SIZES = '(max-width: 767px) calc(100vw - 60px), min(1312px, 100vw - 64px)';
 const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640px, 600px';
+// Media and motion pass (section 7, Home): surfaces, the waterline between every two bands, water
+// textures and the neighborhood panorama. Markup and words stay; only classes and decorative nodes.
+const p = '';
 ---
 <BaseLayout rec={rec}>
   <Fragment slot="head">
@@ -166,7 +172,7 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   <SeasonBand page={page} />
 
   <!-- ========== WHY D&J ========== -->
-  <section class="hb-sec hb-why" aria-labelledby="why-h">
+  <section class="band hb-sec hb-why sf-white wl wl-1" aria-labelledby="why-h"><Waterline variant={0} />
     <div class="hb-c why-grid">
       <div class="why-copy">
         <span class="hb-ey" data-rise>The D&amp;J Difference</span>
@@ -197,9 +203,9 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== STATS ========== -->
-  <section class="hb-stats-sec" aria-label="D&amp;J Power Washing by the numbers">
+  <section class="band hb-stats-sec sf-cobalt has-bd wl wl-2" aria-label="D&amp;J Power Washing by the numbers"><Waterline variant={1} /><Fragment set:html={backdrop(p, 'bd-ripple-cobalt', 30)} />
     <div class="hb-c">
-      <div class="hb-card hb-stats">
+      <div class="hb-stats">
 {stats.map((s) => (
         <div class="stat" data-rise><div class="num" data-count={s.to} data-dec={s.dec}><span class="n">{s.n}</span><span class="sym">{s.sym}</span></div><div class="lbl">{s.lbl}</div></div>
 ))}
@@ -208,7 +214,7 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== SERVICES ========== -->
-  <section class="hb-sec hb-services" aria-labelledby="svc-h">
+  <section class="band hb-sec hb-services sf-wash wl wl-3" aria-labelledby="svc-h"><Waterline variant={2} />
     <div class="hb-c">
       <div class="hb-hd">
         <div class="hd-copy">
@@ -238,7 +244,7 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== HOW IT WORKS (new section, words from the site) ========== -->
-  <section class="hb-sec hb-how" aria-labelledby="how-h" data-parity-add="how-it-works">
+  <section class="band hb-sec hb-how sf-sky has-pano wl wl-1 wl-m" aria-labelledby="how-h" data-parity-add="how-it-works"><Waterline variant={0} mirror />
     <div class="hb-c">
       <span class="hb-ey" data-rise>How It Works</span>
       <h2 id="how-h" class="hb-h2" data-rise>Spotless in Three Easy Steps</h2>
@@ -251,10 +257,11 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
       </ol>
       </div>
     </div>
+    <Fragment set:html={panorama(p, 'ill-neighborhood')} />
   </section>
 
   <!-- ========== BEFORE & AFTER ========== -->
-  <section class="hb-sec hb-ba" aria-labelledby="ba-h">
+  <section class="band hb-sec hb-ba sf-deep has-bd wl wl-2 wl-m" aria-labelledby="ba-h"><Waterline variant={1} mirror /><Fragment set:html={backdrop(p, 'bd-deep-water', 45)} />
     <div class="hb-c">
       <div class="hb-hd">
         <div class="hd-copy">
@@ -291,13 +298,14 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== SERVICE AREAS ========== -->
-  <section class="hb-sec hb-areas" aria-labelledby="areas-h">
+  <section class="band hb-sec hb-areas sf-sky wl wl-3" aria-labelledby="areas-h"><Waterline variant={2} />
     <div class="hb-c">
       <div class="areas-box hb-card">
         <div class="areas-left">
           <span class="hb-ey" data-rise>All 21 Counties</span>
           <h2 id="areas-h" class="hb-h2" data-rise>Based in Saddle Brook. Serving All of New Jersey.</h2>
           <p class="hb-lead" data-rise>Home base is Saddle Brook, and the crews go statewide. North Jersey calls <a href={`tel:${N.tel}`}>{N.display}</a>. Central Jersey, the Shore and South Jersey call <a href={`tel:${S.tel}`}>{S.display}</a>.</p>
+          <Locator mode="regions" class="areas-loc" />
           <div class="area-chips" data-rise>
 {countyTags.map(([slug, name]) => (<Fragment><a href={r(`service-areas/${slug}.html`)} class="hb-chip">{name}</a>{'\n            '}</Fragment>))}
 {townTags.map((slug) => (<Fragment><a href={r(`service-areas/${slug}.html`)} class={`hb-chip${slug === 'saddle-brook-nj' ? ' is-star' : ''}`}>{townName[slug]}</a>{'\n            '}</Fragment>))}
@@ -328,7 +336,7 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== REVIEWS ========== -->
-  <section class="hb-sec hb-reviews" aria-labelledby="rev-h">
+  <section class="band hb-sec hb-reviews sf-white has-bd bd-top wl wl-1" aria-labelledby="rev-h"><Waterline variant={0} /><Fragment set:html={backdrop(p, 'bd-droplets-sky', 35)} />
     <div class="hb-c">
       <div class="rev-head">
         <span class="hb-ey" data-rise>Word of Mouth</span>
@@ -353,8 +361,8 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
   </section>
 
   <!-- ========== CTA BAND ========== -->
-  <section class="hb-cta-sec" aria-labelledby="cta-h">
-    <div class="hb-cta hb-dark" id="cta-band" data-rise>
+  <section class="band hb-cta-sec sf-wash wl wl-2" aria-labelledby="cta-h"><Waterline variant={1} />
+    <div class="hb-cta hb-dark has-bd" id="cta-band" data-rise><Fragment set:html={backdrop(p, 'bd-deep-water', 40)} />
       <span class="cta-ic" aria-hidden="true"><Fragment set:html={I.home} /></span>
       <div class="cta-copy">
         <span class="hb-ey">Ready When You Are</span>

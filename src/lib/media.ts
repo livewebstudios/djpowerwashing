@@ -111,16 +111,16 @@ export type LocatorMode = 'county' | 'town' | 'regions';
 export function locator(mode: LocatorMode, county?: string): string {
   const m = mapData();
   const [sx, sy] = m.star;
-  const star = `<g class="loc-star"><circle cx="${sx}" cy="${sy}" r="9"/><path d="M${sx} ${(sy - 6).toFixed(1)}l1.7 3.6 3.9.4-2.9 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.7 3.9-.4z"/></g>`;
+  const star = `<g class="lmap-star"><circle cx="${sx}" cy="${sy}" r="9"/><path d="M${sx} ${(sy - 6).toFixed(1)}l1.7 3.6 3.9.4-2.9 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.7 3.9-.4z"/></g>`;
   if (mode === 'regions') {
     const order = ['north', 'central', 'shore', 'south'];
     const base = m.counties.map((c) => `<path d="${c.d}"/>`).join('');
-    const groups = order.map((r) => `<g class="loc-r loc-r-${r}">${m.counties.filter((c) => c.region === r).map((c) => `<path d="${c.d}"/>`).join('')}</g>`).join('');
-    return `<svg class="loc loc-regions" viewBox="${m.viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="loc-base">${base}</g>${groups}${star}</svg>`;
+    const groups = order.map((r) => `<g class="lmap-r lmap-r-${r}">${m.counties.filter((c) => c.region === r).map((c) => `<path d="${c.d}"/>`).join('')}</g>`).join('');
+    return `<svg class="lmap lmap-regions" viewBox="${m.viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="lmap-base">${base}</g>${groups}${star}</svg>`;
   }
   const me = m.counties.find((c) => c.slug === county);
   if (!me) throw new Error(`media.ts: locator has no county ${county}`);
-  const base = m.counties.map((c) => `<path class="${c.slug === me.slug ? 'loc-me-base' : c.region === me.region ? 'loc-reg' : 'loc-out'}" d="${c.d}"/>`).join('');
+  const base = m.counties.map((c) => `<path class="${c.slug === me.slug ? 'lmap-me-base' : c.region === me.region ? 'lmap-reg' : 'lmap-out'}" d="${c.d}"/>`).join('');
   // A curved route from Saddle Brook to the county's centre (the average of its path points).
   // On Bergen the star is inside the county: no route.
   let route = '';
@@ -128,15 +128,15 @@ export function locator(mode: LocatorMode, county?: string): string {
     const dx = me.cx - sx, dy = me.cy - sy, len = Math.hypot(dx, dy);
     const k = Math.min(0.22, 60 / Math.max(len, 1) + 0.08);
     const qx = (sx + me.cx) / 2 - dy * k, qy = (sy + me.cy) / 2 + dx * k;
-    route = `<path class="loc-route" data-draw pathLength="1" d="M${sx} ${sy}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${me.cx} ${me.cy}"/>`;
+    route = `<path class="lmap-route" data-draw pathLength="1" d="M${sx} ${sy}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${me.cx} ${me.cy}"/>`;
   }
-  const pin = mode === 'town' ? `<g class="loc-pin"><circle cx="${me.cx}" cy="${me.cy}" r="11"/><circle class="loc-pin-dot" cx="${me.cx}" cy="${me.cy}" r="4"/></g>` : '';
-  return `<svg class="loc loc-${mode}" viewBox="${m.viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="loc-base">${base}</g><path class="loc-me" d="${me.d}"/>${route}${star}${pin}</svg>`;
+  const pin = mode === 'town' ? `<g class="lmap-pin"><circle cx="${me.cx}" cy="${me.cy}" r="11"/><circle class="lmap-pin-dot" cx="${me.cx}" cy="${me.cy}" r="4"/></g>` : '';
+  return `<svg class="lmap lmap-${mode}" viewBox="${m.viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="lmap-base">${base}</g><path class="lmap-me" d="${me.d}"/>${route}${star}${pin}</svg>`;
 }
 
 /** The locator in its white rounded card. */
 export function locatorCard(mode: LocatorMode, county?: string, cls = ''): string {
-  return `<figure class="loc-card${cls ? ` ${cls}` : ''}" aria-hidden="true" data-surface>${locator(mode, county)}</figure>`;
+  return `<figure class="lmap-card${cls ? ` ${cls}` : ''}" aria-hidden="true" data-surface>${locator(mode, county)}</figure>`;
 }
 
 /** The county page slug for a county or town page path. */

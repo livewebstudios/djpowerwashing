@@ -101,8 +101,14 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
     heroMedia = panorama(p, art.name, { mirror: art.mirror });
     heroBand = ' has-pano';
   }
+  if (type === 'gallery') { heroMedia = backdrop(p, 'bd-wet-pavers', 35, { hero: true }); heroBand = ` has-bd${bdBlend('sky')}`; }
+  if (type === 'blog-index') { heroMedia = panorama(p, 'ill-main-street'); heroBand = ' has-pano'; }
+  // An illustration card at right in the hero (services hub; Contact from 1024px).
+  const HERO_ILL: Record<string, string> = { 'services-hub': 'ill-equipment', contact: 'ill-estimate' };
+  const heroIll = HERO_ILL[type] ? `\n    <div class="ph-ill${type === 'contact' ? ' ph-ill-wide' : ''}">${illCard(p, HERO_ILL[type], { sizes: '(min-width: 1024px) 460px, calc(100vw - 40px)' })}</div>` : '';
+  if (heroIll) heroClass += ' ph-has-ill';
   html = html.replace(/<section class="page-hero">\s*(?:<span class="glow-top" aria-hidden="true"><\/span>\s*)?<div class="container">([\s\S]*?)<\/div>\s*<\/section>/, (_m, inner) => {
-    const hero = `<section class="${holidayHero ? '' : 'band '}page-hero ph${holidayHero ? '' : ' sf-sky'}${heroClass}${heroBand}">${heroMedia}\n  <span class="ph-circle" aria-hidden="true"></span>\n  <div class="container ph-grid">\n    <div class="ph-text">${inner}</div>${photo ? `\n    <figure class="ph-photo" data-surface>${photo}</figure>` : ''}\n  </div>\n</section>`;
+    const hero = `<section class="${holidayHero ? '' : 'band '}page-hero ph${holidayHero ? '' : ' sf-sky'}${heroClass}${heroBand}">${heroMedia}\n  <span class="ph-circle" aria-hidden="true"></span>\n  <div class="container ph-grid">\n    <div class="ph-text">${inner}</div>${photo ? `\n    <figure class="ph-photo" data-surface>${photo}</figure>` : ''}${heroIll}\n  </div>\n</section>`;
     // The in-season Christmas hero stays the rounded ink card; the sky band is a wrapper around it.
     return holidayHero ? `<div class="band ph-band sf-sky">\n${hero}\n</div>` : hero;
   });
@@ -188,6 +194,21 @@ function roleOf(sec: string): Role {
 const ROLE_SF: Record<string, Partial<Record<Role, Sf>>> = {
   service: { related: 'white', cta: 'wash' },
   county: { top: 'wash', faq: 'white', cta: 'sky', nearby: 'wash' },
+  'services-hub': { top: 'wash', cta: 'white' },
+  'area-hub': { cta: 'sky' },
+};
+// Bands known by their id (the service areas hub, section 7): surface and the panorama on the bottom edge.
+const ID_SF: Record<string, Record<string, { sf: Sf; pano?: [string, boolean] }>> = {
+  'area-hub': {
+    map: { sf: 'white' },
+    'north-jersey': { sf: 'wash', pano: ['ill-neighborhood', false] },
+    'central-jersey': { sf: 'white', pano: ['ill-main-street', false] },
+    'jersey-shore': { sf: 'sky', pano: ['ill-shore', false] },
+    'south-jersey': { sf: 'white', pano: ['ill-neighborhood', true] },
+    'bergen-towns': { sf: 'wash' },
+    'town-pages': { sf: 'white' },
+  },
+  'services-hub': { 'all-services': { sf: 'wash' } },
 };
 ROLE_SF.town = ROLE_SF.county;
 
@@ -197,14 +218,15 @@ function surfaceSections(rec: PageRecord, html: string, p: string): string {
   return html.replace(/<section class="(section(?: alt)?(?: nearby)?(?: region-section)?|container)"((?: id="[^"]*")?)>([\s\S]*?)<\/section>|<(section|div) class="band [^"]*\bsf-(\w+)/g, (whole, cls, id, body, _el, bandSf) => {
     if (bandSf) { prev = bandSf as Sf; return whole; }
     const role = roleOf(whole);
-    let sf: Sf = table[role] ?? (/\balt\b/.test(cls) ? 'wash' : 'white');
+    const byId = ID_SF[rec.type]?.[(id.match(/id="([^"]*)"/) || [])[1]];
+    let sf: Sf = byId?.sf ?? table[role] ?? (/\balt\b/.test(cls) ? 'wash' : 'white');
     if (sf === prev) sf = sf === 'white' ? 'wash' : 'white';
     prev = sf;
     let inner = body;
     let extra = '';
     if (role === 'cta') {
       // The rounded gradient card keeps its shape and gets a water texture inside.
-      const bd = rec.type === 'service' ? backdrop(p, 'bd-ripple-cobalt', 25) : backdrop(p, 'bd-deep-water', 40);
+      const bd = rec.type === 'service' || rec.type === 'services-hub' ? backdrop(p, 'bd-ripple-cobalt', 25) : backdrop(p, 'bd-deep-water', 40);
       inner = inner.replace('<div class="cta-banner">', `<div class="cta-banner has-bd bd-dark">${bd}`);
     }
     if (role === 'faq' && (rec.type === 'county' || rec.type === 'town')) {
@@ -213,6 +235,7 @@ function surfaceSections(rec: PageRecord, html: string, p: string): string {
       inner = `${m[1]}<div class="faq-cols"><div class="faq-main">${m[2]}</div><div class="faq-side"><div class="ch-stick">${illCard(p, 'ill-equipment', { cls: 'faq-ill', sizes: '(min-width: 1024px) 400px, 1px' })}</div></div></div>${m[3]}`;
       extra = ' faq-band';
     }
+    if (byId?.pano) { inner += panorama(p, byId.pano[0], { mirror: byId.pano[1] }); extra += ' has-pano'; }
     const rest = cls.replace(/^section|^container/, '').replace(/\balt\b/, '').replace(/\s+/g, ' ').trim();
     const base = cls.startsWith('container') ? 'section stats-band' : 'section';
     return `<section class="band ${base}${rest ? ` ${rest}` : ''} sf-${sf}${extra}"${id}>${inner}</section>`;

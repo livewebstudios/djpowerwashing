@@ -495,6 +495,15 @@ html.mo .ph-text { animation: mo-rise var(--dur-rise) var(--ease-out) .05s backw
 .ph-band { padding: 0 0 clamp(40px, 5vw, 64px); }
 main .page-hero.has-pano { --pano-h: 220px; }
 @media (max-width: 767px) { main .page-hero.has-pano { --pano-h: 110px; } }
+/* An illustration card at right in the hero (services hub, Contact, 404). From 900px only, so the
+   LCP element on phones stays the hero text, as before. */
+.ph-ill { display: none; }
+.ph-ill .ill-card { width: 100%; max-width: 440px; }
+@media (min-width: 900px) {
+  .ph-ill { display: block; justify-self: end; width: 100%; max-width: 440px; }
+  .ph-has-ill .ph-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 440px); gap: 56px; }
+}
+@media (max-width: 1023px) { .ph-ill-wide { display: none; } .ph-has-ill:has(.ph-ill-wide) .ph-grid { grid-template-columns: 1fr; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .ph-circle { animation: mo-drift-y linear both; animation-timeline: view(); }
@@ -531,7 +540,7 @@ main .sf-cobalt.chapter h2, main .sf-cobalt .est-statement h3 { font-size: clamp
 .ch-intro { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .ch-intro .ch-text { max-width: 62ch; }
 main .ch-intro .ch-text > p:first-of-type { font-size: 19px; line-height: 1.65; color: var(--sf-h, var(--ink)); }
-.ch-media .ill-card, .ch-media .loc-card { width: 100%; max-width: 520px; margin-inline: auto; }
+.ch-media .ill-card, .ch-media .lmap-card { width: 100%; max-width: 520px; margin-inline: auto; }
 @media (min-width: 1024px) {
   .ch-intro { grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); }
 }
@@ -724,7 +733,7 @@ html.has-rail { scroll-padding-top: calc(var(--header-h) + var(--rail-h, 60px) +
 @media (max-width: 767px) {
   .ill-card .ill-frame { aspect-ratio: 16 / 10; }
   .ill-card .ill-frame img { height: 100%; object-fit: cover; }
-  .loc-card { height: 300px; }
+  .lmap-card { height: 300px; }
 }
 
 /* ---------- REDUCED MOTION ---------- */
