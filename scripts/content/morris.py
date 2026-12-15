@@ -7,7 +7,7 @@ PAGE = {
     'photo_needed': 'Morris County job photo',
     'title': 'Power Washing in Morris County, NJ | D&amp;J Power Washing',
     'desc': ('Power washing in Morris County, NJ: Morristown, Parsippany, Randolph, Denville and the lake towns. '
-             'Mildew on shaded siding, decks, pavers. Call (201) 917-8510.'),
+             'Shaded siding, decks, pavers. Call (201) 917-8510.'),
     'h1': 'Power Washing in Morris County, NJ',
     'lead': ('Wooded lots, lake houses and busy town centers from Morristown to Mount Olive. Our North Jersey crew '
              'covers all of Morris County. Call (201) 917-8510 for a free estimate.'),

@@ -7,7 +7,7 @@ PAGE = {
     'photo_needed': 'Middlesex County job photo',
     'title': 'Power Washing in Middlesex County, NJ | D&amp;J Power Washing',
     'desc': ('Power washing in Middlesex County, NJ: Edison, Woodbridge, New Brunswick, Piscataway and the '
-             'Turnpike corridor. Homes, apartments, warehouses. (732) 766-6975.'),
+             'Turnpike corridor. Homes, rentals, warehouses. (732) 766-6975.'),
     'h1': 'Power Washing in Middlesex County, NJ',
     'lead': ('Single-family streets, garden apartments, college rentals and warehouse parks, all in one county. Our '
              'Central Jersey crew covers every part of Middlesex. Call (732) 766-6975 for a free estimate.'),

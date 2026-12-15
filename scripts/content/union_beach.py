@@ -7,7 +7,7 @@ PAGE = {
     'photo_needed': 'Union Beach / Bayshore job photo',
     'title': 'Power Washing in Union Beach, NJ | D&amp;J Power Washing',
     'desc': ('Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, '
-             'driveways and storm cleanup on the Bayshore. Call (732) 766-6975.'),
+             'driveways and storm cleanup. Call (732) 766-6975.'),
     'h1': 'Power Washing in Union Beach, NJ',
     'lead': ('A small Bayshore borough on Raritan Bay, in Monmouth County. Our Shore crew cleans homes and '
              'businesses here. Call (732) 766-6975 for a free estimate.'),

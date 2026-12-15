@@ -279,6 +279,8 @@ p  { color: var(--text); }
 /* Opens on hover, or when its toggle button is pressed (keyboard / touch): .open is set by main.js. */
 .nav-item:hover .nav-dropdown,
 .nav-item.open .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+/* Opened from the keyboard: become focusable at once (no 0.2s visibility delay before Tab can enter). */
+.nav-item.open .nav-dropdown { transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s; }
 
 .nav-dropdown a {
   display: block;

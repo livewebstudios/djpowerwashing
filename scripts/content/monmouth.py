@@ -7,7 +7,7 @@ PAGE = {
     'photo_needed': 'Monmouth County job photo',
     'title': 'Power Washing in Monmouth County, NJ | D&amp;J Power Washing',
     'desc': ('Power washing in Monmouth County, NJ, from the Bayshore to Asbury Park and Freehold. Soft house '
-             'washes, decks, pavers and salt film. Shore crew: (732) 766-6975.'),
+             'washes, decks, pavers and salt film. Call (732) 766-6975.'),
     'h1': 'Power Washing in Monmouth County, NJ',
     'lead': ('Bayshore streets, oceanfront towns and the neighborhoods around Freehold. Our Shore crew covers all '
              '53 municipalities in Monmouth County. Call (732) 766-6975 for a free estimate.'),
