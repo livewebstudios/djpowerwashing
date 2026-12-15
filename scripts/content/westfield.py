@@ -110,7 +110,7 @@ PAGE = {
          'We do. We handle commercial building washes, exterior windows and awnings for businesses. Call and we '
          'will come price it.'),
         ('Will the cleaning solution hurt my lawn or shrubs?',
-         'Our solutions are biodegradable, and we rinse and protect plants before and after we wash.'),
+         'Our cleaning solutions are biodegradable, and we rinse and protect plants before and after we wash.'),
         ('Which number do I call from Westfield?',
          '(732) 766-6975, our crew for Central Jersey, the Shore and South Jersey. (201) 917-8510 also reaches us.'),
     ],

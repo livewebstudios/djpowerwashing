@@ -89,7 +89,7 @@ PAGE = {
     'why': [
         ('Owner-Run', 'John and Danielle run the business and stand behind the work themselves.'),
         ('One Call for Mixed Properties', 'A house, a storefront and a big apartment building each get the method that fits, from the same crew.'),
-        ('Plant-Safe Solutions', 'Biodegradable cleaners, and we rinse and protect the plantings around your building.'),
+        ('Plant-Safe Cleaning', 'Biodegradable cleaners, and we rinse and protect the plantings around your building.'),
         ('Free Written Estimates', 'We walk the property, then put the price in writing before any work starts.'),
     ],
 

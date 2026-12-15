@@ -141,7 +141,7 @@ PAGE = {
         ('Can you clean my storefront on Ridge Road?',
          'Yes. Glass, awning, facade and the sidewalk out front, with the timing worked around your hours.'),
         ('Is your soap safe for my garden?',
-         'Our solutions are biodegradable, and we rinse plants and grass before and after the wash.'),
+         'Our cleaning solutions are biodegradable, and we rinse plants and grass before and after the wash.'),
         ('Which phone number is for Lyndhurst?',
          'Call (201) 917-8510, the North Jersey crew. You can also reach us on (732) 766-6975.'),
     ],

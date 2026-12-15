@@ -106,7 +106,7 @@ PAGE = {
          'Yes. We wash homes and do commercial work, and we can clean siding, decks, walks and windows on a rental. '
          'Call (732) 766-6975 to set up a free estimate.'),
         ('Will soft washing hurt the plants by my porch?',
-         'No. Our solutions are biodegradable, and we rinse and protect your plants before and after.'),
+         'No. Our cleaning solutions are biodegradable, and we rinse and protect your plants before and after.'),
         ('Do you clean businesses near the water?',
          'Yes. Building fronts, awnings and windows are part of what we do for businesses.'),
         ('Who runs D&amp;J?',

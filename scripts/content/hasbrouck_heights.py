@@ -138,7 +138,7 @@ PAGE = {
          'Yes. Building fronts, sidewalks, parking areas, awnings and windows. Tell us your hours and we will plan '
          'around them.'),
         ('Is the soap safe for my plants?',
-         'Our solutions are biodegradable. We soak and rinse plants around the house before and after we wash.'),
+         'Our cleaning solutions are biodegradable. We soak and rinse plants around the house before and after we wash.'),
         ('What number should I call from Hasbrouck Heights?',
          '(201) 917-8510, the North Jersey line. Our other number, (732) 766-6975, also reaches us.'),
     ],

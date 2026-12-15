@@ -140,7 +140,7 @@ PAGE = {
          "We can't change the street, but we can make sure your gutters, downspouts and buried leaders are clear, "
          "so roof water drains away from the house instead of adding to the problem."),
         ('Will the cleaning solution hurt my lawn or garden?',
-         'No. Our solutions are biodegradable, and we wet and rinse plants and grass around the house before and '
+         'No. Our cleaning solutions are biodegradable, and we wet and rinse plants and grass around the house before and '
          'after the wash.'),
         ('Which number do I call from Maywood?',
          '(201) 917-8510 for our North Jersey crew in Saddle Brook. If you dial (732) 766-6975 instead, it still '

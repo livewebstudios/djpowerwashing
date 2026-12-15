@@ -46,7 +46,7 @@ def main(only):
         main_ = re.search(r'<main.*?</main>', H[t], re.S).group(0)
         vis = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', '', main_, flags=re.S)))
         body = len(re.findall(r"[A-Za-z0-9'&]+", vis))
-        em = vis.count('—')
+        em = vis.count('\u2014')
         kills = [k for k in KILL if re.search(r'\b' + re.escape(k) + r'\b', vis, re.I)]
         flag = []
         if len(W[t]) < 900: flag.append('SHORT')
