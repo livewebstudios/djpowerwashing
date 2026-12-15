@@ -47,7 +47,7 @@ BLURBS = {
     'Hunterdon': 'Flemington, Clinton, Lambertville, Readington, Raritan Township. Homes, barns and long driveways in western Central Jersey.',
     'Mercer': 'Trenton, Princeton, Hamilton, Ewing, Lawrence, Hopewell. From the state capital to Princeton\'s stone and brick.',
     'Monmouth': 'Freehold, Red Bank, Long Branch, Asbury Park, Middletown, Union Beach. Bayshore and oceanfront towns alike.',
-    'Burlington': 'Mount Holly, Moorestown, Mount Laurel, Medford, Burlington City, Willingboro. The largest county in New Jersey by area.',
+    'Burlington': 'Mount Holly, Moorestown, Mount Laurel, Medford, Burlington City, Willingboro. The largest county in New Jersey by land area.',
     'Camden': 'Camden, Cherry Hill, Haddonfield, Collingswood, Voorhees, Gloucester Township. Neighborhoods across the river from Philadelphia.',
     'Gloucester': 'Woodbury, Glassboro, Deptford, Washington Township, Harrison Township, West Deptford. Subdivisions and farmland edges.',
     'Atlantic': 'Atlantic City, Egg Harbor Township, Hammonton, Galloway, Margate, Ventnor. Shore homes, inland towns and hospitality properties.',
