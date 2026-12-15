@@ -4,6 +4,7 @@ Every local fact is from _handoff/session2/sources_county_research.md (USACE, NJ
 PAGE = {
     'slug': 'union-beach-nj',
     'crumb': 'Union Beach, NJ',
+    'town_of': 'Monmouth',
     'photo_needed': 'Union Beach / Bayshore job photo',
     'title': 'Power Washing in Union Beach, NJ | D&amp;J Power Washing',
     'desc': ('Power washing in Union Beach, NJ, on Raritan Bay in Monmouth County. Soft house washes, decks, '

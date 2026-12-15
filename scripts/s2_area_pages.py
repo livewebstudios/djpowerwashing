@@ -41,6 +41,24 @@ SERVICES = [  # (slug, name) in the order the service pages list them
 ]
 
 
+# Service thumbnails the Bergen town pages already used (Session 1 flagged them as stock-looking; kept,
+# alt text is the same descriptive alt the services hub uses, with no town claim, per Jon's caption decision).
+THUMBS = {
+    'soft-house-wash': ('softhouse.jpg', 'Soft house wash on a two-story home'),
+    'driveway-patio-cleaning': ('sidewalk.jpg', 'Pressure washing a concrete walkway'),
+    'gutter-cleaning': ('gutter.jpg', 'Gutter being flushed with water'),
+    'deck-paver-cleaning': ('paver.jpg', 'Surface cleaner on a paver patio'),
+    'commercial-building-wash': ('commerica.jpg', 'Pressure washing a commercial storefront'),
+    'christmas-light-installation': ('christmalight.jpg', 'Home lit with white Christmas lights at night'),
+    'window-cleaning': ('exter.jpg', 'Rinsing an exterior window'),
+    'awning-cleaning': ('awning.jpg', 'Cleaning a fabric storefront awning'),
+    'downspout-jetting': ('perimeter.jpg', 'Jetting a downspout drain line'),
+    'dryer-vent-cleaning': ('dryert.jpg', 'Lint blocking an exterior dryer vent'),
+    'solar-panel-cleaning': ('solar.jpg', 'Rinsing rooftop solar panels'),
+    'snow-removal': ('snow.jpg', 'Plow truck clearing snow'),
+}
+
+
 def esc_attr(s):
     return s.replace('"', '&quot;')
 
@@ -107,6 +125,8 @@ def render(P):
 
     # --- crumbs: Home / Service Areas / [County /] Page
     crumbs = [f'<a href="{L("index.html")}">Home</a>', f'<a href="{L("service-areas.html")}">Service Areas</a>']
+    if P.get('town_of'):  # Session 4: town pages show their county in the breadcrumb
+        crumbs.append(f'<a href="{county_href(rel, P["town_of"])}">{P["town_of"]} County</a>')
     crumbs.append(f'<span>{P["crumb"]}</span>')
     crumbs = ' <span class="sep">/</span> '.join(crumbs)
 
@@ -123,9 +143,51 @@ def render(P):
 
     # --- towns (official list, in columns; link the ones that have pages)
     towns = []
+    chips = P.get('towns_style') == 'chips'
     for name in P.get('municipalities') or MUNIS[P['county']]:
         target = P.get('town_links', {}).get(name)
-        towns.append(f'          <li><a href="{L(target)}">{name}</a></li>' if target else f'          <li>{name}</li>')
+        if chips:
+            towns.append(f'          <a class="chip" href="{L(target)}">{name}</a>' if target else f'          <span class="chip">{name}</span>')
+        else:
+            towns.append(f'          <li><a href="{L(target)}">{name}</a></li>' if target else f'          <li>{name}</li>')
+    if chips:
+        towns.append(f'          <a class="chip teal" href="{county_href(rel, P["town_of"])}">All {P["town_of"]} County</a>')
+        towns_block = '        <div class="chip-list u-mt-24">\n' + '\n'.join(towns) + '\n        </div>'
+    else:
+        towns_block = '        <ul class="town-cols">\n' + '\n'.join(towns) + '\n        </ul>'
+
+    # --- Session 4: "Why ... choose D&J" list (Bergen town pages keep this section)
+    why = ''
+    if P.get('why'):
+        why = (f'\n        <h2>{P["why_h2"]}</h2>\n        <ul class="feature-list">\n'
+               + '\n'.join(f'          <li><strong>{a}</strong>{b}</li>' for a, b in P['why'])
+               + '\n        </ul>\n')
+
+    # --- Session 4: the service card grid the Bergen town pages already had (kept, rewritten per town)
+    top = ''
+    if P.get('top'):
+        eyebrow, h2, lead, cards = P['top']
+        cs = []
+        for slug, name, blurb in cards:
+            img, alt = THUMBS[slug]
+            cs.append(f'      <a href="{L("services/" + slug + ".html")}" class="service-card"><div class="thumb">'
+                      f'<img loading="lazy" width="426" height="285" src="{L("images/servicethumbs/" + img)}" alt="{alt}">'
+                      f'</div><div class="body"><h3>{name}</h3><p>{blurb}</p>'
+                      f'<span class="more">See {name.lower().replace("christmas", "Christmas")} &rarr;</span></div></a>')
+        top = f'''
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{h2}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="service-grid">
+{chr(10).join(cs)}
+    </div>
+  </div>
+</section>
+'''
 
     # --- FAQ
     faq = '\n'.join(f'''      <details class="faq-item">
@@ -173,11 +235,10 @@ def render(P):
 {chr(10).join(svc_rows)}
         </ul>
 
+{why}
         <h2 id="towns">{P['towns_h2']}</h2>
-        <p>{P['towns_intro']}</p>
-        <ul class="town-cols">
-{chr(10).join(towns)}
-        </ul>
+{chr(10).join(f'        <p>{p}</p>' for p in ([P['towns_intro']] if isinstance(P['towns_intro'], str) else P['towns_intro']))}
+{towns_block}
 {chr(10).join(f'        <p>{p}</p>' for p in P.get('towns_after', []))}
       </div>
 
@@ -192,8 +253,8 @@ def render(P):
     </div>
   </div>
 </section>
-{extra}
-<section class="section alt" id="faq">
+{extra}{top}
+<section class="section{'' if top else ' alt'}" id="faq">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">{P['faq_eyebrow']}</span>

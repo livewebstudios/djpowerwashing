@@ -12,7 +12,7 @@ No aggregateRating or review markup (decision 10).
 import html
 import json
 import re
-from sitelib import pages, read, write, url_for, SITE, BIZ_ID, FACEBOOK, YELP
+from sitelib import pages, read, write, url_for, SITE, BIZ_ID, FACEBOOK, YELP, TOWN_COUNTY, county_page
 
 WEBSITE_ID = SITE + '#website'
 DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -83,6 +83,13 @@ def breadcrumbs(h, rel):
     for pre, (name, href) in SECTIONS.items():
         if rel.startswith(pre) and rel != href:
             items.append((name, url_for(href)))
+    # Session 4: town pages show their county in the visible breadcrumb; the schema follows it.
+    slug = rel.split('/')[-1].replace('.html', '')
+    if rel.startswith('service-areas/') and slug in TOWN_COUNTY:
+        county = TOWN_COUNTY[slug]
+        crumbs = re.search(r'<div class="crumbs">(.*?)</div>', h, re.S)
+        if crumbs and f'{county} County</a>' in crumbs.group(1):
+            items.append((f'{county} County', url_for(county_page(county))))
     items.append((crumb_name(h, rel), url_for(rel)))
     return {'@type': 'BreadcrumbList', '@id': url_for(rel) + '#breadcrumb',
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u}
@@ -96,7 +103,6 @@ def faq_entities(h):
     return out
 
 
-TOWN_COUNTY = {'union-beach-nj': 'Monmouth'}
 
 
 def place_for(rel, h):
@@ -106,7 +112,7 @@ def place_for(rel, h):
         return {'@type': 'AdministrativeArea', 'name': f'{county} County, NJ', 'containedInPlace': NJ}, f'{county} County, NJ'
     town = head_value(h, r'<span>([^<]*)</span>\s*</div>') or slug
     town = re.sub(r',?\s*NJ$', '', text(town))
-    county = TOWN_COUNTY.get(slug, 'Bergen')  # Session 2: town pages outside Bergen
+    county = TOWN_COUNTY[slug]  # Session 4: every town page is in sitelib.TOWN_COUNTY
     return {'@type': 'City', 'name': f'{town}, NJ',
             'containedInPlace': {'@type': 'AdministrativeArea', 'name': f'{county} County, NJ', 'containedInPlace': NJ}}, f'{town}, NJ'
 

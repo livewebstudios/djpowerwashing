@@ -187,8 +187,27 @@ BERGEN_TOWNS = [
     ('hasbrouck-heights-nj', 'Hasbrouck Heights'), ('wood-ridge-nj', 'Wood-Ridge'), ('wallington-nj', 'Wallington'),
     ('lyndhurst-nj', 'Lyndhurst'),
 ]
+# Session 4: every town page outside Bergen, with its county (Census 2024 Gazetteer).
+OTHER_TOWNS = [
+    ('union-beach-nj', 'Union Beach', 'Monmouth'), ('red-bank-nj', 'Red Bank', 'Monmouth'),
+    ('freehold-nj', 'Freehold', 'Monmouth'), ('morristown-nj', 'Morristown', 'Morris'),
+    ('montclair-nj', 'Montclair', 'Essex'), ('westfield-nj', 'Westfield', 'Union'), ('summit-nj', 'Summit', 'Union'),
+    ('princeton-nj', 'Princeton', 'Mercer'), ('cherry-hill-nj', 'Cherry Hill', 'Camden'),
+    ('haddonfield-nj', 'Haddonfield', 'Camden'), ('toms-river-nj', 'Toms River', 'Ocean'),
+    ('point-pleasant-beach-nj', 'Point Pleasant Beach', 'Ocean'), ('ocean-city-nj', 'Ocean City', 'Cape May'),
+]
+TOWN_COUNTY = {s: 'Bergen' for s, n in BERGEN_TOWNS}
+TOWN_COUNTY.update({s: c for s, n, c in OTHER_TOWNS})
+
+
+def _region_phone(county):
+    for rid, name, phone, counties in REGIONS:
+        if county in counties:
+            return phone
+
+
 # Town pages outside North Jersey (their region's phone goes first).
-TOWNS_732 = {'service-areas/union-beach-nj.html'}
+TOWNS_732 = {f'service-areas/{s}.html' for s, n, c in OTHER_TOWNS if _region_phone(c) == '732'}
 
 
 def county_page(county):
