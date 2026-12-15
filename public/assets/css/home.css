@@ -494,12 +494,24 @@ html.mo .rev .stars { --fill: 0%; }
   .cta-btn { margin-left: auto; }
   .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1023px) {
-  .hb-quote { border-radius: 26px; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px; }
+@media (max-width: 1199px) {
+  /* Quote bar: three fields in a row, the button full width under them */
+  .hb-quote { border-radius: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 12px; }
   .qf { border-right: 0; background: var(--band); border-radius: 16px; }
   .qf select { border-radius: 16px; }
   .q-go { grid-column: 1 / -1; }
   .hb-trust { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Narrower card: the white wash reaches further so the sub line never sits on the photo */
+  .hb-hero::before { background: linear-gradient(100deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .93) 52%, rgba(255, 255, 255, 0) 80%); }
+  .h-sub { max-width: 430px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .qf { padding-left: 8px; column-gap: 10px; }
+  .qf select { padding-left: 58px; font-size: 14px; }
+}
+@media (max-width: 1023px) {
   .why-grid { grid-template-columns: 1fr; gap: 40px; }
   .why-media { order: -1; max-width: 640px; }
   .hb-stats { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
