@@ -1988,11 +1988,13 @@ main .answer a:hover { color: var(--navy); }
   fill: var(--white); pointer-events: none;
   paint-order: stroke; stroke: rgba(10, 22, 40, 0.35); stroke-width: 2px;
 }
-.nj-county.r-shore .nj-label { fill: var(--navy); stroke: rgba(255, 255, 255, 0.35); }
-.nj-county:hover .nj-label, .nj-county:focus-visible .nj-label { fill: var(--white); stroke: rgba(10, 22, 40, 0.35); }
-.nj-county .nj-label.outside,
-.nj-county:hover .nj-label.outside,
-.nj-county:focus-visible .nj-label.outside { fill: var(--navy); stroke: none; }
+.nj-label.r-shore { fill: var(--navy); stroke: rgba(255, 255, 255, 0.35); }
+/* Shore labels are navy on teal; when their county darkens on hover or focus they turn white. */
+.nj-map svg:has([data-county="monmouth"]:hover, [data-county="monmouth"]:focus-visible) .nj-label[data-county="monmouth"],
+.nj-map svg:has([data-county="ocean"]:hover, [data-county="ocean"]:focus-visible) .nj-label[data-county="ocean"] {
+  fill: var(--white); stroke: rgba(10, 22, 40, 0.35);
+}
+.nj-label.outside { fill: var(--navy); stroke: none; }
 .nj-hq { pointer-events: none; }
 .nj-hq circle { fill: var(--orange-ink); stroke: var(--white); stroke-width: 1.5; }
 .nj-hq path { fill: var(--white); }

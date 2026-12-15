@@ -25,9 +25,9 @@ RCLASS = {'north-jersey': 'r-north', 'central-jersey': 'r-central', 'jersey-shor
 LABEL_NUDGE = {
     'Hudson': (16, 4, 'start'), 'Union': (-2, 3, 'middle'), 'Essex': (-6, 0, 'middle'),
     'Bergen': (2, -8, 'middle'), 'Passaic': (-12, -10, 'middle'), 'Camden': (6, 4, 'middle'),
-    'Gloucester': (-6, 0, 'middle'), 'Cape May': (8, 0, 'middle'), 'Ocean': (-14, 0, 'middle'),
+    'Gloucester': (-6, 0, 'middle'), 'Cape May': (6, 6, 'middle'), 'Ocean': (-14, 0, 'middle'),
     'Monmouth': (-4, -6, 'middle'), 'Middlesex': (4, 2, 'middle'), 'Mercer': (-4, 0, 'middle'),
-    'Salem': (4, 0, 'middle'), 'Morris': (0, 6, 'middle'), 'Somerset': (-4, 2, 'middle'), 'Warren': (4, 0, 'middle'),
+    'Salem': (4, 0, 'middle'), 'Morris': (0, 6, 'middle'), 'Somerset': (3, 2, 'middle'), 'Warren': (4, 0, 'middle'),
 }
 
 # Card copy. The seven counties that already had cards keep their exact wording (rule 8).
@@ -80,19 +80,21 @@ def map_svg():
     x, y, w, h = MAP['viewBox']
     w += 18  # room for the Hudson label east of the county
     vb = f'{x} {y} {w} {h}'
-    shapes = []
+    shapes, labels = [], []
     for rid, name, phone, counties in REGIONS:
         for c in counties:
             data = MAP['counties'][c]
             has_page = county_exists(c)
             tip = f'{c} County: {name}' + ('' if has_page else f', call {PHONES[phone][1]}')
             dx, dy, anchor = LABEL_NUDGE.get(c, (0, 0, 'middle'))
+            key = c.lower().replace(' ', '-')
             cls = ' outside' if anchor == 'start' else ''  # label placed beside the county
             shapes.append(
-                f'      <a class="nj-county {RCLASS[rid]}" href="{county_target(c, rid)}" aria-label="{tip}">'
-                f'<title>{tip}</title><path d="{data["d"]}"/>'
-                f'<text x="{data["cx"] + dx:.1f}" y="{data["cy"] + dy:.1f}" text-anchor="{anchor}" class="nj-label{cls}" '
-                f'aria-hidden="true">{c}</text></a>')
+                f'      <a class="nj-county {RCLASS[rid]}" href="{county_target(c, rid)}" aria-label="{tip}" '
+                f'data-county="{key}"><title>{tip}</title><path d="{data["d"]}"/></a>')
+            # Labels go in a later group so no neighboring county is drawn over them.
+            labels.append(f'        <text x="{data["cx"] + dx:.1f}" y="{data["cy"] + dy:.1f}" text-anchor="{anchor}" '
+                          f'class="nj-label {RCLASS[rid]}{cls}" data-county="{key}">{c}</text>')
     sx, sy = MAP['saddleBrook']
     star = (f'      <g class="nj-hq" aria-hidden="true"><circle cx="{sx}" cy="{sy}" r="6.5"/>'
             f'<path d="M{sx} {sy - 4.2}l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></g>')
@@ -100,6 +102,9 @@ def map_svg():
       <svg viewBox="{vb}" width="{w}" height="{h}" role="group" aria-labelledby="nj-map-title">
       <title id="nj-map-title">Map of New Jersey's 21 counties, colored by region. Select a county.</title>
 {chr(10).join(shapes)}
+      <g class="nj-labels" aria-hidden="true">
+{chr(10).join(labels)}
+      </g>
 {star}
       </svg>
       <figcaption>County boundaries: U.S. Census Bureau. The star marks our home base in Saddle Brook.</figcaption>
