@@ -76,11 +76,13 @@ export default function BeforeAfter({ before, after, start = 50, wipe = 'sweep',
   };
 
   const p = Math.round(pos * 10) / 10;
+  // The divider position is a CSS variable set from here (no inline style in the server HTML;
+  // home.css starts every slider at 50%).
+  useEffect(() => { box.current?.style.setProperty('--pos', `${p}%`); }, [p]);
   return (
     <div
       ref={box}
       className={`ba-slider${ready ? ' is-ready' : ''} ${className}`.trim()}
-      style={{ ['--pos' as string]: `${p}%` }}
       onPointerDown={ready ? down : undefined}
       onPointerMove={ready ? move : undefined}
     >

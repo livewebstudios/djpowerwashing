@@ -158,8 +158,8 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
 
     <!-- Trust tiles -->
     <ul class="hb-trust">
-{trust.map(([c, icon, bold, line], i) => (
-      <li class="hb-card trust-tile" data-pop style={`--i:${i}`}><span class={`hb-well ${c}`}><Fragment set:html={icon} /></span><div><b>{bold}</b> <small data-parity-add="trust-lines">{line}</small></div></li>
+{trust.map(([c, icon, bold, line]) => (
+      <li class="hb-card trust-tile" data-pop><span class={`hb-well ${c}`}><Fragment set:html={icon} /></span><div><b>{bold}</b> <small data-parity-add="trust-lines">{line}</small></div></li>
 ))}
     </ul>
   </section>
@@ -184,8 +184,8 @@ const BA_SIZES = '(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 640
       <div class="why-media" data-drift>
         <div class="why-card">
           <BeforeAfter client:visible
-            before={{ src: img('before-vinyl-siding.jpg'), srcSet: set('before-vinyl-siding'), alt: 'Vinyl siding with green algae and grime before a soft house wash', width: 1376, height: 768 }}
-            after={{ src: img('after-vinyl-siding.jpg'), srcSet: set('after-vinyl-siding'), alt: 'The same vinyl siding clean after a soft house wash', width: 1376, height: 768 }}
+            before={{ src: img('before-vinyl-siding.jpg'), srcSet: set('before-vinyl-siding'), alt: 'White split-level house with green algae streaks on the siding', width: 1376, height: 768 }}
+            after={{ src: img('after-vinyl-siding.jpg'), srcSet: set('after-vinyl-siding'), alt: 'The same house with clean white siding', width: 1376, height: 768 }}
             start={50} wipe="reveal-after" sizes={BA_SIZES} label="Soft house wash, before and after: drag or use the arrow keys to compare" className="why-ba" />
           <div class="why-tag" data-parity-add="why-tag"><b>Two crews, all 21 counties</b><small>North {N.display} · Central, Shore &amp; South {S.display}</small></div>
         </div>
