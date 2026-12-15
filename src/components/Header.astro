@@ -4,9 +4,10 @@
 // both numbers stacked (201 first) and the Free Estimate button. Sticky; gains a white background
 // and hairline shadow after 40px of scroll (main.js sets .scrolled).
 //
-// Parity: the header's link set is unchanged. The round phone button is today's header phone link
-// (the page's region number, same anchor text, kept for screen readers); the stacked numbers beside
-// it are plain text so the header gains no new links.
+// Phones: below 1200px the round button is the only phone control (today's header phone link: the
+// page's region number). From 1200px up it is swapped for the same circle as decoration, and both
+// stacked numbers are tel: links (Jon asked for the 732 number to be tappable too), so the header
+// gains one tel: link per page (scripts/parity-allow.json, "header-links").
 import site from '../data/site.json';
 import { rel } from '../lib/paths';
 interface Props { page: string; phone: 'north' | 'south' }
@@ -98,7 +99,8 @@ const cur = (s: string, href: string) => ({
           <Fragment set:html={phoneIcon} />
           <span class="sr-only">{ph.display}</span>
         </a>
-        <span class="header-nums"><span class="hn-1">{site.phones.north.display}</span><span class="hn-2">{site.phones.south.display}</span></span>
+        <span class="header-ico" aria-hidden="true"><Fragment set:html={phoneIcon} /></span>
+        <span class="header-nums"><a class="hn-1" href={`tel:${site.phones.north.tel}`}>{site.phones.north.display}</a><a class="hn-2" href={`tel:${site.phones.south.tel}`}>{site.phones.south.display}</a></span>
       </div>
       <a href={r('contact.html')} class="btn btn-primary header-btn">Free Estimate <span class="arrow">&rarr;</span></a>
       <button class="mobile-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
