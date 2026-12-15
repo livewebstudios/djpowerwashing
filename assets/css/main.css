@@ -1876,3 +1876,10 @@ main .answer a:hover { color: var(--navy); }
   .prose h3 > a { min-height: 44px; display: inline-flex; align-items: center; }
   .footer-bottom .lws-badge { line-height: 1; }
 }
+
+/* Gallery captions: service-area line under the service label */
+.photo-tile figcaption .cap-area { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255,255,255,0.85); }
+@media (max-width: 480px) {
+  .photo-tile figcaption { padding: 10px 10px; }
+  .photo-tile figcaption .cap-area { letter-spacing: 0; }
+}
