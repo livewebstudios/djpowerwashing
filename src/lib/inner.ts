@@ -16,12 +16,14 @@
 //
 // Nothing here may add visible text to <main>: scripts/parity.mjs compares the word sequence.
 import type { PageRecord } from './pages';
+import { addSrcsets, derivedSet } from './images';
 
 export interface SliderProps {
   before: { src: string; alt: string; width: number; height: number };
   after: { src: string; alt: string; width: number; height: number };
   label: string;
   knob: string;
+  wide: boolean;   // the full-width tile (commercial)
 }
 export interface MapCounty { slug: string; region: string; href: string; label: string; d: string }
 export interface MapLabel { x: string; y: string; anchor: string; cls: string; county: string; text: string }
@@ -62,7 +64,7 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
       const src = attr(img, 'src');
       photo = img
         .replace(' loading="lazy"', '')
-        .replace('<img ', `<img fetchpriority="high" decoding="async" srcset="${src.replace('blog/blog-christmas-lights.jpg', 'derived/blog-christmas-lights-720.jpg')} 720w, ${src} 1408w" sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 100vw" `);
+        .replace('<img ', `<img fetchpriority="high" decoding="async" srcset="${derivedSet(src, +attr(img, 'width'))}" sizes="(min-width: 1200px) 560px, (min-width: 900px) 42vw, calc(100vw - 40px)" `);
       // No preload: the browser picks 720w or 1408w from srcset; fetchpriority does the rest.
       heroClass = ' ph-has-photo ph-wide ph-holiday';
     } else {
@@ -132,11 +134,16 @@ export function transformInner(rec: PageRecord, input: string, opts: { inSeason:
       const i = sliders.length;
       const badges = [...whole.slice(0, offset).matchAll(/<span class="svc-badge">([^<]*)<\/span>/g)];
       const name = badges.length ? decode(badges[badges.length - 1][1]) : 'Before and after';
-      sliders.push({ before, after, knob, label: `${name}, before and after: drag or use the arrow keys to compare` });
+      const tiles = [...whole.slice(0, offset).matchAll(/<div class="ba-tile( grid-wide)?">/g)];
+      const wide = !!(tiles.length && tiles[tiles.length - 1][1]);
+      sliders.push({ before, after, knob, wide, label: `${name}, before and after: drag or use the arrow keys to compare` });
       return `<!--ASTRO:Slider${i}-->`;
     });
     must(sliders.length === 5, `expected 5 sliders, got ${sliders.length}`);
   }
+
+  // ---------- Gallery: srcset on the 1376px before and after photos shown as tiles ----------
+  if (type === 'gallery') html = addSrcsets(html, '(min-width: 1360px) 318px, (min-width: 1100px) 24vw, (min-width: 768px) 32vw, 48vw');
 
   return { html, preload, sliders, map };
 }

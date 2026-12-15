@@ -7,6 +7,9 @@
    Tokens come from home-base.css. Built by Live Web Studios.
    ===================================================================== */
 
+/* ---------- TOKENS (inner pages) ---------- */
+:root { --num-gradient: linear-gradient(135deg, var(--teal-dark), var(--teal-deep)); }
+
 /* ---------- LAYOUT AND RHYTHM ---------- */
 main .container { max-width: calc(var(--hb-max) + 2 * var(--hb-gutter)); padding-left: var(--hb-gutter); padding-right: var(--hb-gutter); }
 main .section { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); background: transparent; }
@@ -182,7 +185,7 @@ main .step {
 main .step:hover { box-shadow: var(--card-shadow-hover); }
 main .step .num {
   display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 16px; border-radius: 50%;
-  background: var(--step-gradient); color: var(--white); opacity: 1;
+  background: var(--num-gradient); color: var(--white); opacity: 1;   /* darker than the icon gradient: the number is text (white 5.4:1 at the light end) */
   font: 700 15px/1 var(--font-display); letter-spacing: 0;
   box-shadow: 0 8px 18px rgba(6, 117, 134, .25);
 }
@@ -243,6 +246,7 @@ main .chip.teal { background: var(--teal-tint); border-color: var(--teal-border)
 main .chip.teal:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: var(--white); }
 
 /* Related services as listing cards (service pages) */
+main .img-card { width: 100%; max-width: 426px; border-radius: 26px; box-shadow: 0 22px 50px rgba(15, 35, 64, .12); }   /* never wider than its 426px file */
 main .related { display: grid; gap: 28px; align-items: end; }
 @media (min-width: 900px) { main .related { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
 main .related > div { display: contents; }
@@ -443,7 +447,7 @@ main .map-wrap { border-radius: var(--rad-card); border-color: var(--hb-line); b
 main .photo-grid { gap: 14px; }
 main .photo-tile { border-radius: var(--rad-tile); box-shadow: var(--card-shadow); background: var(--photo-wait); }
 main .photo-tile img { transition: transform var(--dur-zoom) var(--ease); }
-main .photo-tile figcaption { background: linear-gradient(180deg, rgba(15, 35, 64, .45), rgba(15, 35, 64, .92)); padding: 12px 14px; }
+main .photo-tile figcaption { background: linear-gradient(180deg, rgba(15, 35, 64, .8), rgba(15, 35, 64, .94)); padding: 12px 14px; }   /* 0.8 floor: white 12px text stays above 4.5:1 over a white photo */
 main .gallery-section + .gallery-section { margin-top: clamp(48px, 6vw, 80px); }
 
 main .u-mt-neg60 { margin-top: 0; }   /* the B&A stats no longer overlap a dark hero */

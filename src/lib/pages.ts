@@ -10,6 +10,7 @@ export interface PageRecord {
   meta: Array<{ property?: string; name?: string; content: string }>;
   jsonld: unknown[];
   preload: string[];
+  preloadSets?: Array<{ href: string; srcset: string; sizes: string }>;   // responsive preloads, page-relative (Session 3)
   headExtra: Array<{ meta?: string; script?: string; content?: string }>;
   bodyClass: string | null;
   phone: 'north' | 'south';

@@ -15,6 +15,7 @@ import { transformInner } from '../lib/inner';
 import { seasonOn } from '../lib/season';
 import { prefix } from '../lib/paths';
 import { listHtml } from '../lib/blog';
+import { derivedSet } from '../lib/images';
 interface Props { page: string }
 const { rec: base, html: raw } = getPage(Astro.props.page);
 const t = transformInner(base, raw, { inSeason: seasonOn() });
@@ -23,10 +24,7 @@ const rec = { ...base, preload: [...t.preload, ...base.preload], scripts: base.t
 const parts = splitFragment(t.html);
 const p = prefix(rec.path);
 const regionNames = Object.fromEntries(site.regions.map((r) => [r.id.replace(/-jersey$|^jersey-/, ''), r.name]));
-const d = (src: string, w: number) => src.replace(/images\/([a-z-]+)\.jpg$/, `images/derived/$1-${w}.jpg`);
-const hasDerived = (src: string) => /(before|after)-(vinyl-siding|driveway|deck)\.jpg$/.test(src);
-const sliderImg = (i: { src: string; alt: string; width: number; height: number }) =>
-  ({ ...i, srcSet: hasDerived(i.src) ? `${d(i.src, 640)} 640w, ${d(i.src, 960)} 960w, ${i.src} ${i.width}w` : undefined });
+const sliderImg = (i: { src: string; alt: string; width: number; height: number }) => ({ ...i, srcSet: derivedSet(i.src, i.width) });
 ---
 <BaseLayout rec={rec}>{parts.map((part, i) => (i % 2 === 0
   ? <Fragment set:html={part} />
@@ -35,5 +33,5 @@ const sliderImg = (i: { src: string; alt: string; width: number; height: number 
   : part === 'SeasonCallout' ? <SeasonCallout page={rec.path} />
   : part === 'BlogList' ? <Fragment set:html={listHtml()} />
   : part === 'NjMap' && t.map ? <NjMap client:visible {...t.map} phones={site.phones} regionNames={regionNames} />
-  : part.startsWith('Slider') ? (() => { const s = t.sliders[+part.slice(6)]; return <BeforeAfter client:visible before={sliderImg(s.before)} after={sliderImg(s.after)} knob={s.knob} label={s.label} sizes="(min-width: 1200px) 620px, (min-width: 861px) 46vw, 100vw" />; })()
+  : part.startsWith('Slider') ? (() => { const s = t.sliders[+part.slice(6)]; return <BeforeAfter client:visible before={sliderImg(s.before)} after={sliderImg(s.after)} knob={s.knob} label={s.label} sizes={s.wide ? '(min-width: 1360px) 1290px, calc(100vw - 64px)' : '(min-width: 1360px) 620px, (min-width: 861px) 46vw, calc(100vw - 40px)'} />; })()
   : null))}</BaseLayout>
