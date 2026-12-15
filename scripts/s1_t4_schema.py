@@ -53,7 +53,7 @@ BUSINESS = {
 PAGE_TYPES = {
     'index.html': 'WebPage', 'about.html': 'AboutPage', 'contact.html': 'ContactPage', 'faq.html': 'FAQPage',
     'gallery.html': 'CollectionPage', 'BeforeAfter.html': 'CollectionPage', 'services.html': 'CollectionPage',
-    'service-areas.html': 'CollectionPage', 'blog/index.html': 'CollectionPage', 'blog/post.html': 'WebPage',
+    'service-areas.html': 'CollectionPage', 'blog/index.html': 'CollectionPage',
 }
 SECTIONS = {'services/': ('Services', 'services.html'), 'service-areas/': ('Service Areas', 'service-areas.html'),
             'blog/': ('Blog', 'blog/index.html')}
@@ -96,6 +96,9 @@ def faq_entities(h):
     return out
 
 
+TOWN_COUNTY = {'union-beach-nj': 'Monmouth'}
+
+
 def place_for(rel, h):
     slug = rel.split('/')[-1].replace('.html', '')
     if slug.endswith('-county-nj'):
@@ -103,8 +106,9 @@ def place_for(rel, h):
         return {'@type': 'AdministrativeArea', 'name': f'{county} County, NJ', 'containedInPlace': NJ}, f'{county} County, NJ'
     town = head_value(h, r'<span>([^<]*)</span>\s*</div>') or slug
     town = re.sub(r',?\s*NJ$', '', text(town))
+    county = TOWN_COUNTY.get(slug, 'Bergen')  # Session 2: town pages outside Bergen
     return {'@type': 'City', 'name': f'{town}, NJ',
-            'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Bergen County, NJ', 'containedInPlace': NJ}}, f'{town}, NJ'
+            'containedInPlace': {'@type': 'AdministrativeArea', 'name': f'{county} County, NJ', 'containedInPlace': NJ}}, f'{town}, NJ'
 
 
 def graph_for(rel, h):
@@ -136,6 +140,11 @@ def graph_for(rel, h):
                   'serviceType': 'Power washing and exterior cleaning', 'provider': {'@id': BIZ_ID},
                   'areaServed': area, 'url': url, 'description': desc})
         page['mainEntity'] = {'@id': url + '#service'}
+        # Session 2: area pages with a visible FAQ also get FAQPage, built from the visible text.
+        qs = faq_entities(h)
+        if qs:
+            g.append({'@type': 'FAQPage', '@id': url + '#faq', 'url': url, 'isPartOf': {'@id': url + '#webpage'},
+                      'mainEntity': qs, 'inLanguage': 'en-US'})
     g.append(breadcrumbs(h, rel))
     return g
 

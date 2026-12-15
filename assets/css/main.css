@@ -2013,3 +2013,30 @@ main .answer a:hover { color: var(--navy); }
 .region-phone a:hover { color: var(--teal-dark); }
 .area-card.area-card-plain:hover { transform: none; box-shadow: var(--shadow-card); border-color: var(--line); }
 .area-card.area-card-plain .more { align-self: flex-start; }
+
+/* ---------- COUNTY / TOWN PAGES (Session 2) ---------- */
+.prose ul.svc-list li { margin-bottom: 12px; }
+.prose ul.svc-list li a { text-decoration: none; }
+.prose ul.svc-list li a strong { color: var(--teal-dark); }
+.prose ul.svc-list li a:hover strong { color: var(--orange-ink); text-decoration: underline; }
+.prose ul.town-cols { columns: 2; column-gap: 28px; }
+@media (min-width: 600px) { .prose ul.town-cols { columns: 3; } }
+.prose ul.town-cols li { break-inside: avoid; margin-bottom: 8px; font-size: 15px; }
+.nearby .section-head { margin-bottom: 28px; }
+.prose .area-note {
+  padding: 16px 20px; margin-top: 20px;
+  background: var(--teal-light); border-left: 3px solid var(--teal-dark); border-radius: var(--r-sm);
+  font-size: 15.5px;
+}
+/* 44px touch targets on phones for the Session 2 links (footer regions, hub legend and regions) */
+@media (max-width: 767px) {
+  .site-footer a.footer-region-phone,
+  .footer-region-h a,
+  .map-legend .legend-name,
+  .map-legend .legend-meta a,
+  .region-phone a,
+  .area-card.area-card-plain .more,
+  .nearby .chip { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-region-h { margin-bottom: 0; }
+  .site-footer a.footer-region-phone { margin-bottom: 4px; }
+}
