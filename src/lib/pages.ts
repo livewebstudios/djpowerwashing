@@ -42,5 +42,5 @@ export function pathsIn(folder: string, types?: string[]) {
 
 // Split a fragment at its <!--ASTRO:Name--> placeholders: [html, 'Name', html, 'Name', html, ...]
 export function splitFragment(html: string): string[] {
-  return html.split(/<!--ASTRO:([A-Za-z]+)-->/);
+  return html.split(/<!--ASTRO:([A-Za-z0-9]+)-->/);
 }

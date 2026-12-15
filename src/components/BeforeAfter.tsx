@@ -17,6 +17,7 @@ interface Props {
   label: string;           // accessible name for the slider
   className?: string;
   sizes?: string;
+  knob?: string;           // the knob's glyph as text (the Before & After page keeps today's "◀▶"); default an icon
 }
 
 // Keyframes as [time 0..1, position %]
@@ -26,7 +27,7 @@ const PATHS: Record<string, Array<[number, number]>> = {
 };
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export default function BeforeAfter({ before, after, start = 50, wipe = 'sweep', label, className = '', sizes }: Props) {
+export default function BeforeAfter({ before, after, start = 50, wipe = 'sweep', label, className = '', sizes, knob }: Props) {
   const [pos, setPos] = useState(start);
   const [ready, setReady] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -91,10 +92,12 @@ export default function BeforeAfter({ before, after, start = 50, wipe = 'sweep',
         <img className="ba-img ba-before" src={before.src} srcSet={before.srcSet} alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" sizes={sizes} />
       </div>
       <span className="ba-line" aria-hidden="true"></span>
-      <span className="ba-knob" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
+      <span className="ba-lb ba-lb-b">Before</span> <span className="ba-lb ba-lb-a">After</span>{' '}
+      {/* The knob comes after the labels in the HTML (it is positioned, so the order is not visible):
+          where it carries a text glyph, the page reads "Before After ◀▶" as it did before Session 3. */}
+      <span className={`ba-knob${knob ? ' ba-knob-text' : ''}`} aria-hidden="true">
+        {knob ? knob : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>}
       </span>
-      <span className="ba-lb ba-lb-b">Before</span> <span className="ba-lb ba-lb-a">After</span>
       <input
         className="ba-range"
         type="range"

@@ -19,6 +19,8 @@ const p = rec.headExtra.some((x) => x.meta === 'base') ? '' : prefix(rec.path);
 const verify = rec.headExtra.find((x) => x.meta === 'google-site-verification');
 const identity = rec.headExtra.find((x) => x.script);
 const RETIRED = ['assets/js/hero-animation.js', 'assets/js/hero-banner-animation.js'];
+// Session 3: every page but Home gets the inner-page kit (inner.css) and its small script (inner.js).
+const inner = rec.type !== 'home';
 const scripts = rec.scripts.filter((s) => !(s.src && RETIRED.includes(s.src)));
 // fonts.css inlined (one render-blocking request fewer); its url(../fonts/...) become page-relative.
 const fontFaces = fontsCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/url\(\.\.\/fonts\//g, `url(${p}assets/fonts/`).trim();
@@ -43,7 +45,7 @@ const gtag = `
   <link rel="preload" as="font" type="font/woff2" href={`${p}assets/fonts/poppins-latin-700-normal.woff2`} crossorigin>
   <style set:html={fontFaces}></style>
   <link rel="stylesheet" href={`${p}assets/css/main.css`}>
-  <link rel="stylesheet" href={`${p}assets/css/home-base.css`}>
+  <link rel="stylesheet" href={`${p}assets/css/home-base.css`}>{inner && <Fragment set:html={`\n  <link rel="stylesheet" href="${p}assets/css/inner.css">`} />}
   <slot name="head" />
   <noscript><link rel="stylesheet" href={`${p}assets/css/noscript.css`}></noscript>
 {identity && <script is:inline set:html={identityLoader}></script>}
@@ -63,7 +65,7 @@ const gtag = `
 
 <Footer page={rec.path} phone={rec.phone} />
 
-<script is:inline src={`${p}assets/js/main.js`}></script>
+<script is:inline src={`${p}assets/js/main.js`}></script>{inner && <Fragment set:html={`\n<script src="${p}assets/js/inner.js" defer></script>`} />}
 <slot name="end" />
 {scripts.map((s) => (s.src ? <script is:inline src={p + s.src}></script> : <script is:inline set:html={s.inline}></script>))}
 </body>
