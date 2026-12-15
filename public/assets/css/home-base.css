@@ -276,7 +276,7 @@ main { padding-top: 0; }
   display: flex; align-items: center; gap: 20px;
 }
 .site-logo { display: flex; align-items: center; flex-shrink: 0; }
-.site-logo img { height: 54px; width: auto; max-width: none; }
+.site-logo img { height: 88px; width: auto; max-width: none; }   /* bigger (Jon, Dec 15): was 54px; fills the 92px header */
 
 .primary-nav { display: none; }
 @media (min-width: 1024px) {
@@ -428,15 +428,15 @@ main { padding-top: 0; }
   .primary-nav { gap: 0; }
   .nav-link { font-size: 12.5px; letter-spacing: .04em; padding: 10px 4px; }
   .nav-caret { margin-right: 6px; width: 20px; }
-  .site-logo img { height: 48px; }
+  .site-logo img { height: 72px; }
   .site-header .header-btn { padding: 12px 16px; }
 }
 @media (max-width: 1023px) {
-  .site-logo img { height: 50px; }
+  .site-logo img { height: 72px; }
   .header-cta { gap: 10px; }
 }
 @media (max-width: 767px) {
-  .site-logo img { height: 44px; }
+  .site-logo img { height: 62px; }
   .header-call .header-phone { width: 44px; height: 44px; }
   .site-header .header-btn { min-height: 44px; padding: 11px 14px; font-size: 13.5px; }
 }
@@ -444,7 +444,7 @@ main { padding-top: 0; }
   .site-header .container { gap: 8px; }
   .header-cta { gap: 6px; }
   .site-header .header-btn .arrow { display: none; }
-  .site-logo img { height: 40px; }
+  .site-logo img { height: 56px; }
 }
 @media (max-width: 359px) { .header-call { display: none; } }
 
