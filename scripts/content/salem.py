@@ -74,7 +74,7 @@ PAGE = {
     'towns_intro': ('Salem County has 15 municipalities, and we cover every one. This is the full list from the U.S. '
                     'Census Bureau.'),
     'town_links': {},
-    'towns_after': ['Salem City is the county seat. The county\'s governing board has met there since 1694.'],
+    'towns_after': ['Salem City is the county seat. The county\'s governing board has met there since 1694. Farm lane or Main Street, wherever you are in the county, the crew on the 732 line comes to you.'],
 
     'aside': ('Free Salem County Estimate',
               'Farmhouse, town house or storefront. Tell us where it is and we\'ll set up a free on-site estimate.'),
@@ -95,6 +95,10 @@ PAGE = {
          'us know about animals or crops near the house so we can plan around them.'),
         ('What does it cost to get an estimate?',
          'Nothing. It\'s free, and the price is written down before we start.'),
+        ('Which phone number do I call from Salem County?',
+         '(732) 766-6975, our South Jersey line. (201) 917-8510 reaches us as well.'),
+        ('Can you clean my deck and porch too?',
+         'Yes. Decks, porches and paver patios are cleaned at the right pressure for the material, so the surface comes clean without damage.'),
     ],
 
     'cta': ('Salem County, NJ', 'Get Your Salem County Property Cleaned Up',

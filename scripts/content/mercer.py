@@ -82,6 +82,7 @@ PAGE = {
     'towns_intro': ('Mercer County has 12 municipalities, and we cover all of them. This is the full list from the '
                     'U.S. Census Bureau.'),
     'town_links': {},
+    'towns_after': ["Trenton is the county seat and the state capital. Washington's army crossed the Delaware and beat the Hessians at Trenton on December 26, 1776, the city notes. A lot of history, and a lot of old walls."],
 
     'aside': ('Free Mercer County Estimate',
               'Tell us your town and what needs cleaning. Our Central Jersey crew will set up a free estimate.'),
@@ -102,6 +103,8 @@ PAGE = {
          '(732) 766-6975 reaches the crew for Central Jersey. Our (201) 917-8510 line in Saddle Brook works too.'),
         ('Does the estimate cost anything?',
          'No. It\'s free, and you get the price in writing.'),
+        ('Will the cleaning solution hurt my plants?',
+         'No. We use biodegradable cleaning solutions, and we rinse and protect plants and beds before and during the job.'),
     ],
 
     'cta': ('Mercer County, NJ', 'Get Your Mercer County Property Cleaned Up',

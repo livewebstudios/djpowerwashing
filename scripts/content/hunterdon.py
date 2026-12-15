@@ -81,6 +81,7 @@ PAGE = {
     'towns_intro': ('Hunterdon County has 26 municipalities, and we cover all of them. This is the full list from the '
                     'U.S. Census Bureau.'),
     'town_links': {},
+    'towns_after': ['Flemington is the county seat. Wherever you are in the county, from the river towns to the Highlands, the crew comes to you.'],
 
     'aside': ('Free Hunterdon County Estimate',
               'House, farm or downtown storefront. Tell us where and we\'ll set up a free on-site estimate.'),
@@ -99,6 +100,10 @@ PAGE = {
          'without getting chewed up.'),
         ('Is the estimate free?',
          'Yes. Free and in writing, before any work starts.'),
+        ('Which phone number do I call from Hunterdon County?',
+         '(732) 766-6975. That line reaches the crew for Central Jersey, the Shore and South Jersey. Our (201) 917-8510 number in Saddle Brook reaches us too.'),
+        ('Will the solution hurt my garden or lawn?',
+         "No. The cleaning solutions are biodegradable, and we rinse and protect plants before and during the work. Point out anything delicate and we'll take extra care."),
     ],
 
     'cta': ('Hunterdon County, NJ', 'Get Your Hunterdon County Place Looking Sharp',

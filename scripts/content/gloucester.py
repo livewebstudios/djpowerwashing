@@ -101,6 +101,10 @@ PAGE = {
          'Yes. We do commercial building washes, storefronts, sidewalks and awnings, scheduled around your hours.'),
         ('Is the estimate free?',
          'Yes. We look at the job and give you a written price before any work starts.'),
+        ('Which number do I call from Gloucester County?',
+         '(732) 766-6975 reaches our South Jersey crew. (201) 917-8510 works as well.'),
+        ('Is the cleaning solution safe for my lawn and plants?',
+         "Yes. It's biodegradable, and we rinse and protect plants before and during the job."),
     ],
 
     'cta': ('Gloucester County, NJ', 'Get Your Gloucester County Home Looking New Again',

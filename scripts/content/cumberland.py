@@ -100,6 +100,10 @@ PAGE = {
          'takes longer to come back than if it\'s only rinsed.'),
         ('Is the estimate free?',
          'Yes. Free and in writing, before any work starts.'),
+        ('Which number do I call from Cumberland County?',
+         '(732) 766-6975 reaches the crew for South Jersey. The (201) 917-8510 line in Saddle Brook gets you to us too.'),
+        ('Is the cleaning solution safe around gardens?',
+         "Yes. It's biodegradable, and we rinse and protect plants before and during the job."),
     ],
 
     'cta': ('Cumberland County, NJ', 'Get Your Cumberland County Property Clean',

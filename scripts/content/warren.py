@@ -80,6 +80,7 @@ PAGE = {
     'towns_intro': ('Warren County has 22 municipalities, and we cover every one. This is the full list from the U.S. '
                     'Census Bureau.'),
     'town_links': {},
+    'towns_after': ['Belvidere is the county seat. Wherever you are in the county, from the Water Gap down to the Musconetcong, the crew comes to you.'],
 
     'aside': ('Free Warren County Estimate',
               'Tell us your town and what needs cleaning. Our North Jersey crew will set up a free estimate.'),
@@ -97,6 +98,10 @@ PAGE = {
          'Yes. Storefronts, offices, sidewalks and awnings, plus full commercial building washes.'),
         ('What does an estimate cost?',
          'Nothing. Estimates are free and in writing.'),
+        ('Which number should I call from Warren County?',
+         '(201) 917-8510, the North Jersey line. The (732) 766-6975 line gets you to the same family business.'),
+        ('Will washing the house hurt my flower beds?',
+         'No. We use biodegradable solutions and rinse and protect plants before and during the job.'),
     ],
 
     'cta': ('Warren County, NJ', 'Get Your Warren County Home Cleaned Up',

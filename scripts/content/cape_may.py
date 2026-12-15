@@ -98,6 +98,10 @@ PAGE = {
          'Yes. We do commercial building washes, storefronts, sidewalks and awnings.'),
         ('Do you charge for an estimate?',
          'No. Estimates are free and written, so you know the price before any work starts.'),
+        ('Which phone number covers Cape May County?',
+         '(732) 766-6975, the line for the Shore, South Jersey and Central Jersey. Our (201) 917-8510 number reaches us too.'),
+        ('Will the wash hurt the plantings around my house?',
+         'No. We use biodegradable solutions, and we rinse and cover plants before and during the job.'),
     ],
 
     'cta': ('Cape May County, NJ', 'Get Your Cape May County Place Ready for the Season',
