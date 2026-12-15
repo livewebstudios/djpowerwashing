@@ -2,7 +2,8 @@
 characters (county pages, the hub, two long town names), the service areas hub title, the contact form
 placeholder and email subject, and width/height on the JS-built blog images. Safe to re-run.
 Re-run scripts/s1_t4_schema.py afterwards so schema descriptions match."""
-from sitelib import read, write, set_head, replace_all
+import os
+from sitelib import ROOT, read, write, set_head, replace_all
 
 DESCS = {
     'service-areas/bergen-county-nj.html': 'Power washing across Bergen County, NJ from our Saddle Brook home base: soft house washes, driveways, gutters, pavers and commercial work. Free estimates.',
@@ -40,6 +41,8 @@ def main():
     ])
     write(rel, h)
     for rel, cls in (('blog/index.html', ''), ('blog/post.html', '')):
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            continue  # blog/post.html was removed in Session 2 (posts are prerendered)
         h = read(rel)
         h = h.replace("""<img src="../images/blog/' + escapeHtml(imgName) + '" alt=""",
                       """<img src="../images/blog/' + escapeHtml(imgName) + '" width="1408" height="768" alt=""")

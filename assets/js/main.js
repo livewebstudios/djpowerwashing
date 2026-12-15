@@ -69,7 +69,7 @@
     if (!el) return;
     if (io) io.observe(el); else el.classList.add('in');
   };
-  document.querySelectorAll('.reveal-up').forEach(window.LWS.observe);
+  document.querySelectorAll('.reveal-up, .blog-card').forEach(window.LWS.observe);
 
   /* ---------- Smooth scroll for #anchors ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {

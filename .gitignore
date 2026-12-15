@@ -15,3 +15,8 @@ $RECYCLE.BIN/
 .idea/
 .claude/
 node_modules/
+
+# Generated at deploy by scripts/build.mjs (netlify.toml)
+blog/*.html
+!blog/index.html
+sitemap.xml

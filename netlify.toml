@@ -1,0 +1,11 @@
+# D&J Power Washing: Netlify build settings.
+# The build prerenders the blog (blog/<slug>.html) from _content/posts.json, renders the
+# blog index list, and writes sitemap.xml. Node stdlib only; no npm install needed.
+# Decap CMS saves commit to main, and every commit to main runs this build.
+
+[build]
+  command = "node scripts/build.mjs"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
